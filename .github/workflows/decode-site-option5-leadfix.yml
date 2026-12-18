@@ -17,7 +17,7 @@ jobs:
           cd truss/site/assets
           cat _b64_leadfix/option5-pitch.mp4.b64.part* | base64 -d > option5-pitch.mp4
           git hash-object option5-pitch.mp4
-          ffprobe -v error -show_entries format=duration -of csv=p=0 option5-pitch.mp4
+          test "$(git hash-object option5-pitch.mp4)" = "01c705a8d689e510c1be1bdb99c1f86bc6ab25e1"
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
