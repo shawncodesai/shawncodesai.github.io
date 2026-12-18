@@ -1,0 +1,29 @@
+name: decode-site-option5-leadfix
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'truss/site/assets/_b64_leadfix/**'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode
+        run: |
+          set -euo pipefail
+          cd truss/site/assets
+          cat _b64_leadfix/option5-pitch.mp4.b64.part* | base64 -d > option5-pitch.mp4
+          git hash-object option5-pitch.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 option5-pitch.mp4
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add truss/site/assets/option5-pitch.mp4
+          git diff --cached --quiet && exit 0
+          git commit -m "Truss review site: pitch video says lead as in to lead"
+          git pull --rebase origin main
+          git push origin HEAD:main
