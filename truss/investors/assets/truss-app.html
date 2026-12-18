@@ -968,6 +968,74 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
   #tta .atf-stage{max-height:50dvh}
 }
 
+
+/* Talk to Truss conversational chat */
+#ttc { position: fixed; inset: 0; z-index: 90; background: rgba(10,10,11,0.55); display: flex; align-items: flex-end; justify-content: center; animation: fadeIn 0.16s ease; }
+#ttc[hidden] { display: none !important; }
+.ttc-wrap { position: relative; width: 100%; max-width: 560px; height: 94dvh; background: #ffffff; color: #0a0a0b; border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden; animation: slideUp 0.22s cubic-bezier(0.2,0.8,0.2,1); }
+.ttc-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 14px 12px 20px; border-bottom: 1px solid #ececee; background: #ffffff; }
+.ttc-id { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ttc-name { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.ttc-badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; border: 1px solid #d4d4d8; background: #ffffff; color: #3f3f46; font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
+.ttc-head-right { display: flex; align-items: center; gap: 6px; }
+.ttc-call { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #d4d4d8; background: #ffffff; color: #0a0a0b; font-size: 14px; font-weight: 600; }
+.ttc-call[hidden] { display: none; }
+.ttc-x { width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; color: #0a0a0b; font-size: 24px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.ttc-x:hover { background: #f4f4f5; }
+
+.ttc-live { flex: none; display: flex; align-items: center; gap: 12px; margin: 12px 14px 0; padding: 8px 10px 8px 8px; border-radius: 18px; background: #0e0e10; color: #ffffff; }
+.ttc-live[hidden] { display: none; }
+.ttc-wave { display: flex; align-items: center; gap: 3px; height: 40px; padding: 0 6px; flex: none; }
+.ttc-wave i { display: block; width: 3px; height: 8px; border-radius: 3px; background: #ffffff; opacity: 0.85; animation: ttcWave 1.4s ease-in-out infinite; }
+.ttc-wave i:nth-child(2) { animation-delay: 0.12s; } .ttc-wave i:nth-child(3) { animation-delay: 0.24s; } .ttc-wave i:nth-child(4) { animation-delay: 0.36s; }
+.ttc-wave i:nth-child(5) { animation-delay: 0.48s; } .ttc-wave i:nth-child(6) { animation-delay: 0.6s; } .ttc-wave i:nth-child(7) { animation-delay: 0.72s; }
+.ttc-live[data-mode="speaking"] .ttc-wave i { animation-duration: 0.7s; }
+.ttc-live[data-mode="connecting"] .ttc-wave i { animation-duration: 2.2s; opacity: 0.5; }
+@keyframes ttcWave { 0%, 100% { height: 6px; } 50% { height: 26px; } }
+.ttc-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s ease; }
+.ttc-vid.on { opacity: 1; }
+
+.ttc-live-status { flex: 1; display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; min-width: 0; flex-wrap: wrap; }
+.ttc-live-status::before { content: "Truss"; font-weight: 700; }
+.ttc-live-status::after { content: "AI Voice"; display: inline-flex; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); font-size: 10px; font-weight: 600; }
+.ttc-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ffffff; }
+.ttc-live[data-mode="speaking"] .ttc-live-dot { animation: ttcPulse 0.9s ease-in-out infinite; }
+.ttc-live-btn { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: transparent; color: #ffffff; font-size: 13px; font-weight: 600; }
+.ttc-live-btn.end { background: #ffffff; color: #0a0a0b; border-color: #ffffff; }
+@keyframes ttcPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+
+.ttc-thread { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px 20px 12px; display: flex; flex-direction: column; gap: 18px; }
+.ttc-msg { max-width: 100%; }
+.ttc-msg.truss { align-self: flex-start; font-size: 17px; line-height: 1.55; color: #18181b; max-width: 94%; letter-spacing: -0.005em; }
+.ttc-msg.user { align-self: flex-end; background: #111214; color: #ffffff; padding: 11px 16px; border-radius: 22px 22px 6px 22px; font-size: 16px; line-height: 1.4; max-width: 82%; word-wrap: break-word; }
+.ttc-typing { align-self: flex-start; display: inline-flex; gap: 5px; padding: 6px 2px; }
+.ttc-typing i { width: 7px; height: 7px; border-radius: 50%; background: #a1a1aa; animation: ttcDot 1.1s ease-in-out infinite; }
+.ttc-typing i:nth-child(2) { animation-delay: 0.15s; }
+.ttc-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ttcDot { 0%,80%,100% { opacity: 0.35; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.ttc-bottom { flex: none; padding: 6px 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 22%); display: flex; flex-direction: column; gap: 10px; }
+.ttc-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px; }
+.ttc-chips::-webkit-scrollbar { display: none; }
+.ttc-chips[hidden] { display: none; }
+.ttc-chip { flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e4e4e7; background: #ffffff; color: #18181b; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.ttc-chip:hover { background: #f4f4f5; }
+.ttc-composer { display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 18px; border-radius: 999px; background: #ffffff; border: 1px solid #e4e4e7; box-shadow: 0 6px 24px rgba(10,10,11,0.08); }
+.ttc-composer:focus-within { border-color: #a1a1aa; }
+.ttc-input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font-size: 16px; color: #0a0a0b; height: 40px; }
+.ttc-input::placeholder { color: #8e8e93; }
+.ttc-icon { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #0a0a0b; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.ttc-icon:hover { background: #f4f4f5; }
+.ttc-icon.listening { background: #0a0a0b; color: #ffffff; }
+.ttc-callpill { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; border: none; background: #0a0a0b; color: #ffffff; font-size: 14px; font-weight: 600; flex: none; }
+.ttc-callpill[hidden] { display: none; }
+.ttc-send { width: 40px; height: 40px; border-radius: 50%; border: none; background: #0a0a0b; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.ttc-send[hidden] { display: none; }
+
+@media (min-width: 768px) {
+  #ttc { align-items: center; }
+  .ttc-wrap { height: 86dvh; border-radius: 22px; }
+}
 </style>
 </head>
 <body>
@@ -2565,67 +2633,361 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
   });
 
   function initTalkToTruss() {
+    var AGENT_ID = "agent_8001ma56x4h6enq9qpqa7h2n8v6c";
+    var LOG_URL = "https://bkjhgkicqjtjlevlgwwe.supabase.co/rest/v1/ask_truss_questions";
+    var LOG_KEY = "sb_publishable_i74vuYa1zKqsJASOEXoasg_8cK3AuC7";
+    var ICON = {
+      phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+      mic: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>',
+      up: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
+    };
+
     var sheet = document.createElement("div");
-    sheet.id = "tta";
+    sheet.id = "ttc";
     sheet.hidden = true;
     sheet.setAttribute("role", "dialog");
     sheet.setAttribute("aria-label", "Talk to Truss");
-    sheet.innerHTML = '<div class="tta-wrap"><div class="tta-head"><span class="tta-title">Talk to Truss</span><button type="button" class="tta-close" aria-label="Close">\x26times;</button></div><div class="tta-body"><div id="ttaMount"></div></div></div>';
+    sheet.innerHTML =
+      '<div class="ttc-wrap">' +
+      '<div class="ttc-head"><div class="ttc-id"><span class="ttc-name">Truss</span><span class="ttc-badge">AI Avatar</span></div>' +
+      '<div class="ttc-head-right"><button type="button" class="ttc-call" id="ttcHeadCall">' + ICON.phone + '<span>Call</span></button>' +
+      '<button type="button" class="ttc-x" id="ttcClose" aria-label="Close">\u00d7</button></div></div>' +
+      '<div class="ttc-live" id="ttcLive" hidden data-mode="connecting">' +
+      '<div class="ttc-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+      '<div class="ttc-live-status"><span class="ttc-live-dot"></span><span id="ttcLiveText">Connecting</span></div>' +
+      '<button type="button" class="ttc-live-btn" id="ttcMute" aria-pressed="false">Mute</button>' +
+      '<button type="button" class="ttc-live-btn end" id="ttcEnd">End call</button></div>' +
+      '<div class="ttc-thread" id="ttcThread" aria-live="polite"></div>' +
+      '<div class="ttc-bottom"><div class="ttc-chips" id="ttcChips"></div>' +
+      '<form class="ttc-composer" id="ttcForm" autocomplete="off">' +
+      '<input class="ttc-input" id="ttcInput" type="text" placeholder="Message Truss..." aria-label="Message Truss">' +
+      '<button type="button" class="ttc-icon" id="ttcMic" aria-label="Voice">' + ICON.mic + '</button>' +
+      '<button type="button" class="ttc-callpill" id="ttcCall">' + ICON.phone + '<span>Call</span></button>' +
+      '<button type="submit" class="ttc-send" id="ttcSend" aria-label="Send" hidden>' + ICON.up + '</button>' +
+      '</form></div></div>';
     document.body.appendChild(sheet);
 
-    var api = null;
+    var thread = sheet.querySelector("#ttcThread");
+    var chipsEl = sheet.querySelector("#ttcChips");
+    var input = sheet.querySelector("#ttcInput");
+    var sendBtn = sheet.querySelector("#ttcSend");
+    var callPill = sheet.querySelector("#ttcCall");
+    var headCall = sheet.querySelector("#ttcHeadCall");
+    var micBtn = sheet.querySelector("#ttcMic");
+    var live = sheet.querySelector("#ttcLive");
+    var liveText = sheet.querySelector("#ttcLiveText");
+    var muteBtn = sheet.querySelector("#ttcMute");
+
+    var msgs = [];
+    var started = false;
+    var openRole = null;
+    var typingEl = null;
+
+    function roleIntro() {
+      var r = state.role;
+      if (r === "HOME") return "Hey. Ask me anything about your home, upcoming tune-ups, quotes, or how Truss works.";
+      if (r === "RENT") return "Hey. Ask me about repairs in your place, reporting an issue, or how Truss works for renters.";
+      if (r === "PRO") return "Hey. Ask me about Ready Jobs, Tuesday's schedule, flat fees, or how Truss works for pros.";
+      if (r === "PM") return "Hey. Ask me about resident tickets, dispatching verified pros, or how Truss works for property managers.";
+      if (r === "HOAB") return "Hey. Ask me about estoppel certificates, architectural reviews, or how Truss works for HOA boards.";
+      if (r === "REA") return "Hey. Ask me about verified buyer packets, listing records, or how Truss works for realtors.";
+      if (r === "LORD") return "Hey. Ask me about repair approvals, your rental portfolio, or how Truss works for landlords.";
+      return "Hey. Ask me anything about your home, upcoming tune-ups, quotes, or how Truss works.";
+    }
+    function roleChips() {
+      var r = state.role;
+      if (r === "HOME") return ["What's scheduled?", "Is my AC quote fair?", "How does Truss work?"];
+      if (r === "RENT") return ["What's the status of my request?", "How do I report an issue?", "How does Truss work?"];
+      if (r === "PRO") return ["What Ready Jobs are open?", "How do flat fees work?", "How does Truss work?"];
+      if (r === "PM") return ["Which tickets are open?", "How does dispatch work?", "How does Truss work?"];
+      if (r === "HOAB") return ["What's waiting on the board?", "How do estoppels work?", "How does Truss work?"];
+      if (r === "REA") return ["Which listings are ready?", "What's in a buyer packet?", "How does Truss work?"];
+      if (r === "LORD") return ["What's waiting for approval?", "How does auto-approve work?", "How does Truss work?"];
+      return ["How does Truss work?"];
+    }
+
+    function scrollBottom() { thread.scrollTop = thread.scrollHeight; }
+    function addMsg(who, text) {
+      var el = document.createElement("div");
+      el.className = "ttc-msg " + who;
+      el.textContent = text;
+      if (typingEl) thread.insertBefore(el, typingEl); else thread.appendChild(el);
+      msgs.push({ who: who, text: text });
+      scrollBottom();
+      return el;
+    }
+    function showTyping() {
+      if (typingEl) return;
+      typingEl = document.createElement("div");
+      typingEl.className = "ttc-typing";
+      typingEl.setAttribute("aria-label", "Truss is typing");
+      typingEl.innerHTML = "<i></i><i></i><i></i>";
+      thread.appendChild(typingEl);
+      scrollBottom();
+    }
+    function hideTyping() { if (typingEl) { typingEl.remove(); typingEl = null; } }
+
+    function renderChips() {
+      var show = !started;
+      chipsEl.hidden = !show;
+      if (!show) return;
+      chipsEl.innerHTML = roleChips().map(function (c) { return '<button type="button" class="ttc-chip">' + esc(c) + '</button>'; }).join("");
+    }
+    function syncComposer() {
+      var has = input.value.trim().length > 0;
+      sendBtn.hidden = !has;
+      callPill.hidden = has;
+    }
+
+    function resetThread() {
+      msgs = [];
+      started = false;
+      hideTyping();
+      thread.innerHTML = "";
+      addMsg("truss", roleIntro());
+      renderChips();
+      input.value = "";
+      syncComposer();
+    }
+
+    function listJoin(arr) {
+      if (arr.length <= 1) return arr.join("");
+      return arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1];
+    }
 
     function appAnswer(q) {
       var t = String(q || "").toLowerCase();
-      if (t.indexOf("schedule") >= 0 || t.indexOf("activity") >= 0 || t.indexOf("book") >= 0) {
-        var scheduled = state.homeActivity.filter(function (a) { return a.status === "Scheduled"; });
-        if (scheduled.length > 0) {
-          return "You have " + scheduled.length + " scheduled item" + (scheduled.length > 1 ? "s" : "") + ": " + scheduled.map(function (s) { return s.title + " (" + s.slot + ")"; }).join(", ") + ".";
-        }
-        return "Your AC tune-up with Dana HVAC ($129 fixed) is ready to approve on Today.";
+      var r = state.role;
+      var wantsStatus = /schedul|upcoming|booked|booking|status|activity|what.s next|whats next|coming|request|ticket|job|approval|waiting|open/.test(t);
+
+      if (wantsStatus && r === "HOME") {
+        var sched = state.homeActivity.filter(function (a) { return a.status === "Scheduled"; });
+        var req = state.homeActivity.filter(function (a) { return a.status === "Requested"; });
+        var pending = state.homeQueue.filter(function (i) { return i.status === "pending"; });
+        var parts = [];
+        if (sched.length) parts.push("You have " + listJoin(sched.map(function (s) { return s.title.replace(/\.$/, "").replace(/^Your /i, "").replace(/ is due$/i, "") + " with " + s.sub + (s.slot ? " for " + s.slot : ""); })) + ".");
+        if (req.length) parts.push("Still waiting on " + listJoin(req.map(function (s) { return s.title; })) + ".");
+        if (pending.length) parts.push((sched.length ? "Next up on Today: " : "On Today: ") + pending[0].title.replace(/\.$/, "") + ". " + pending[0].sub);
+        if (!parts.length) return "Nothing is waiting right now. Your home is handled, and every finished job is saved in your Home Record.";
+        return parts.join(" ");
       }
-      var kb = [
-        [["price", "cost", "quote", "how much", "fee"], "Quotes show the full fixed price before you approve. Pros pay $0 lead fees and a $24.31 flat fee only when a job is done."],
-        [["leak", "broken", "repair", "fix", "ac", "hvac", "plumb", "roof"], "Snap a photo or pick an issue in Get it done. Truss prices it against local market data and dispatches a verified pro."],
-        [["record", "history", "warranty", "permit", "sale"], "Every completed job writes directly into your Verified Home Record: systems, permits, receipts, and warranties."],
-        [["rent", "landlord", "tenant", "manager"], "Renters report an issue with a photo and entry window. It goes straight into the Property Manager's Dispatch queue."],
-        [["pro", "contractor", "verified", "who"], "Every pro is checked for license, insurance, and background. You see who is coming before arrival."]
-      ];
-      for (var i = 0; i < kb.length; i++) {
-        for (var j = 0; j < kb[i][0].length; j++) {
-          if (t.indexOf(kb[i][0][j]) >= 0) return kb[i][1];
+      if (wantsStatus && r === "RENT") {
+        var mine = state.pmTickets.filter(function (x) { return x.unit.indexOf("4B") >= 0; });
+        if (!mine.length) return "You haven't reported anything yet. Open Get it fixed, snap the issue, pick an entry window, and it goes straight to your Property Manager.";
+        var m0 = mine[0];
+        return m0.status === "Dispatched"
+          ? "Your latest request, " + m0.title.toLowerCase() + ", is dispatched to " + m0.pro + " for " + m0.window + "."
+          : "Your latest request, " + m0.title.toLowerCase() + ", is with your Property Manager for " + m0.window + ". I'll show the pro here once it's dispatched.";
+      }
+      if (wantsStatus && r === "PRO") {
+        var rev = state.proJobs.reduce(function (s, j) { return s + j.pay; }, 0);
+        if (state.proReadyJobs.length) return "You have " + state.proReadyJobs.length + " Ready Job" + (state.proReadyJobs.length > 1 ? "s" : "") + " open for Tuesday, starting with the " + state.proReadyJobs[0].time + " " + state.proReadyJobs[0].title.toLowerCase() + " in " + state.proReadyJobs[0].zip + ". You've booked " + state.proJobs.length + " job" + (state.proJobs.length > 1 ? "s" : "") + " worth $" + rev + ".";
+        return "All Tuesday Ready Jobs are claimed. You've booked " + state.proJobs.length + " jobs worth $" + rev + ".";
+      }
+      if (wantsStatus && r === "PM") {
+        var open = state.pmTickets.filter(function (x) { return x.status === "Open"; });
+        if (!open.length) return "Every resident ticket has a verified pro dispatched. Nothing is waiting on you.";
+        return open.length + " ticket" + (open.length > 1 ? "s are" : " is") + " waiting: " + listJoin(open.map(function (x) { return x.unit + ", " + x.title.toLowerCase(); })) + ". One tap on Dispatch assigns a verified pro.";
+      }
+      if (wantsStatus && r === "HOAB") {
+        var hp = state.hoaApprovals.filter(function (a) { return a.status === "Pending"; });
+        if (!hp.length) return "The board queue is clear. All estoppel certificates and architectural reviews are done.";
+        return hp.length + " board item" + (hp.length > 1 ? "s are" : " is") + " waiting: " + listJoin(hp.map(function (a) { return a.title.toLowerCase() + " for " + a.unit; })) + ".";
+      }
+      if (wantsStatus && r === "LORD") {
+        var lp = state.landlordApprovals.filter(function (a) { return a.status === "Pending"; });
+        if (!lp.length) return "Nothing is waiting for your approval. Auto-approve covers repairs under $" + state.prefs.landlordThreshold + ".";
+        return lp.length + " approval" + (lp.length > 1 ? "s are" : " is") + " waiting: " + listJoin(lp.map(function (a) { return a.title.toLowerCase() + " at " + a.prop + " for " + a.price; })) + ".";
+      }
+      if (r === "REA" && /listing|packet|buyer|record/.test(t)) {
+        var l0 = state.realtorListings[0];
+        return l0.addr + " is " + l0.score + " with " + l0.shares + " buyer views. " + l0.notes + " You can share the verified buyer packet in one tap.";
+      }
+      if (/fair|quote|price|cost|how much/.test(t) && r === "HOME") {
+        var qd = state.quoteDraft;
+        var amt = Number(qd.amount) || 0;
+        if (/ac|replace|quote|fair/.test(t) && amt) {
+          var ev = evaluateQuote(qd.trade, amt);
+          return "For " + qd.trade + " at $" + amt.toLocaleString() + ", that's a " + ev.verdict.toLowerCase() + ". " + ev.detail + " I can pull 3 verified quotes if you want to compare.";
         }
       }
-      return "Truss can price a quote, book a verified pro, or update your Home Record. Start a voice call or ask a specific question.";
+      if (/fee|lead/.test(t)) return "Owners pay nothing and pros pay zero lead fees. A pro pays a flat $24.31 fee only when a job Truss found is done.";
+      if (/record|history|warranty|permit|sale/.test(t)) return "Every finished job writes itself into the Home Record: systems, ages, repairs, permits, and warranties. The record stays with the house when it sells.";
+      if (/rent|landlord|tenant|manager|dispatch/.test(t)) return "Renters snap a photo and pick an entry window, and the request lands in the Property Manager's dispatch queue. Everyone sees the same status once a verified pro is assigned.";
+      if (/estoppel/.test(t)) return "When dues are current, the board can issue an estoppel certificate in one tap, and it goes straight to the closing.";
+      if (/who|verified|pro|contractor|coming/.test(t)) return "Every pro is checked for license, insurance, and background. You see who's coming before the visit, and payment releases when photo proof matches the checklist.";
+      if (/leak|broken|repair|fix|ac\b|hvac|plumb|roof|filter/.test(t)) return "Snap a photo or pick the issue in Get it done. I'll price it against Tampa Bay rates and match a verified pro, and you approve once before anyone comes out.";
+      if (/raise|revenue|invest|business model|2031/.test(t)) return "Truss is a home record that books the work. Pros pay a flat fee only when a job is done, and the record keeps every home's history in one place.";
+      if (/how|work|what is|what's truss|whats truss/.test(t)) return "Truss keeps a living record of the home and handles the work around it. You approve once at a fixed price, a verified pro shows up, and the finished job is saved to the record.";
+      if (/hi|hello|hey/.test(t) && t.length < 12) return roleIntro().replace(/^Hey\.\s*/, "Hey. ");
+      return "I can help with what's scheduled, quotes and pricing, repairs, or how Truss works. What would you like to know?";
+    }
+
+    var chatSession = "app-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+    try { chatSession = localStorage.getItem("truss_app_chat_session_v1") || chatSession; localStorage.setItem("truss_app_chat_session_v1", chatSession); } catch (e) {}
+
+    function logQuestion(mode, q, a) {
+      try {
+        fetch(LOG_URL, {
+          method: "POST", keepalive: true,
+          headers: { "Content-Type": "application/json", apikey: LOG_KEY, Authorization: "Bearer " + LOG_KEY, Prefer: "return=minimal" },
+          body: JSON.stringify({ session_id: chatSession, visitor_ref: "app", channel: mode === "voice" ? "voice" : "chat", question: String(q).slice(0, 4000), answer: a ? String(a).trim().slice(0, 8000) : null, vault_unlocked: false })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    function sendUser(text, mode) {
+      var q = String(text || "").trim();
+      if (!q) return;
+      started = true;
+      renderChips();
+      addMsg("user", q);
+      if (conversation) logQuestion("chat", q, null);
+      input.value = "";
+      syncComposer();
+      if (conversation && typeof conversation.sendUserMessage === "function") {
+        try { conversation.sendUserMessage(q); showTyping(); return; } catch (e) {}
+      }
+      showTyping();
+      var a = appAnswer(q);
+      setTimeout(function () {
+        hideTyping();
+        addMsg("truss", a);
+        logQuestion(mode || "chat", q, a);
+      }, 650);
+    }
+
+    // ---- ElevenLabs live call ----
+    var conversation = null;
+    var isMuted = false;
+    var pendingVoiceQ = null;
+
+    function setLiveMode(mode) {
+      live.dataset.mode = mode;
+      liveText.textContent = mode === "speaking" ? "Speaking" : (mode === "connecting" ? "Connecting" : "Listening");
+    }
+    function setCallUi(active) {
+      live.hidden = !active;
+      headCall.hidden = active;
+    }
+    function loadSdk() {
+      if (window.__trussElevenLabsSdk) return Promise.resolve(window.__trussElevenLabsSdk);
+      var urls = ["https://esm.sh/@elevenlabs/client", "https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm"];
+      var i = 0;
+      function next() {
+        if (i >= urls.length) return Promise.reject(new Error("Voice SDK unavailable"));
+        return import(urls[i++]).then(function (m) {
+          if (m && m.Conversation) { window.__trussElevenLabsSdk = m; return m; }
+          return next();
+        }, next);
+      }
+      return next();
+    }
+    function startCall() {
+      if (conversation) return;
+      setCallUi(true);
+      setLiveMode("connecting");
+      isMuted = false;
+      muteBtn.textContent = "Mute";
+      muteBtn.setAttribute("aria-pressed", "false");
+      loadSdk().then(function (sdk) {
+        var cb = {
+          onConnect: function () { setLiveMode("listening"); },
+          onDisconnect: function () { conversation = null; setCallUi(false); hideTyping(); },
+          onModeChange: function (info) { setLiveMode(info && info.mode === "speaking" ? "speaking" : "listening"); },
+          onMessage: function (msg) {
+            var text = msg && (msg.message || msg.text || "");
+            if (!text) return;
+            var isUser = msg.source === "user" || msg.role === "user";
+            hideTyping();
+            started = true;
+            renderChips();
+            addMsg(isUser ? "user" : "truss", text);
+            if (isUser) { pendingVoiceQ = text; logQuestion("voice", text, null); }
+            else if (pendingVoiceQ) { pendingVoiceQ = null; }
+          },
+          onError: function () {}
+        };
+        return sdk.Conversation.startSession(Object.assign({ agentId: AGENT_ID, connectionType: "webrtc" }, cb)).catch(function () {
+          return sdk.Conversation.startSession(Object.assign({ agentId: AGENT_ID, connectionType: "websocket" }, cb));
+        }).then(function (c) { conversation = c; });
+      }).catch(function (err) {
+        setCallUi(false);
+        addMsg("truss", "The call didn't connect. Try again or type your question.");
+      });
+    }
+    function endCall() {
+      var c = conversation;
+      conversation = null;
+      setCallUi(false);
+      hideTyping();
+      if (c) { try { c.endSession(); } catch (e) {} }
+    }
+    function toggleMute() {
+      if (!conversation) return;
+      isMuted = !isMuted;
+      if (typeof conversation.setMicMuted === "function") conversation.setMicMuted(isMuted);
+      muteBtn.setAttribute("aria-pressed", isMuted ? "true" : "false");
+      muteBtn.textContent = isMuted ? "Unmute" : "Mute";
+    }
+
+    // ---- Voice dictation ----
+    var recog = null;
+    function startDictation() {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { startCall(); return; }
+      if (recog) { try { recog.stop(); } catch (e) {} return; }
+      try { recog = new SR(); } catch (e) { recog = null; startCall(); return; }
+      recog.lang = "en-US";
+      recog.interimResults = true;
+      recog.continuous = false;
+      var finalText = "";
+      micBtn.classList.add("listening");
+      recog.onresult = function (ev) {
+        var t = "";
+        for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+        input.value = t;
+        syncComposer();
+        if (ev.results[ev.results.length - 1].isFinal) finalText = t;
+      };
+      recog.onerror = function () {};
+      recog.onend = function () {
+        micBtn.classList.remove("listening");
+        recog = null;
+        var t = (finalText || input.value).trim();
+        if (t) sendUser(t, "voice");
+      };
+      try { recog.start(); } catch (e) { recog = null; micBtn.classList.remove("listening"); startCall(); }
     }
 
     function openTalk() {
       sheet.hidden = false;
-      if (!api && window.AskTrussFaceTime) {
-        api = window.AskTrussFaceTime.mount("#ttaMount", {
-          assetsBase: "./",
-          historyKey: "truss_app_ask_history_v1",
-          onChatAnswer: appAnswer
-        });
-        var st = sheet.querySelector(".atf-status");
-        if (st && st.textContent === "Ask Truss") st.textContent = "Truss";
-        var cb = sheet.querySelector(".atf-btn-call span");
-        if (cb) cb.textContent = "Talk to Truss";
-        sheet.querySelectorAll(".atf-ai-badge").forEach(function (b) { b.textContent = "AI Avatar"; });
-      }
-      sheet.querySelectorAll("video").forEach(function (v) { v.play().catch(function () {}); });
+      if (openRole !== state.role) { openRole = state.role; resetThread(); }
+      scrollBottom();
+      setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) {} }, 250);
     }
-
     function closeTalk() {
       sheet.hidden = true;
-      if (api && typeof api.endCall === "function") { try { api.endCall(); } catch (e) {} }
-      sheet.querySelectorAll("video").forEach(function (v) { v.pause(); });
+      endCall();
+      if (recog) { try { recog.abort(); } catch (e) {} }
     }
 
-    sheet.querySelector(".tta-close").onclick = closeTalk;
+    sheet.querySelector("#ttcForm").addEventListener("submit", function (e) { e.preventDefault(); sendUser(input.value, "chat"); });
+    input.addEventListener("input", syncComposer);
+    chipsEl.addEventListener("click", function (e) {
+      var b = e.target.closest(".ttc-chip");
+      if (b) sendUser(b.textContent, "chat");
+    });
+    micBtn.onclick = startDictation;
+    callPill.onclick = startCall;
+    headCall.onclick = startCall;
+    muteBtn.onclick = toggleMute;
+    sheet.querySelector("#ttcEnd").onclick = endCall;
+    sheet.querySelector("#ttcClose").onclick = closeTalk;
     sheet.onclick = function (e) { if (e.target === sheet) closeTalk(); };
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) closeTalk(); });
-    window.TrussTalk = { open: openTalk, close: closeTalk };
+
+    window.TrussTalk = { open: openTalk, close: closeTalk, send: sendUser, startCall: startCall, endCall: endCall };
   }
 
   initTalkToTruss();
