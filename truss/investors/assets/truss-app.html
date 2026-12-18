@@ -2245,13 +2245,14 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
     var exitBtn = document.getElementById("exitBtn");
     if (exitBtn) {
       exitBtn.onclick = function () {
+        var SITE = "https://shawncodesai.github.io/truss/site/";
         try {
-          if (window.parent && window.parent !== window) {
-            window.parent.location.hash = "pitch";
+          if (window.top && window.top !== window) {
+            window.top.location.href = SITE;
             return;
           }
         } catch (e) {}
-        window.location.href = "../index.html#pitch";
+        window.location.href = SITE;
       };
     }
 
