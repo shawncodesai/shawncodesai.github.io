@@ -1704,8 +1704,8 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
 
   function esc(s) {
     return String(s == null ? "" : s)
-      .replace(/&/g, "&").replace(/</g, "<")
-      .replace(/>/g, ">").replace(/"/g, """);
+      .replace(/&/g, "\x26amp;").replace(/</g, "\x26lt;")
+      .replace(/>/g, "\x26gt;").replace(/"/g, "\x26quot;");
   }
 
   function photoBg(key) {
@@ -1775,7 +1775,7 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
       '<div class="metric"><span class="metric-val">' + state.systems.length + '</span><span class="metric-lbl">Tracked systems</span></div>' +
       '<div class="metric"><span class="metric-val">' + state.homeActivity.length + '</span><span class="metric-lbl">Logged items</span></div>' +
       '<div class="metric"><span class="metric-val">100%</span><span class="metric-lbl">Record ready</span></div></div>' +
-      '<div class="section"><div class="sec-label"><span>Home systems & records</span></div><div class="card">' + rows + '</div></div></div>';
+      '<div class="section"><div class="sec-label"><span>Home systems \x26amp; records</span></div><div class="card">' + rows + '</div></div></div>';
   }
 
   function evaluateQuote(trade, amount) {
@@ -1989,8 +1989,8 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
   function renderHoaCommunity() {
     return '<div class="page"><div class="photo-banner" style="' + photoBg("p-hoapool") + '"><h1 class="pb-title">Bayshore Estates HOA</h1><p class="pb-sub">86 homes · Reserve study 94% funded</p></div>' +
       '<div class="card">' +
-      '<div class="row"><div class="row-main"><span class="row-title">Clubhouse Pool & Deck</span><span class="row-sub">Health inspection current</span></div><span class="pill">Verified</span></div>' +
-      '<div class="row"><div class="row-main"><span class="row-title">North & South Entry Gates</span><span class="row-sub">Motor serviced Oct 2026</span></div><span class="pill">Active</span></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Clubhouse Pool \x26amp; Deck</span><span class="row-sub">Health inspection current</span></div><span class="pill">Verified</span></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">North \x26amp; South Entry Gates</span><span class="row-sub">Motor serviced Oct 2026</span></div><span class="pill">Active</span></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Stormwater Retention</span><span class="row-sub">Annual county compliance filed</span></div><span class="pill">Verified</span></div></div></div>';
   }
 
@@ -1999,7 +1999,7 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
       var right = a.status === "Pending" ? '<button class="btn btn-black btn-sm" data-act="approve-hoa" data-id="' + a.id + '">' + esc(a.cta) + '</button>' : '<span class="pill pill-dark">' + esc(a.status) + '</span>';
       return '<div class="row"><div class="row-main"><span class="row-title">' + esc(a.unit) + ' · ' + esc(a.title) + '</span><span class="row-sub">' + esc(a.sub) + '</span></div>' + right + '</div>';
     }).join("");
-    return '<div class="page"><div class="page-head"><span class="page-kicker">Approvals</span><h1 class="page-h1">Estoppels & ARC.</h1></div><div class="card">' + rows + '</div></div>';
+    return '<div class="page"><div class="page-head"><span class="page-kicker">Approvals</span><h1 class="page-h1">Estoppels \x26amp; ARC.</h1></div><div class="card">' + rows + '</div></div>';
   }
 
   function renderHoaActivity() {
@@ -2062,7 +2062,7 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
       var right = a.status === "Pending" ? '<button class="btn btn-black btn-sm" data-act="approve-landlord" data-id="' + a.id + '">Approve</button>' : '<span class="pill pill-dark">' + esc(a.status) + '</span>';
       return '<div class="row"><div class="row-main"><span class="row-title">' + esc(a.title) + ' · ' + esc(a.price) + '</span><span class="row-sub">' + esc(a.prop) + ' · ' + esc(a.pro) + '</span></div>' + right + '</div>';
     }).join("");
-    return '<div class="page"><div class="page-head"><span class="page-kicker">Approvals</span><h1 class="page-h1">Tenant & PM requests.</h1></div><div class="card">' + rows + '</div></div>';
+    return '<div class="page"><div class="page-head"><span class="page-kicker">Approvals</span><h1 class="page-h1">Tenant \x26amp; PM requests.</h1></div><div class="card">' + rows + '</div></div>';
   }
 
   function renderLandlordActivity() {
@@ -2202,7 +2202,7 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
     }
 
     return '<div class="sheet-backdrop" data-act="close-sheet"><div class="sheet-panel">' +
-      '<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">' + esc(title) + '</h2><button class="sheet-close" data-act="close-sheet" aria-label="Close">&times;</button></div>' +
+      '<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">' + esc(title) + '</h2><button class="sheet-close" data-act="close-sheet" aria-label="Close">\x26times;</button></div>' +
       body + '</div></div>';
   }
 
@@ -2569,7 +2569,7 @@ input[type="range"] { width: 100%; accent-color: #0a0a0b; }
     sheet.hidden = true;
     sheet.setAttribute("role", "dialog");
     sheet.setAttribute("aria-label", "Talk to Truss");
-    sheet.innerHTML = '<div class="tta-wrap"><div class="tta-head"><span class="tta-title">Talk to Truss</span><button type="button" class="tta-close" aria-label="Close">&times;</button></div><div class="tta-body"><div id="ttaMount"></div></div></div>';
+    sheet.innerHTML = '<div class="tta-wrap"><div class="tta-head"><span class="tta-title">Talk to Truss</span><button type="button" class="tta-close" aria-label="Close">\x26times;</button></div><div class="tta-body"><div id="ttaMount"></div></div></div>';
     document.body.appendChild(sheet);
 
     var api = null;
