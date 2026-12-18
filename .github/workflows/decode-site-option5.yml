@@ -1,0 +1,31 @@
+name: decode-site-option5
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'truss/site/assets/_b64/**'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode
+        run: |
+          set -euo pipefail
+          cd truss/site/assets
+          for f in option5-pitch.mp4 option5-poster.jpg; do
+            cat _b64/$f.b64.part* | base64 -d > $f
+            git hash-object $f
+          done
+          file option5-pitch.mp4 option5-poster.jpg
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add truss/site/assets/option5-pitch.mp4 truss/site/assets/option5-poster.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m "Add Option 5 pitch video and poster as binary assets"
+          git pull --rebase origin main
+          git push origin HEAD:main
