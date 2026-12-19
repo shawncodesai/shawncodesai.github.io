@@ -1097,6 +1097,86 @@ body.large-text .row-sub{font-size:14px}
 body.simple-mode .psec{margin-bottom:10px}
 body.simple-mode .page-head{margin-bottom:18px}
 .sheet-panel .card,.sheet-panel .slot-grid,.sheet-panel .jmsg-list,.sheet-panel .field-row{flex-shrink:0}
+/* KURL-89 */
+.qx-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.qx-scan{display:flex;gap:8px;flex-wrap:wrap}
+.qx-scan .btn{min-width:0;white-space:normal;text-align:center;line-height:1.2;padding:8px 12px}
+.qx-scanned{display:flex;align-items:center;gap:8px;min-width:0}
+.qx-scanned .row-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qx-fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.qx-fld>span{font-size:12px;font-weight:600;color:#52525b;letter-spacing:.01em}
+.qx-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qx-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.qx-priv{padding-top:4px}
+.qx-addbtn{margin-top:10px}
+.qx-bp{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.qx-bp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px}
+.qx-bp-head strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qx-rates{gap:10px}
+.qx-rate{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.qx-rate>span:first-child{color:#3f3f46}
+.qx-rate-in{display:flex;align-items:center;gap:4px;flex:none}
+.qx-rate-in i,.qx-rate-in em{font-style:normal;color:#52525b;font-size:13px}
+.qx-rate-in em{min-width:26px}
+.qx-rate-in .input{width:84px;height:40px;text-align:right;padding:0 10px}
+.qx-mats{display:flex;flex-direction:column}
+.qx-mat{display:grid;grid-template-columns:minmax(0,1fr) 76px 72px 24px;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.qx-mat:last-child{border-bottom:none}
+.qx-mat-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.qx-mat-name .row-title{font-size:14px;line-height:1.25}
+.qx-mini{display:flex;flex-direction:column;gap:3px}
+.qx-mini span{font-size:10.5px;color:#52525b;font-weight:600}
+.qx-mini .input{height:38px;padding:0 8px;font-size:14px;text-align:right}
+.qx-x{background:none;border:0;font-size:20px;line-height:1;color:#52525b;cursor:pointer;padding:0 2px}
+.qx-matform{gap:8px;margin-top:10px}
+.qx-qin{gap:12px}
+.qx-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qx-line .row-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.qx-video{display:flex;gap:10px;align-items:flex-start}
+.qx-video-thumb{flex:none;width:64px;height:64px;border-radius:10px;background:#0a0a0b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;overflow:hidden}
+.qx-video-thumb video{width:100%;height:100%;object-fit:cover}
+.qx-video-meta{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.qx-video-meta strong{font-size:14px}
+.qx-spec{border-top:1px solid var(--line);padding-top:2px}
+.qx-est{gap:2px}
+.qx-k{font-size:12px;font-weight:600;color:#52525b;text-transform:uppercase;letter-spacing:.06em}
+.qx-total{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:4px 0 8px}
+.qx-est small{color:#8e8e93;font-size:12px}
+.qx-sub{font-size:12px;font-weight:600;color:#52525b;padding-top:10px}
+.qx-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#0a0a0b 50%),linear-gradient(135deg,#0a0a0b 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+/* KURL-89b */
+.rt-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;background:#f7f7f8;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;color:#0a0a0b;cursor:pointer;text-align:left;margin:2px 0}
+.rt-line .rt-dot{color:#8e8e93}
+.rt-line .rt-more{margin-left:auto;font-weight:500;color:#52525b;text-decoration:underline;text-underline-offset:2px}
+.rt-tabs{margin-bottom:4px}
+.rt-hero{display:flex;flex-direction:column;gap:2px;padding:6px 2px 2px}
+.rt-big{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.rt-tech{gap:10px}
+.rt-tech-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rt-tech-head .row-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rt-tech-score{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.rt-tech .btn{align-self:flex-start}
+.rt-form{gap:10px}
+.rt-form-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rt-stars{display:flex;gap:2px}
+.rt-star{background:none;border:0;font-size:26px;line-height:1;color:#c7c7cc;cursor:pointer;padding:2px 3px}
+.rt-star.on{color:#0a0a0b}
+.rt-tags{display:flex;flex-wrap:wrap;gap:6px}
+.rt-tag{padding:8px 12px;font-size:12.5px}
+.tu-badge{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-6px}
+.tu-badge strong{font-size:15px}
+.tu-top{display:flex;gap:8px;align-items:center}
+.tu-top .input{flex:1;min-width:0}
+.tu-top .btn{flex:none}
+.tu-chips{display:flex;gap:6px;flex-wrap:wrap}
+.tu-chip{padding:8px 10px;font-size:12.5px}
+.tu-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tu-row:last-child{border-bottom:none}
+.tu-row.on{background:#f7f7f8}
+.tu-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;background:none;border:0;text-align:left;padding:0;cursor:pointer;color:inherit}
+.tu-test{font-size:12.5px;color:#3f3f46;margin-top:2px}
+.tu-copy{flex:none}
 </style>
 </head>
 <body>
@@ -1877,6 +1957,7 @@ body.simple-mode .page-head{margin-bottom:18px}
       '<button class="btn btn-black btn-sm" style="flex:1" data-act="dsgn-save">Save design (' + d.saved.length + ')</button>' +
       '<button class="btn btn-outline btn-sm" style="flex:1" data-act="dsgn-scope">Price this scope</button>' +
       '<button class="btn btn-outline btn-sm" data-act="dsgn-share">Share 360</button></div>' +
+      qxBlueprintBlock("design") +
       '</div>';
   }
 
@@ -2014,6 +2095,8 @@ body.simple-mode .page-head{margin-bottom:18px}
     return '<div class="section"><div class="psec-list">' +
       propSection("pro-payouts", "Payouts & fast pay", "$1,412 released · instant or free 2-day", payoutBody) +
       propSection("pro-fees", "23-tier flat fee card", "$0 lead fees · pay only on completed jobs", feeBody) +
+      rtProSection() +
+      propSection("pro-rates", "Rate Card & Material Costs", qxMoney(qxNum(qxEnsure().rates.standard, 115)) + "/hr standard · " + qxEnsure().materials.length + " materials priced", qxRateCardBody()) +
       propSection("pro-standing", "Verification & standing", "4.9 rating · FL license & COI verified", standBody) +
       propSection("pro-crew", "Crew, routes & dispatcher", "2 trucks live · proof photos", crewBody) +
       propSection("pro-crm", "CRM, receptionist & storm spot", "Jobber, QuickBooks, missed-call AI", crmBody) +
@@ -2176,6 +2259,8 @@ body.simple-mode .page-head{margin-bottom:18px}
         '<div class="sec-label"><span>Included</span></div><div class="card">' + svc.inc.map(function (x) { return '<div class="row"><span class="row-title">' + esc(x) + '</span><span class="pill">Included</span></div>'; }).join("") + '</div>' +
         '<div class="sec-label"><span>Not included</span></div><div class="card">' + svc.exc.map(function (x) { return '<div class="row"><span class="row-sub">' + esc(x) + '</span></div>'; }).join("") + '</div>' +
         '<div style="display:flex;gap:8px"><button class="btn btn-outline" style="flex:1" data-act="toggle-cart" data-id="' + svc.id + '">' + (inCart ? "In quote cart" : "Add to cart") + '</button><button class="btn btn-black" style="flex:1" data-act="req-scope-quotes" data-id="' + svc.id + '">Get 3 verified quotes</button></div>' +
+        '<button class="btn btn-outline btn-full" data-act="qx-open-quoter">AI Quoter · video, blueprint & model</button>' +
+        rtLine(rtCompanyKeyForJob(svc.id)) +
         '<p class="trust-line">Your phone number is never sold.</p>';
     } else if (sheet.type === "why-range") {
       title = "Why this price range";
@@ -2560,9 +2645,7 @@ body.simple-mode .page-head{margin-bottom:18px}
 
   function renderHomeProperty() {
     var yr = 2026;
-    var sysRows = PROP_SYSTEMS.map(function (s) {
-      return '<button class="row row-click" data-act="open-psys" data-id="' + s.id + '"><div class="row-main"><span class="row-title">' + esc(s.name) + ' · ' + esc(s.make) + '</span><span class="row-sub">' + (yr - s.installed) + ' yrs · ' + esc(s.warranty) + '</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>';
-    }).join("");
+    var sysRows = qxSystemsRows();
     var permRows = PROP_PERMITS.map(function (p) {
       return '<div class="row"><div class="row-main"><span class="row-title">' + esc(p.title) + ' · ' + esc(p.no) + '</span><span class="row-sub">' + esc(p.date) + ' · ' + esc(p.by) + '</span></div><span class="pill pill-dark">' + esc(p.status) + '</span></div>';
     }).join("");
@@ -2591,22 +2674,22 @@ body.simple-mode .page-head{margin-bottom:18px}
     var docRows = PROP_DOCS.map(function (d) {
       return '<div class="row"><div class="row-main"><span class="row-title">' + esc(d.name) + '</span><span class="row-sub">' + esc(d.meta) + '</span></div><div class="row-right"><button class="btn btn-outline btn-sm" data-act="view-doc" data-id="' + d.id + '">View</button><button class="btn btn-outline btn-sm" data-act="share-doc" data-id="' + d.id + '">Share</button></div></div>';
     }).join("");
-    var docBody = '<div class="card">' + docRows + '</div>' + renderVaultExtras() + '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="open-share">Share Home Record</button>';
+    var docBody = '<div class="card">' + docRows + '</div>' + renderVaultExtras() + qxBlueprintBlock("docs") + '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="open-share">Share Home Record</button>';
     var verifiedCount = tl.length;
     return '<div class="page">' +
       '<div class="photo-banner" style="' + photoBg("p-ext") + '"><h1 class="pb-title">4821 Bayshore Blvd</h1><p class="pb-sub">Tampa, FL 33629 · Verified Home Record</p></div>' +
       '<div class="metrics">' +
-      '<div class="metric"><span class="metric-val">' + PROP_SYSTEMS.length + '</span><span class="metric-lbl">Systems</span></div>' +
+      '<div class="metric"><span class="metric-val">' + qxSystemsCount() + '</span><span class="metric-lbl">Systems</span></div>' +
       '<div class="metric"><span class="metric-val">' + verifiedCount + '</span><span class="metric-lbl">Verified records</span></div>' +
       '<div class="metric"><span class="metric-val">100%</span><span class="metric-lbl">Record ready</span></div></div>' +
       '<div class="section"><div class="psec-list">' +
-      propSection("systems", "Systems & Appliances", "5 systems · install year, warranty, next service", '<div class="card">' + sysRows + '</div>' + visToggle("warranties"), visTag("systems")) +
+      propSection("systems", "Systems & Appliances", qxSystemsCount() + " systems · install year, warranty, next service", '<div class="card">' + sysRows + '</div>' + qxAddApplianceBtn() + visToggle("warranties"), visTag("systems")) +
       propSection("permits", "Permits & Inspections", "4 verified · City of Tampa", '<div class="card">' + permRows + '</div>', visTag("permits")) +
       propSection("timeline", "Service Timeline & Verified Receipts", verifiedCount + " completed jobs with receipts", tlBody + visToggle("timeline"), visTag("timeline")) +
       propSection("providers", "Current Service Providers", "3 pros tied to this home", provBody + visToggle("providers"), visTag("providers")) +
       propSection("neighborhood", "Neighborhood Insights", "ZIP 33629 · anonymized", nbBody, visTag("neighborhood")) +
       propSection("value", "Valuation, Tax & Equity", "Estimated $1,240,000", valBody, visTag("value")) +
-      propSection("docs", "Documents & Home Vault", "6 documents · share Home Record", docBody + visToggle("docs"), visTag("docs")) +
+      propSection("docs", "Documents & Home Vault", (6 + (qxEnsure().blueprint ? 1 : 0)) + " documents · share Home Record", docBody + visToggle("docs"), visTag("docs")) +
       renderExtraPropertySections() +
       '</div></div></div>';
   }
@@ -2784,8 +2867,8 @@ body.simple-mode .page-head{margin-bottom:18px}
       '<div class="card card-pad"><div class="chip-row">' + presetBtns + '</div>' +
       '<div class="field-row"><input class="input" id="qTrade" type="text" value="' + esc(q.trade) + '" placeholder="Trade or job" aria-label="Trade"><input class="input" id="qAmount" type="number" value="' + esc(q.amount) + '" placeholder="Quote $" aria-label="Amount" style="max-width:130px"></div>' +
       '<div class="card card-subtle card-pad" style="gap:6px"><div style="display:flex;align-items:center;justify-content:space-between"><strong style="font-size:15px">' + esc(q.trade || "Custom job") + '</strong><span class="pill ' + (qEval.isHigh ? "pill-danger" : "pill-dark") + '">' + esc(qEval.verdict) + '</span></div><span class="row-sub">' + esc(qEval.detail) + '</span></div>' +
-      '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-scope" data-id="hvac">Scope Card</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-why-range" data-trade="' + esc(q.trade) + '" data-range="' + esc(qEval.detail) + '">Why this range</button></div>' +
-      '<button class="btn btn-black btn-full" data-act="request-3-quotes">Get 3 verified quotes</button><p class="trust-line">Your phone number is never sold.</p></div></div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-scope" data-id="hvac">Scope Card</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-why-range" data-trade="' + esc(q.trade) + '" data-range="' + esc(qEval.detail) + '">Why this range</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="qx-open-quoter">AI Quoter</button></div>' +
+      '<button class="btn btn-black btn-full" data-act="request-3-quotes">Get 3 verified quotes</button><p class="trust-line">Your phone number is never sold.</p>' + rtLine("hvac") + '</div></div>' +
       '<div class="section"><div class="sec-label"><span>Snap a photo</span><span>Instant triage</span></div>' +
       '<div class="card card-pad"><div class="sample-grid">' + sampleBtns + '</div>' +
       '<label class="btn btn-outline btn-sm btn-full" style="cursor:pointer">Upload your own photo<input type="file" accept="image/*" id="homePhotoInput" style="display:none"></label>' +
@@ -3072,9 +3155,9 @@ body.simple-mode .page-head{margin-bottom:18px}
     }).join("");
 
     return '<div class="page">' +
-      '<div class="page-head"><span class="page-kicker">Me</span><h1 class="page-h1">' + esc(r.name) + '</h1><p class="page-sub">' + esc(r.sub) + '</p></div>' +
+      '<div class="page-head"><span class="page-kicker">Me</span><h1 class="page-h1">' + esc(r.name) + '</h1><p class="page-sub">' + esc(r.sub) + '</p>' + tuMeBadge() + '</div>' +
       '<div class="section"><div class="sec-label"><span>Settings</span></div><div class="card">' + tRows + sliderRow + '</div></div>' +
-      '<div class="section"><div class="sec-label"><span>Switch role</span></div><div class="card">' + rRows + '</div><div style="margin-top:8px">' + renderMoreRolesSection() + '</div></div>' + renderMeParitySections() +
+      '<div class="section"><div class="sec-label"><span>Switch role</span></div><div class="card">' + rRows + '</div><div style="margin-top:8px">' + renderMoreRolesSection() + '</div></div>' + tuEntryRow() + renderMeParitySections() +
       '<div class="section"><button class="btn btn-black btn-full" data-act="open-talk">' + ICONS.mic + ' Talk to Truss</button><button class="btn btn-outline btn-full" data-act="reset-demo">Reset demo</button></div></div>';
   }
 
@@ -3111,7 +3194,11 @@ body.simple-mode .page-head{margin-bottom:18px}
     var title = "", body = "";
     var slots = ["Thu 9-11 AM", "Fri 1-3 PM", "Sat 9-11 AM"];
 
-    if (activeSheet.type === "psys") {
+    if (activeSheet.type === "psys" && String(activeSheet.id).indexOf("appl-") === 0) {
+      var qad = renderQxSheet({ type: "qx-appl", id: activeSheet.id });
+      if (!qad) return "";
+      title = qad.title; body = qad.body;
+    } else if (activeSheet.type === "psys") {
       var ps = PROP_SYSTEMS.find(function (s) { return s.id === activeSheet.id; });
       if (!ps) return "";
       title = ps.name + " · " + ps.make;
@@ -3119,7 +3206,8 @@ body.simple-mode .page-head{margin-bottom:18px}
       var hist = base ? base.history.map(function (h) { return '<div class="row"><div class="row-main"><span class="row-title">' + esc(h.title) + '</span><span class="row-sub">' + esc(h.date) + ' · ' + esc(h.pro) + '</span></div><strong>' + esc(h.cost) + '</strong></div>'; }).join("") : '<div class="row"><span class="row-sub">No service logged yet.</span></div>';
       body = '<div class="card card-pad">' + kv("Installed", String(ps.installed)) + kv("Age", (2026 - ps.installed) + " years") + kv("Warranty", ps.warranty) + kv("Model / serial", ps.model) + kv("Next service", ps.next) + '</div>' +
         '<div class="sec-label"><span>Service history</span></div><div class="card">' + hist + '</div>' +
-        '<div style="display:flex;gap:8px"><button class="btn btn-black" style="flex:1" data-act="book-psys" data-id="' + ps.id + '">Book service</button><button class="btn btn-outline" style="flex:1" data-act="ask-psys" data-id="' + ps.id + '">Ask Truss</button></div>';
+        '<div style="display:flex;gap:8px"><button class="btn btn-black" style="flex:1" data-act="book-psys" data-id="' + ps.id + '">Book service</button><button class="btn btn-outline" style="flex:1" data-act="ask-psys" data-id="' + ps.id + '">Ask Truss</button></div>' +
+        '<button class="btn btn-outline btn-full" data-act="qx-quote-sys" data-id="' + ps.id + '">Quote repair with model attached</button>';
     } else if (activeSheet.type === "doc") {
       var dc = PROP_DOCS.find(function (x) { return x.id === activeSheet.id; });
       title = dc ? dc.name : "Document";
@@ -3134,7 +3222,7 @@ body.simple-mode .page-head{margin-bottom:18px}
       title = "Switch role";
       body = '<div class="card">' + ROLES.map(function (role) {
         return '<button class="row row-click" data-act="switch-role" data-role="' + role.id + '"><div class="row-main"><span class="row-title">' + esc(role.name) + '</span><span class="row-sub">' + esc(role.sub) + '</span></div><div class="row-right">' + (role.id === state.role ? '<span class="pill pill-dark">Active</span>' : ICONS.chevRight) + '</div></button>';
-      }).join("") + '</div><div style="margin-top:8px">' + renderMoreRolesSection() + '</div>';
+      }).join("") + '</div><div style="margin-top:8px">' + renderMoreRolesSection() + '</div><button class="btn btn-outline btn-full" style="margin-top:10px" data-act="tu-open">Test Users (36)</button>';
     } else if (activeSheet.type === "updates") {
       title = "Updates";
       ensureParityState(); body = '<div class="card">' + (state.updates.length === 0 ? '<div class="row"><span class="row-sub">No updates yet.</span></div>' : state.updates.slice(0, 12).map(function (u) {
@@ -3177,7 +3265,7 @@ body.simple-mode .page-head{margin-bottom:18px}
       body = '<div class="row-sub">' + esc(aItem.sub) + ' · ' + esc(aItem.slot || "Pending") + ' · ' + esc(aItem.price || "") + '</div>' +
         '<div class="sec-label"><span>Reschedule</span></div><div class="slot-grid">' +
         slots.map(function (s) { return '<button class="slot-btn ' + (aItem.slot === s ? "on" : "") + '" data-act="reschedule-activity" data-id="' + aItem.id + '" data-slot="' + esc(s) + '">' + esc(s) + '</button>'; }).join("") +
-        '</div>' + renderActivityLifecycleExtras(aItem) + '<div style="display:flex;gap:8px;margin-top:4px"><button class="btn btn-outline" style="flex:1" data-act="done-activity" data-id="' + aItem.id + '">Mark Done</button><button class="btn btn-danger-outline" style="flex:1" data-act="cancel-activity" data-id="' + aItem.id + '">Cancel</button></div>';
+        '</div>' + (aItem.qxPacket ? qxPacketHtml(aItem.qxPacket) : "") + rtLine(rtCompanyForActivity(aItem)) + renderActivityLifecycleExtras(aItem) + '<div style="display:flex;gap:8px;margin-top:4px"><button class="btn btn-outline" style="flex:1" data-act="done-activity" data-id="' + aItem.id + '">Mark Done</button><button class="btn btn-danger-outline" style="flex:1" data-act="cancel-activity" data-id="' + aItem.id + '">Cancel</button></div>';
     } else if (activeSheet.type === "listing") {
       var l = state.realtorListings.find(function (x) { return x.id === activeSheet.id; });
       if (!l) return "";
@@ -3186,6 +3274,18 @@ body.simple-mode .page-head{margin-bottom:18px}
         '<div class="row-sub">' + esc(l.notes) + '</div><button class="btn btn-black btn-full" data-act="share-packet" data-id="' + l.id + '">Share verified buyer packet</button>';
     }
 
+    if (!title && activeSheet.type === "rt-ratings") {
+      var rtS = rtRenderSheet(activeSheet);
+      title = rtS.title; body = rtS.body;
+    }
+    if (!title && activeSheet.type === "tu-users") {
+      var tuS = tuRenderSheet();
+      title = tuS.title; body = tuS.body;
+    }
+    if (!title && String(activeSheet.type).indexOf("qx-") === 0) {
+      var qxS = renderQxSheet(activeSheet);
+      if (qxS) { title = qxS.title; body = qxS.body; }
+    }
     if (!title) {
       var ps2 = renderParitySheet(activeSheet);
       if (ps2) { title = ps2.title; body = ps2.body; } else { return ""; }
@@ -3247,6 +3347,8 @@ body.simple-mode .page-head{margin-bottom:18px}
         if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }
       };
     }
+    bindQxInputs();
+    bindTuInputs();
     var exitBtn = document.getElementById("exitBtn");
     if (exitBtn) {
       exitBtn.onclick = function () {
@@ -3407,6 +3509,8 @@ body.simple-mode .page-head{margin-bottom:18px}
       render();
     } else if (act === "switch-role") {
       state.role = el.dataset.role;
+      if (state.tu) state.tu.active = tuFind(state.role) ? state.role : null;
+      tuSetHash(state.role);
       state.tab = 0;
       state.exploreOverlay = false;
       state.recordHome = null;
@@ -3640,6 +3744,12 @@ body.simple-mode .page-head{margin-bottom:18px}
         render();
         showToast("Approved " + la.title);
       }
+    } else if (handleRtAction(act, el)) {
+      return;
+    } else if (handleTuAction(act, el)) {
+      return;
+    } else if (handleQxAction(act, el)) {
+      return;
     } else if (handleParityAction(act, el)) {
       return;
     } else if (act === "reset-demo") {
@@ -3970,6 +4080,25 @@ body.simple-mode .page-head{margin-bottom:18px}
       var t = String(q || "").toLowerCase();
       var r = state.role;
       var asking = /\?\s*$/.test(t) && /^(what|what'?s|when|who|which|how|is|are|do|does|can you tell|status)/.test(t.trim());
+      if (/\breviews?\b|\bratings?\b|tech rating|rate (the |my )?(company|tech)/.test(t)) {
+        return { text: "Ratings come in three tiers from verified jobs: the company, the technician who was dispatched, and individual solo pros and homeowners.", card: { k: "Ratings & Reviews", t: "Dana HVAC 4.9 \u2605 · Tech Marcus D. 4.96 \u2605", s: "Company · Employees · Individual", btn: { label: "Open Ratings & Reviews", act: "rt-open" } } };
+      }
+      if (/test users?|test accounts?/.test(t)) {
+        return { text: "There is a test user for each of the 36 customer types. Pick one to switch the app into that session.", card: { k: "Testing", t: "Test Users (36)", s: "Search, filter by category, copy test links", btn: { label: "Open Test Users", act: "tu-open" } } };
+      }
+      if (/\badd (an? )?appliance|nameplate|scan (an? )?(appliance|label)/.test(t)) {
+        return { text: "Add it from Systems & Appliances. Scan the nameplate and the brand, model, serial, install year, and warranty fill in.", card: { k: "Property Record", t: "Add appliance", s: "Nameplate scan · model, serial, warranty", btn: { label: "Add appliance", act: "qx-add-appl" } } };
+      }
+      if (/blueprint|floor ?plan/.test(t)) {
+        return { text: "Upload a blueprint or floor plan to the Property Record. Room dimensions and square footage are measured and stay private until you share them.", card: { k: "Property Record", t: "Blueprint / floor plan", s: "Room dimensions · sq ft · ceiling height", btn: { label: "Upload blueprint", act: "qx-bp" } } };
+      }
+      if (/labor rate|hourly rate|rate card|material cost|product cost/.test(t)) {
+        var qxR = qxEnsure().rates;
+        return { text: "Your rate card: " + qxMoney(qxNum(qxR.standard, 115)) + "/hr standard, " + qxMoney(qxNum(qxR.emergency, 165)) + "/hr after-hours, " + qxMoney(qxNum(qxR.trip, 89)) + " trip fee. Material costs and markup feed every AI Quoter estimate.", card: { k: "Pro workspace", t: "Rate Card & Material Costs", s: "Hourly labor rates · product & material catalog", btn: { label: "Open rate card", act: "qx-rates" } } };
+      }
+      if (/ai quote|quote from (a |the )?(video|walkthrough|blueprint|floor ?plan)|quoter|video quote/.test(t)) {
+        return { text: "The AI Quoter prices the job from a walkthrough video, blueprint dimensions, the attached model and serial, local comps, and the pro's labor and material rates.", card: { k: "AI Quoter", t: "Video · blueprint · model · local comps", s: "Itemized labor and materials from the pro rate card", btn: { label: "Open AI Quoter", act: "qx-quoter" } } };
+      }
       if (r === "PRO" && /\b(take|claim|accept|grab)\b/.test(t) && /job|am|pm|diagnostic|capacitor|ready|it\b/.test(t)) return doClaim(t);
       if ((r === "HOME" || r === "LORD") && !asking && /\b(book|approve|schedule|confirm)\b/.test(t) && /tune|ac\b|hvac|dana|thursday|it\b|visit|service/.test(t) && !/quote/.test(t)) {
         if (r === "HOME") return doBookTuneUp();
@@ -4064,6 +4193,20 @@ body.simple-mode .page-head{margin-bottom:18px}
       } else if (d === "hoa-action") {
         state.hoaClubhouse = true; state.hoaVote = "Aqua $46.9K";
         saveState(); refreshApp(); b.disabled = true; b.textContent = "Done · Recorded";
+      } else if (d === "rt-open") {
+        closeTalk(); rtEnsure().tab = "company"; activeSheet = { type: "rt-ratings", company: "hvac" }; render();
+      } else if (d === "tu-open") {
+        closeTalk(); activeSheet = { type: "tu-users" }; render();
+      } else if (d === "qx-add-appl") {
+        closeTalk(); activeSheet = { type: "qx-add-appl" }; render();
+      } else if (d === "qx-bp") {
+        closeTalk(); activeSheet = { type: "qx-bp" }; render();
+      } else if (d === "qx-quoter") {
+        closeTalk(); qxOpenQuoter({});
+      } else if (d === "qx-rates") {
+        closeTalk(); state.role = "PRO"; state.tab = 3; state.exploreOverlay = false; state.recordHome = null;
+        state.propOpen = Object.assign({}, state.propOpen, { "pro-rates": true });
+        saveState(); window.scrollTo(0, 0); render();
       } else if (d === "open-care") {
         closeTalk(); activeSheet = { type: "care-plan" }; render();
       } else if (d === "open-compare") {
@@ -4288,7 +4431,828 @@ body.simple-mode .page-head{margin-bottom:18px}
     window.TrussTalk = { open: openTalk, close: closeTalk, send: sendUser, startCall: startCall, endCall: endCall };
   }
 
+
+  // ===== KURL-89: Appliances + nameplate scan, Blueprint upload, Pro Rate Card, AI Quoter =====
+  var QX_CATS = ["Kitchen", "Laundry", "HVAC", "Pool", "Plumbing", "Electrical", "Other"];
+  var QX_SAMPLE_PLATE = { category: "Kitchen", name: "Refrigerator", brand: "Sub-Zero", model: "BI-42S/S", serial: "SZ42-90814", installed: "2021", warranty: "Sealed system warranty to 2033" };
+  var QX_ROOMS = [
+    { name: "Kitchen", dims: "14x18 ft", sqft: 252 },
+    { name: "Primary Bath", dims: "12x15 ft", sqft: 180 },
+    { name: "Living & Dining", dims: "20x24 ft", sqft: 480 }
+  ];
+  var QX_VIDEO_NOTES = {
+    appl: "Detected: 42-in built-in fridge compressor rattle, tight cabinet clearance, 15A outlet behind unit",
+    dsgn: "Detected: kitchen island plumbing rough-in, 252 sq ft tile tear-out",
+    hvac: "Detected: condenser fan not spinning, swollen 45/5 MFD run capacitor, clear side access",
+    plumb: "Detected: 50-gal water heater seepage at base, accessible shutoff valve",
+    elec: "Detected: 200A panel with 2 open slots, warm double-tapped breaker",
+    roof: "Detected: lifted shingles on south slope, cracked pipe boot",
+    pool: "Detected: pool pump seal leak, corroded unions",
+    lawn: "Detected: 2 irrigation zones with low pressure, dry patches",
+    clean: "Detected: 4 bed, 3 bath layout, tile and hardwood floors",
+    pest: "Detected: termite mud tubes along garage slab edge",
+    handy: "Detected: loose gate latch, 2 sticking interior doors",
+    paint: "Detected: faded exterior stucco, hairline cracks near trim",
+    win: "Detected: 6 single-pane windows on west elevation",
+    fence: "Detected: leaning fence section, broken gate latch",
+    gutter: "Detected: clogged rear gutters, mildew on north wall",
+    hol: "Detected: roofline 120 ft, 2 mature palms"
+  };
+  var QX_EST = {
+    appl: { hours: 1.5, mats: [["m-relay", 1]], comps: "12 verified 33629 jobs", median: 465, sys: ["Refrigerator", "Water Heater"] },
+    hvac: { hours: 1.5, mats: [["m-cap", 1], ["m-r410", 2]], comps: "16 verified 33629 jobs", median: 385, sys: ["HVAC"] },
+    plumb: { hours: 2, mats: [["m-wh", 1]], comps: "9 verified 33629 jobs", median: 2050, sys: ["Water Heater", "Plumbing"] },
+    elec: { hours: 8, mats: [["m-panel", 1]], comps: "7 verified 33629 jobs", median: 2850, sys: ["Electrical Panel"] },
+    dsgn: { hours: 60, mats: [["m-finish", "kitchen"]], comps: "8 verified 33629 jobs", median: 24500, sys: ["Kitchen"] },
+    roof: { hours: 6, mats: [], comps: "11 verified 33629 jobs", median: 1600, sys: ["Roof"] },
+    pool: { hours: 2, mats: [], comps: "6 verified 33629 jobs", median: 480, sys: ["Pool"] },
+    lawn: { hours: 2, mats: [], comps: "15 verified 33629 jobs", median: 260, sys: [] },
+    clean: { hours: 4, mats: [], comps: "18 verified 33629 jobs", median: 195, sys: [] },
+    pest: { hours: 1.5, mats: [], comps: "10 verified 33629 jobs", median: 145, sys: [] },
+    handy: { hours: 2, mats: [], comps: "24 verified 33629 jobs", median: 165, sys: [] },
+    paint: { hours: 16, mats: [], comps: "9 verified 33629 jobs", median: 1800, sys: [] },
+    win: { hours: 6, mats: [], comps: "5 verified 33629 jobs", median: 5200, sys: [] },
+    fence: { hours: 2, mats: [], comps: "6 verified 33629 jobs", median: 240, sys: [] },
+    gutter: { hours: 2, mats: [], comps: "8 verified 33629 jobs", median: 190, sys: [] },
+    hol: { hours: 5, mats: [], comps: "4 verified 33629 jobs", median: 700, sys: [] }
+  };
+  function qxRatesDefault() { return { standard: 115, emergency: 165, trip: 89, helper: 55 }; }
+  function qxMatsDefault() {
+    return [
+      { id: "m-cap", name: "Dual Run Capacitor 45/5 MFD", unit: "each", cost: 38, markup: 20 },
+      { id: "m-r410", name: "R-410A Refrigerant", unit: "per lb", cost: 65, markup: 15 },
+      { id: "m-wh", name: "Rheem 50-gal Water Heater", unit: "each", cost: 740, markup: 15 },
+      { id: "m-pex", name: "PEX Supply Line", unit: "per linear ft", cost: 8.5, markup: 20 },
+      { id: "m-panel", name: "Square D 200A Breaker Panel", unit: "each", cost: 620, markup: 15 },
+      { id: "m-finish", name: "Cabinet & Tile Finish Allowance", unit: "per sq ft", cost: 42, markup: 15 },
+      { id: "m-relay", name: "Sub-Zero Compressor Start Relay", unit: "each", cost: 145, markup: 20 }
+    ];
+  }
+  function qxDraftDefault() { return { category: "Kitchen", name: "", brand: "", model: "", serial: "", installed: "", warranty: "", scanned: "" }; }
+  function qxEnsure() {
+    if (!state.qx) state.qx = {};
+    var q = state.qx;
+    if (!Array.isArray(q.appliances)) q.appliances = [];
+    if (!q.applDraft) q.applDraft = qxDraftDefault();
+    if (!q.rates) q.rates = qxRatesDefault();
+    if (!Array.isArray(q.materials)) q.materials = qxMatsDefault();
+    if (!q.matDraft) q.matDraft = { name: "", unit: "each", cost: "", markup: "" };
+    if (!q.quoter) q.quoter = { job: "appl", video: null, bp: false, applId: "", emergency: false };
+    return q;
+  }
+  function qxNum(v, d) { var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isFinite(n) && n >= 0 ? n : d; }
+  function qxMoney(n) {
+    n = Math.round((Number(n) || 0) * 100) / 100;
+    var s = n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    return "$" + s;
+  }
+  function qxRound5(n) { return Math.round(n / 5) * 5; }
+  function qxFindSys(id) {
+    var q = qxEnsure();
+    var s = PROP_SYSTEMS.find(function (x) { return x.id === id; });
+    if (s) return { kind: "sys", id: s.id, name: s.name, brand: s.make, model: s.model, serial: "", installed: s.installed, warranty: s.warranty, shared: null, category: "" };
+    var a = q.appliances.find(function (x) { return x.id === id; });
+    if (a) return Object.assign({ kind: "appl" }, a);
+    return null;
+  }
+  function qxSysSpec(s) {
+    if (!s) return "";
+    if (s.kind === "appl") return s.name + " · " + s.brand + " " + s.model + " · Serial " + s.serial + " · " + s.installed + " · " + s.warranty;
+    return s.name + " · " + s.model;
+  }
+  function qxJobForSys(s) {
+    if (!s) return "appl";
+    if (s.kind === "appl") {
+      if (s.category === "HVAC") return "hvac";
+      if (s.category === "Pool") return "pool";
+      if (s.category === "Plumbing") return "plumb";
+      if (s.category === "Electrical") return "elec";
+      return "appl";
+    }
+    return { "sys-hvac": "hvac", "sys-roof": "roof", "sys-wh": "plumb", "sys-elec": "elec", "sys-plumb": "plumb" }[s.id] || "appl";
+  }
+  function qxJobName(id) {
+    if (id === "dsgn") return "Kitchen Remodel";
+    var s = SERVICE_CATALOG.find(function (x) { return x.id === id; });
+    return s ? s.group : "Appliance Repair";
+  }
+  function qxBpShared() { return !!(state.sharePrefs && state.sharePrefs.blueprint); }
+
+  function qxCalc() {
+    var q = qxEnsure();
+    var Q = q.quoter;
+    var est = QX_EST[Q.job] || QX_EST.appl;
+    var rate = Q.emergency ? qxNum(q.rates.emergency, 165) : qxNum(q.rates.standard, 115);
+    var trip = qxNum(q.rates.trip, 89);
+    var labor = est.hours * rate;
+    var mats = est.mats.map(function (m) {
+      var item = q.materials.find(function (x) { return x.id === m[0]; });
+      if (!item) return null;
+      var qty = m[1] === "kitchen" ? (Q.bp && q.blueprint ? 252 : 200) : m[1];
+      var unit = qxNum(item.cost, 0), mk = qxNum(item.markup, 0);
+      return { name: item.name, unit: item.unit, qty: qty, unitCost: unit, markup: mk, total: qty * unit * (1 + mk / 100) };
+    }).filter(Boolean);
+    var matTotal = mats.reduce(function (s, m) { return s + m.total; }, 0);
+    var mid = labor + trip + matTotal;
+    return { est: est, rate: rate, trip: trip, hours: est.hours, labor: labor, mats: mats, matTotal: matTotal, mid: mid, low: qxRound5(mid * 0.9), high: qxRound5(mid * 1.12) };
+  }
+
+  // ---------- Systems & Appliances ----------
+  function qxSystemsRows() {
+    var q = qxEnsure();
+    var yr2 = 2026;
+    var sysRows = PROP_SYSTEMS.map(function (s) {
+      return '<button class="row row-click" data-act="open-psys" data-id="' + s.id + '"><div class="row-main"><span class="row-title">' + esc(s.name) + ' · ' + esc(s.make) + '</span><span class="row-sub">' + (yr2 - s.installed) + ' yrs · ' + esc(s.warranty) + '</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>';
+    }).join("");
+    var applRows = q.appliances.map(function (a) {
+      return '<button class="row row-click" data-act="open-psys" data-id="' + a.id + '"><div class="row-main"><span class="row-title">' + esc(a.name) + ' · ' + esc(a.brand) + ' ' + esc(a.model) + '</span><span class="row-sub">' + esc(a.category) + ' · ' + esc(a.installed) + ' · ' + esc(a.warranty) + '</span></div><div class="row-right"><span class="vtag ' + (a.shared ? "vtag-shared" : "vtag-private") + '">' + (a.shared ? "Shared" : "Private") + '</span>' + ICONS.chevRight + '</div></button>';
+    }).join("");
+    return sysRows + applRows;
+  }
+  function qxSystemsCount() { return PROP_SYSTEMS.length + qxEnsure().appliances.length; }
+  function qxAddApplianceBtn() {
+    return '<button class="btn btn-outline btn-full qx-addbtn" data-act="qx-open-add-appl">+ Add appliance</button>';
+  }
+  function qxField(label, id, key, val, type, ph) {
+    return '<label class="qx-fld"><span>' + esc(label) + '</span><input class="input" id="' + id + '" data-qx-draft="' + key + '" type="' + (type || "text") + '" value="' + esc(val) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : "") + '></label>';
+  }
+  function qxRenderAddAppliance() {
+    var d = qxEnsure().applDraft;
+    var cats = QX_CATS.map(function (c) { return '<option value="' + c + '"' + (d.category === c ? " selected" : "") + '>' + c + '</option>'; }).join("");
+    return {
+      title: "Add appliance",
+      body:
+        '<div class="qx-scan">' +
+        '<label class="btn btn-black" style="flex:1;cursor:pointer">Scan nameplate photo<input type="file" accept="image/*" capture="environment" id="qxPlateInput" class="qx-file"></label>' +
+        '<button class="btn btn-outline" style="flex:1" data-act="qx-sample-plate">Use sample nameplate</button></div>' +
+        (d.scanned ? '<div class="qx-scanned"><span class="pill pill-dark">Nameplate read</span><span class="row-sub">' + esc(d.scanned) + '</span></div>' : "") +
+        '<label class="qx-fld"><span>Category</span><select class="input" id="qxACat" data-qx-draft="category">' + cats + '</select></label>' +
+        qxField("Appliance name", "qxAName", "name", d.name, "text", "Refrigerator") +
+        '<div class="qx-grid2">' +
+        qxField("Brand / Make", "qxABrand", "brand", d.brand) +
+        qxField("Model #", "qxAModel", "model", d.model) +
+        qxField("Serial #", "qxASerial", "serial", d.serial) +
+        qxField("Install year", "qxAYear", "installed", d.installed, "number") +
+        '</div>' +
+        qxField("Warranty", "qxAWarr", "warranty", d.warranty) +
+        '<div class="vis-row qx-priv"><span class="vtag vtag-private">Owner-controlled · Private by default</span></div>' +
+        '<button class="btn btn-black btn-full" data-act="qx-save-appl">Save appliance</button>'
+    };
+  }
+  function qxRenderApplDetail(id) {
+    var a = qxEnsure().appliances.find(function (x) { return x.id === id; });
+    if (!a) return null;
+    return {
+      title: a.name + " · " + a.brand,
+      body: '<div class="card card-pad">' + kv("Category", a.category) + kv("Brand / Make", a.brand) + kv("Model #", a.model) + kv("Serial #", a.serial) + kv("Installed", String(a.installed)) + kv("Age", (2026 - (parseInt(a.installed, 10) || 2026)) + " years") + kv("Warranty", a.warranty) + '</div>' +
+        '<div class="vis-row"><span class="vtag ' + (a.shared ? "vtag-shared" : "vtag-private") + '">' + (a.shared ? "Shared with matched pros" : "Owner-controlled · Private by default") + '</span><button class="vis-btn" role="switch" aria-checked="' + !!a.shared + '" data-act="qx-toggle-appl-share" data-id="' + a.id + '">' + (a.shared ? "Shared" : "Share") + '</button></div>' +
+        '<button class="btn btn-black btn-full" data-act="qx-quote-sys" data-id="' + a.id + '">Quote repair with model attached</button>' +
+        '<button class="btn btn-outline btn-full" data-act="qx-remove-appl" data-id="' + a.id + '">Remove appliance</button>'
+    };
+  }
+
+  // ---------- Blueprint ----------
+  function qxBlueprintBlock(where) {
+    var q = qxEnsure();
+    var bp = q.blueprint;
+    if (!bp) {
+      return '<div class="qx-bp" data-qx-bp="' + where + '"><button class="btn btn-outline btn-full" data-act="qx-open-bp">Upload blueprint / floor plan</button></div>';
+    }
+    var shared = qxBpShared();
+    var rows = QX_ROOMS.map(function (r) { return kv(r.name, r.dims + " (" + r.sqft + " sq ft)"); }).join("");
+    return '<div class="qx-bp" data-qx-bp="' + where + '">' +
+      '<div class="card card-pad qx-bp-card"><div class="qx-bp-head"><strong>' + esc(bp.name) + '</strong><span class="pill pill-dark">Measured</span></div>' +
+      rows + kv("Total conditioned", "2,840 sq ft") + kv("Ceiling height", "10 ft") + '</div>' +
+      '<div class="vis-row"><span class="vtag ' + (shared ? "vtag-shared" : "vtag-private") + '">' + (shared ? "Shared on active quotes & jobs" : "Owner-controlled · Private by default") + '</span><button class="vis-btn" role="switch" aria-checked="' + shared + '" data-act="qx-toggle-bp-share" aria-label="Share blueprint on active quotes and jobs">' + (shared ? "Shared" : "Share") + '</button></div>' +
+      '<div style="display:flex;gap:8px"><button class="btn btn-black btn-sm" style="flex:1" data-act="qx-bp-quote">Use in AI Quoter</button><button class="btn btn-outline btn-sm" data-act="qx-bp-remove">Remove</button></div>' +
+      '</div>';
+  }
+  function qxRenderBpSheet() {
+    var q = qxEnsure();
+    return {
+      title: "Blueprint / floor plan",
+      body: (q.blueprint ? "" :
+        '<div class="qx-scan">' +
+        '<label class="btn btn-black" style="flex:1;cursor:pointer">Upload file<input type="file" accept=".pdf,image/*" id="qxBpInput" class="qx-file"></label>' +
+        '<button class="btn btn-outline" style="flex:1" data-act="qx-sample-bp">Load sample floor plan</button></div>') +
+        (q.blueprint ? qxBlueprintBlock("sheet") : '<div class="card card-pad"><div class="row-title">4821_Bayshore_Main_Floor.pdf</div><div class="row-sub">PDF or image</div></div>') +
+        (q.blueprint ? "" : '<div class="vis-row qx-priv"><span class="vtag vtag-private">Owner-controlled · Private by default</span></div>')
+    };
+  }
+  function qxLoadBlueprint(name) {
+    var q = qxEnsure();
+    q.blueprint = { name: name || "4821_Bayshore_Main_Floor.pdf", loaded: Date.now() };
+    if (!state.sharePrefs) state.sharePrefs = {};
+    saveState();
+  }
+
+  // ---------- Pro Rate Card ----------
+  function qxRateField(label, key, suffix) {
+    var v = qxEnsure().rates[key];
+    return '<label class="qx-rate"><span>' + esc(label) + '</span><span class="qx-rate-in"><i>$</i><input class="input" type="number" inputmode="decimal" min="0" step="1" data-qx-rate="' + key + '" value="' + esc(v) + '" aria-label="' + esc(label) + '"><em>' + esc(suffix) + '</em></span></label>';
+  }
+  function qxRateCardBody() {
+    var q = qxEnsure();
+    var rows = q.materials.map(function (m) {
+      return '<div class="qx-mat" data-mat="' + m.id + '"><div class="qx-mat-name"><span class="row-title">' + esc(m.name) + '</span><span class="row-sub">' + esc(m.unit) + ' · sells ' + qxMoney(qxNum(m.cost, 0) * (1 + qxNum(m.markup, 0) / 100)) + '</span></div>' +
+        '<label class="qx-mini"><span>Cost $</span><input class="input" type="number" inputmode="decimal" min="0" step="0.5" data-qx-mat="' + m.id + '" data-f="cost" value="' + esc(m.cost) + '" aria-label="' + esc(m.name) + ' cost"></label>' +
+        '<label class="qx-mini"><span>Markup %</span><input class="input" type="number" inputmode="decimal" min="0" step="1" data-qx-mat="' + m.id + '" data-f="markup" value="' + esc(m.markup) + '" aria-label="' + esc(m.name) + ' markup"></label>' +
+        '<button class="qx-x" data-act="qx-mat-remove" data-id="' + m.id + '" aria-label="Remove ' + esc(m.name) + '">\x26times;</button></div>';
+    }).join("");
+    var d = q.matDraft;
+    return '<div class="sec-label"><span>Hourly labor rates</span></div><div class="card card-pad qx-rates">' +
+      qxRateField("Standard hourly rate", "standard", "/hr") +
+      qxRateField("Emergency / after-hours rate", "emergency", "/hr") +
+      qxRateField("Diagnostic / trip fee", "trip", "flat") +
+      qxRateField("Helper / 2nd tech rate", "helper", "/hr") + '</div>' +
+      '<div class="sec-label"><span>Product & material costs</span><span>' + q.materials.length + ' items</span></div><div class="card qx-mats">' + rows + '</div>' +
+      '<div class="card card-pad qx-matform"><div class="row-title">+ Add material / product</div>' +
+      '<input class="input" id="qxMName" data-qx-matdraft="name" type="text" placeholder="Item name" aria-label="Item name" value="' + esc(d.name) + '">' +
+      '<div class="qx-grid3"><input class="input" data-qx-matdraft="unit" type="text" placeholder="Unit" aria-label="Unit" value="' + esc(d.unit) + '"><input class="input" data-qx-matdraft="cost" type="number" inputmode="decimal" placeholder="Unit cost $" aria-label="Unit cost" value="' + esc(d.cost) + '"><input class="input" data-qx-matdraft="markup" type="number" inputmode="decimal" placeholder="Markup %" aria-label="Markup percent" value="' + esc(d.markup) + '"></div>' +
+      '<button class="btn btn-black btn-full" data-act="qx-mat-add">Add to catalog</button></div>' +
+      '<button class="btn btn-outline btn-full" data-act="qx-open-quoter" data-job="hvac">Preview in AI Quoter</button>';
+  }
+
+  // ---------- AI Quoter ----------
+  function qxRenderQuoter() {
+    var q = qxEnsure();
+    var Q = q.quoter;
+    var c = qxCalc();
+    var opts = SERVICE_CATALOG.map(function (s) { return '<option value="' + s.id + '"' + (Q.job === s.id ? " selected" : "") + '>' + esc(qxJobName(s.id)) + '</option>'; }).join("");
+    var sysOpts = '<option value="">None</option>' + PROP_SYSTEMS.map(function (s) { return '<option value="' + s.id + '"' + (Q.applId === s.id ? " selected" : "") + '>' + esc(s.name + " · " + s.make) + '</option>'; }).join("") +
+      q.appliances.map(function (a) { return '<option value="' + a.id + '"' + (Q.applId === a.id ? " selected" : "") + '>' + esc(a.name + " · " + a.brand + " " + a.model) + '</option>'; }).join("");
+    var sys = Q.applId ? qxFindSys(Q.applId) : null;
+    var bpOn = !!(Q.bp && q.blueprint);
+    var video = Q.video;
+
+    var inputs = '<div class="sec-label"><span>Inputs</span></div><div class="card card-pad qx-qin">' +
+      '<label class="qx-fld"><span>Service / job type</span><select class="input" id="qxQJob" data-qx-q="job">' + opts + '</select></label>' +
+      '<div class="qx-fld"><span>Customer walkthrough video</span>' +
+      (video
+        ? '<div class="qx-video"><div class="qx-video-thumb">' + (video.src ? '<video src="' + video.src + '" muted playsinline controls preload="metadata"></video>' : '<span>0:18</span>') + '</div><div class="qx-video-meta"><strong>' + esc(video.name) + '</strong><span class="row-sub">' + esc(QX_VIDEO_NOTES[Q.job] || QX_VIDEO_NOTES.appl) + '</span></div><button class="qx-x" data-act="qx-q-video-remove" aria-label="Remove video">\x26times;</button></div>'
+        : '<div class="qx-scan"><label class="btn btn-outline btn-sm" style="flex:1;cursor:pointer">Upload video<input type="file" accept="video/*" id="qxVideoInput" class="qx-file"></label><button class="btn btn-outline btn-sm" style="flex:1" data-act="qx-sample-video">Use sample 18s walkthrough video</button></div>') +
+      '</div>' +
+      '<div class="qx-line"><div class="row-main"><span class="row-title">Blueprint / floor plan</span><span class="row-sub">' + (q.blueprint ? (bpOn ? "Kitchen 14x18 ft (252 sq ft) · Total 2,840 sq ft · 10 ft ceilings" : esc(q.blueprint.name) + " on file") : "No blueprint on file") + '</span></div>' +
+      (q.blueprint
+        ? '<button class="vis-btn" role="switch" aria-checked="' + bpOn + '" data-act="qx-q-bp" aria-label="Use blueprint">' + (bpOn ? "Attached" : "Attach") + '</button>'
+        : '<button class="btn btn-outline btn-sm" data-act="qx-sample-bp" data-attach="1">Attach sample</button>') + '</div>' +
+      '<label class="qx-fld"><span>Home system / appliance</span><select class="input" id="qxQSys" data-qx-q="applId">' + sysOpts + '</select></label>' +
+      (sys ? '<div class="qx-spec">' + kv("Make", sys.brand) + (sys.kind === "appl" ? kv("Model #", sys.model) + kv("Serial #", sys.serial) : kv("Model / serial", sys.model)) + kv("Installed", String(sys.installed)) + kv("Warranty", sys.warranty) + '</div>' : "") +
+      '<div class="qx-line"><div class="row-main"><span class="row-title">After-hours visit</span><span class="row-sub">Uses emergency rate ' + qxMoney(qxNum(q.rates.emergency, 165)) + '/hr</span></div><button class="vis-btn" role="switch" aria-checked="' + !!Q.emergency + '" data-act="qx-q-emergency">' + (Q.emergency ? "On" : "Off") + '</button></div>' +
+      '</div>';
+
+    var matRows = c.mats.length ? c.mats.map(function (m) {
+      return '<div class="kv"><span>' + esc(m.name) + '<br><small>' + m.qty + ' ' + esc(m.unit) + ' × ' + qxMoney(m.unitCost) + ' + ' + m.markup + '% markup</small></span><strong>' + qxMoney(m.total) + '</strong></div>';
+    }).join("") : '<div class="kv"><span>Standard trade materials</span><strong>Included</strong></div>';
+
+    var packet = [];
+    if (sys) packet.push("Model & Serial");
+    if (bpOn) packet.push("Blueprint dims");
+    if (video) packet.push("Walkthrough video");
+
+    var breakdown = '<div class="sec-label"><span>Estimate</span><span>Reyes Air rate card</span></div>' +
+      '<div class="card card-pad qx-est"><span class="qx-k">Estimated total range</span><div class="qx-total" id="qxTotal">' + qxMoney(c.low) + ' - ' + qxMoney(c.high) + '</div>' +
+      '<div class="kv" id="qxLaborLine"><span>Labor<br><small>' + c.hours.toFixed(1) + ' hrs × ' + qxMoney(c.rate) + '/hr' + (Q.emergency ? ' after-hours' : '') + '</small></span><strong>' + qxMoney(c.labor) + '</strong></div>' +
+      '<div class="kv"><span>Diagnostic / trip fee</span><strong>' + qxMoney(c.trip) + '</strong></div>' +
+      '<div class="qx-sub">Materials & parts</div>' + matRows +
+      '<div class="kv qx-mattot"><span>Materials & parts total</span><strong>' + qxMoney(c.matTotal) + '</strong></div>' +
+      '</div>' +
+      '<div class="card card-pad"><div class="kv"><span>Local historical comps<br><small>' + esc(c.est.comps) + ' · Median ' + qxMoney(c.est.median) + '</small></span><strong>33629</strong></div></div>' +
+      '<div class="sec-label"><span>Pre-visit pro packet</span></div><div class="qx-pills" id="qxPacket">' + (packet.length ? packet.map(function (p) { return '<span class="pill pill-dark">' + p + '</span>'; }).join("") : '<span class="pill">Job type only</span>') + '</div>' +
+      '<button class="btn btn-black btn-full" data-act="qx-q-request">Get 3 verified quotes</button><p class="trust-line">Your phone number is never sold.</p>';
+    return { title: "AI Quoter", body: inputs + qxRatingLineForQuoter() + breakdown };
+  }
+  function qxOpenQuoter(opts) {
+    var q = qxEnsure();
+    opts = opts || {};
+    if (opts.job) q.quoter.job = opts.job;
+    if (opts.applId !== undefined) q.quoter.applId = opts.applId;
+    if (opts.bp !== undefined) q.quoter.bp = opts.bp;
+    else if (q.blueprint && !q.quoter.bpOff) q.quoter.bp = true;
+    if (opts.video) q.quoter.video = { name: "walkthrough_18s.mp4", src: "" };
+    activeSheet = { type: "qx-quoter" };
+    saveState(); render();
+  }
+  function qxPacketHtml(p) {
+    var h = '<div class="sec-label"><span>AI Quoter estimate</span></div><div class="card card-pad">' +
+      kv("Estimated range", p.range) + kv("Labor", p.labor) + kv("Materials & parts", p.materials) + kv("Local comps", p.comps) + '</div>';
+    if (p.appliance || p.blueprint || p.video) {
+      h += '<div class="sec-label"><span>Attached for matched pros</span></div><div class="card card-pad">' +
+        (p.appliance ? kv("Appliance / system", p.appliance) : "") +
+        (p.blueprint ? kv("Blueprint", p.blueprint) : "") +
+        (p.video ? kv("Walkthrough video", p.video) : "") + '</div>';
+    }
+    return h;
+  }
+
+  function renderQxSheet(sheet) {
+    qxEnsure();
+    if (sheet.type === "qx-add-appl") return qxRenderAddAppliance();
+    if (sheet.type === "qx-appl") return qxRenderApplDetail(sheet.id);
+    if (sheet.type === "qx-bp") return qxRenderBpSheet();
+    if (sheet.type === "qx-quoter") return qxRenderQuoter();
+    if (sheet.type === "qx-rates") return { title: "Rate Card & Material Costs", body: qxRateCardBody() };
+    return null;
+  }
+
+  function handleQxAction(act, el) {
+    if (act.indexOf("qx-") !== 0) return false;
+    var q = qxEnsure();
+    if (act === "qx-open-add-appl") { activeSheet = { type: "qx-add-appl" }; render(); return true; }
+    if (act === "qx-sample-plate") { q.applDraft = Object.assign(qxDraftDefault(), QX_SAMPLE_PLATE, { scanned: "Sample nameplate" }); saveState(); render(); return true; }
+    if (act === "qx-save-appl") {
+      var d = q.applDraft;
+      if (!String(d.name || "").trim()) { showToast("Add an appliance name"); return true; }
+      q.appliances.push({ id: "appl-" + Date.now(), category: d.category || "Other", name: String(d.name).trim(), brand: d.brand || "", model: d.model || "", serial: d.serial || "", installed: d.installed || "", warranty: d.warranty || "", shared: false });
+      q.applDraft = qxDraftDefault();
+      if (!state.propOpen) state.propOpen = {};
+      state.propOpen.systems = true;
+      activeSheet = null; saveState(); render(); showToast("Appliance saved to Systems & Appliances"); return true;
+    }
+    if (act === "qx-toggle-appl-share") {
+      var a = q.appliances.find(function (x) { return x.id === el.dataset.id; });
+      if (a) a.shared = !a.shared;
+      saveState(); render(); return true;
+    }
+    if (act === "qx-remove-appl") {
+      q.appliances = q.appliances.filter(function (x) { return x.id !== el.dataset.id; });
+      if (q.quoter.applId === el.dataset.id) q.quoter.applId = "";
+      activeSheet = null; saveState(); render(); showToast("Appliance removed"); return true;
+    }
+    if (act === "qx-quote-sys") {
+      var s = qxFindSys(el.dataset.id);
+      qxOpenQuoter({ job: qxJobForSys(s), applId: el.dataset.id }); return true;
+    }
+    if (act === "qx-open-bp") { activeSheet = { type: "qx-bp" }; render(); return true; }
+    if (act === "qx-sample-bp") {
+      qxLoadBlueprint("4821_Bayshore_Main_Floor.pdf");
+      if (el.dataset.attach) { q.quoter.bp = true; saveState(); }
+      render(); showToast("Floor plan measured"); return true;
+    }
+    if (act === "qx-toggle-bp-share") {
+      if (!state.sharePrefs) state.sharePrefs = {};
+      state.sharePrefs.blueprint = !state.sharePrefs.blueprint;
+      saveState(); render(); return true;
+    }
+    if (act === "qx-bp-remove") { q.blueprint = null; q.quoter.bp = false; if (activeSheet && activeSheet.type === "qx-bp") activeSheet = null; saveState(); render(); return true; }
+    if (act === "qx-bp-quote") { qxOpenQuoter({ job: "dsgn", bp: true }); return true; }
+    if (act === "qx-open-quoter") {
+      var job = el.dataset.job || (activeSheet && activeSheet.type === "scope" && activeSheet.id !== "dsgn" ? activeSheet.id : null) || q.quoter.job || "appl";
+      if (activeSheet && activeSheet.type === "scope" && activeSheet.id === "dsgn") job = "dsgn";
+      qxOpenQuoter({ job: job }); return true;
+    }
+    if (act === "qx-sample-video") { q.quoter.video = { name: "walkthrough_18s.mp4", src: "" }; saveState(); render(); return true; }
+    if (act === "qx-q-video-remove") { q.quoter.video = null; saveState(); render(); return true; }
+    if (act === "qx-q-bp") { q.quoter.bp = !q.quoter.bp; q.quoter.bpOff = !q.quoter.bp; saveState(); render(); return true; }
+    if (act === "qx-q-emergency") { q.quoter.emergency = !q.quoter.emergency; saveState(); render(); return true; }
+    if (act === "qx-mat-remove") { q.materials = q.materials.filter(function (x) { return x.id !== el.dataset.id; }); saveState(); render(); return true; }
+    if (act === "qx-mat-add") {
+      var md = q.matDraft;
+      if (!String(md.name || "").trim()) { showToast("Add an item name"); return true; }
+      q.materials.push({ id: "m-" + Date.now(), name: String(md.name).trim(), unit: md.unit || "each", cost: qxNum(md.cost, 0), markup: qxNum(md.markup, 0) });
+      q.matDraft = { name: "", unit: "each", cost: "", markup: "" };
+      saveState(); render(); showToast("Added to material catalog"); return true;
+    }
+    if (act === "qx-q-request") {
+      var c = qxCalc();
+      var Q = q.quoter;
+      var sys = Q.applId ? qxFindSys(Q.applId) : null;
+      var bpOn = !!(Q.bp && q.blueprint);
+      var range = qxMoney(c.low) + " - " + qxMoney(c.high);
+      var packet = {
+        range: range,
+        labor: c.hours.toFixed(1) + " hrs × " + qxMoney(c.rate) + "/hr = " + qxMoney(c.labor),
+        materials: c.mats.length ? c.mats.map(function (m) { return m.name + " " + qxMoney(m.total); }).join(" · ") : "Included",
+        comps: c.est.comps + " · Median " + qxMoney(c.est.median)
+      };
+      if (sys) { packet.appliance = qxSysSpec(sys); if (sys.kind === "appl") { var aa = q.appliances.find(function (x) { return x.id === sys.id; }); if (aa) aa.shared = true; } }
+      if (bpOn) { packet.blueprint = q.blueprint.name + " · Kitchen 14x18 ft (252 sq ft) · Total conditioned 2,840 sq ft · 10 ft ceilings"; if (!state.sharePrefs) state.sharePrefs = {}; state.sharePrefs.blueprint = true; }
+      if (Q.video) packet.video = Q.video.name + " · " + (QX_VIDEO_NOTES[Q.job] || QX_VIDEO_NOTES.appl);
+      var bits = [];
+      if (sys) bits.push(sys.kind === "appl" ? sys.brand + " " + sys.model : sys.name);
+      if (bpOn) bits.push("Blueprint 2,840 sq ft");
+      if (Q.video) bits.push("Walkthrough video");
+      state.homeActivity.unshift({ id: "ha" + Date.now(), title: "3 Verified Quotes · AI Quoter · " + qxJobName(Q.job), sub: "Tampa Bay 33629 · " + (bits.length ? bits.join(" · ") : "phone never sold"), price: range, slot: "Due within 24h", status: "Requested", qxPacket: packet });
+      addUpdate("HOME", "3 verified quotes requested", qxJobName(Q.job) + " · AI Quoter · " + range);
+      q.quoter = { job: Q.job, video: null, bp: false, applId: "", emergency: false };
+      activeSheet = null; saveState(); render(); showToast("Requested 3 verified quotes · " + range); return true;
+    }
+    return false;
+  }
+
+  function bindQxInputs() {
+    qxEnsure();
+    var q = state.qx;
+    document.querySelectorAll("[data-qx-draft]").forEach(function (inp) {
+      var h = function () { q.applDraft[inp.dataset.qxDraft] = inp.value; saveState(); };
+      inp.oninput = h; inp.onchange = h;
+    });
+    var plate = document.getElementById("qxPlateInput");
+    if (plate) plate.onchange = function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      q.applDraft = Object.assign(qxDraftDefault(), QX_SAMPLE_PLATE, { scanned: f.name });
+      saveState(); render();
+    };
+    var bpIn = document.getElementById("qxBpInput");
+    if (bpIn) bpIn.onchange = function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      qxLoadBlueprint(f.name); render(); showToast("Floor plan measured");
+    };
+    var vid = document.getElementById("qxVideoInput");
+    if (vid) vid.onchange = function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var done = function (src) { q.quoter.video = { name: f.name, src: src || "" }; saveState(); render(); };
+      if (f.size < 1500000) { var r = new FileReader(); r.onload = function () { done(r.result); }; r.onerror = function () { done(""); }; r.readAsDataURL(f); } else done("");
+    };
+    document.querySelectorAll("[data-qx-q]").forEach(function (sel) {
+      sel.onchange = function () { q.quoter[sel.dataset.qxQ] = sel.value; saveState(); render(); };
+    });
+    document.querySelectorAll("[data-qx-rate]").forEach(function (inp) {
+      inp.onchange = function () { q.rates[inp.dataset.qxRate] = qxNum(inp.value, q.rates[inp.dataset.qxRate]); saveState(); render(); };
+    });
+    document.querySelectorAll("[data-qx-mat]").forEach(function (inp) {
+      inp.onchange = function () {
+        var m = q.materials.find(function (x) { return x.id === inp.dataset.qxMat; });
+        if (m) m[inp.dataset.f] = qxNum(inp.value, m[inp.dataset.f]);
+        saveState(); render();
+      };
+    });
+    document.querySelectorAll("[data-qx-matdraft]").forEach(function (inp) {
+      inp.oninput = function () { q.matDraft[inp.dataset.qxMatdraft] = inp.value; saveState(); };
+    });
+  }
+  // ===== end KURL-89 helpers =====
+
+
+  // ===== KURL-89b: 3-tier ratings (Company, Company Employee, Individual) + Test Users (36) =====
+  var RT_COMPANIES = {
+    appl: { name: "Metro Appliance Tech", rating: 4.8, jobs: 96, tech: "t-luis", metrics: [["Pricing accuracy", "4.8"], ["Response time", "4.7"], ["Reliability", "4.9"]] },
+    hvac: { name: "Dana HVAC", rating: 4.9, jobs: 184, tech: "t-marcus", metrics: [["Pricing accuracy", "4.9"], ["Response time", "4.8"], ["Reliability", "5.0"]] },
+    plumb: { name: "Bay Plumbing Co.", rating: 4.8, jobs: 121, tech: "t-andre", metrics: [["Pricing accuracy", "4.7"], ["Response time", "4.8"], ["Reliability", "4.9"]] },
+    elec: { name: "Spark Tampa Electric", rating: 4.9, jobs: 88, tech: "t-priya", metrics: [["Pricing accuracy", "4.8"], ["Response time", "4.9"], ["Reliability", "4.9"]] },
+    reyes: { name: "Reyes Air", rating: 4.9, jobs: 84, tech: "e-carlos", metrics: [["Pricing accuracy", "4.9"], ["Response time", "4.9"], ["Reliability", "4.8"]] }
+  };
+  var RT_TECHS = [
+    { id: "t-marcus", company: "hvac", name: "Marcus Delgado", short: "Marcus D.", role: "Lead Tech at Dana HVAC", rating: 4.96, jobs: 62 },
+    { id: "t-elena", company: "hvac", name: "Elena Cruz", short: "Elena C.", role: "Diagnostic Tech at Dana HVAC", rating: 4.88, jobs: 41 },
+    { id: "t-luis", company: "appl", name: "Luis Ortega", short: "Luis O.", role: "Senior Appliance Tech at Metro Appliance Tech", rating: 4.85, jobs: 57 },
+    { id: "t-andre", company: "plumb", name: "Andre Wallace", short: "Andre W.", role: "Master Plumber at Bay Plumbing Co.", rating: 4.9, jobs: 73 },
+    { id: "t-priya", company: "elec", name: "Priya Natarajan", short: "Priya N.", role: "Journeyman Electrician at Spark Tampa Electric", rating: 4.92, jobs: 49 },
+    { id: "e-carlos", company: "reyes", name: "Carlos M.", short: "Carlos M.", role: "Lead Tech at Reyes Air", rating: 4.93, jobs: 58 },
+    { id: "e-devon", company: "reyes", name: "Devon R.", short: "Devon R.", role: "Install Tech at Reyes Air", rating: 4.86, jobs: 37 }
+  ];
+  var RT_SOLO = [
+    { id: "s-devon", name: "Devon Park", role: "Independent Master Electrician", rating: 4.94, jobs: 53 },
+    { id: "s-nina", name: "Nina Alvarez", role: "Independent Appliance Specialist", rating: 4.91, jobs: 38 }
+  ];
+  var RT_SEED_REVIEWS = [
+    { tier: "company", target: "hvac", stars: 5, tags: ["Accurate price", "On time"], by: "Verified homeowner · 33629", when: "Dec 2026" },
+    { tier: "company", target: "hvac", stars: 5, tags: ["Reliable"], by: "Verified homeowner · 33611", when: "Nov 2026" },
+    { tier: "employee", target: "t-marcus", stars: 5, tags: ["Explained the fix", "Clean work"], by: "Verified homeowner · 33629", when: "Dec 2026" },
+    { tier: "employee", target: "t-elena", stars: 5, tags: ["Found it fast"], by: "Verified homeowner · 33609", when: "Nov 2026" },
+    { tier: "individual", target: "s-devon", stars: 5, tags: ["Fair price", "On time"], by: "Verified homeowner · 33629", when: "Dec 2026" }
+  ];
+  var RT_HOMEOWNER = { rating: 4.9, jobs: 11, traits: "Pays on time · Clear access" };
+  var RT_TAGS = { company: ["Accurate price", "On time", "Reliable", "Good communication"], employee: ["Clean work", "Explained the fix", "On time", "Respectful"], customer: ["Paid on time", "Clear access", "Clear scope", "Responsive"] };
+
+  function rtEnsure() {
+    qxEnsure();
+    if (!state.rt) state.rt = {};
+    var r = state.rt;
+    if (!Array.isArray(r.reviews)) r.reviews = [];
+    if (!Array.isArray(r.customerRatings)) r.customerRatings = [];
+    if (!r.requested) r.requested = {};
+    if (!r.draft) r.draft = rtDraftDefault();
+    if (!r.custDraft) r.custDraft = { stars: 0, tags: [] };
+    return r;
+  }
+  function rtDraftDefault() { return { companyStars: 0, companyTags: [], techStars: 0, techTags: [] }; }
+  function rtCompanyKeyForJob(job) { return RT_COMPANIES[job] ? job : "appl"; }
+  function rtCompanyForActivity(a) {
+    var t = String((a && a.title) || "") + " " + String((a && a.sub) || "");
+    if (/hvac|dana|tune-up|\bac\b/i.test(t)) return "hvac";
+    if (/plumb|water heater|bay plumbing/i.test(t)) return "plumb";
+    if (/electric|spark/i.test(t)) return "elec";
+    return "appl";
+  }
+  function rtTech(id) { return RT_TECHS.find(function (x) { return x.id === id; }); }
+  function rtReviewsFor(tier, target) {
+    var r = rtEnsure();
+    return r.reviews.filter(function (x) { return x.tier === tier && x.target === target; }).concat(RT_SEED_REVIEWS.filter(function (x) { return x.tier === tier && x.target === target; }));
+  }
+  function rtScore(base, jobs, tier, target) {
+    var mine = rtEnsure().reviews.filter(function (x) { return x.tier === tier && x.target === target; });
+    if (!mine.length) return { rating: base, jobs: jobs };
+    var sum = base * jobs + mine.reduce(function (s, x) { return s + x.stars; }, 0);
+    return { rating: sum / (jobs + mine.length), jobs: jobs + mine.length };
+  }
+  function rtFmt(n) { return (Math.round(n * 100) / 100).toFixed(2).replace(/0$/, ""); }
+  function rtCompanyScore(key) { var c = RT_COMPANIES[key]; return rtScore(c.rating, c.jobs, "company", key); }
+  function rtTechScore(t) { return rtScore(t.rating, t.jobs, "employee", t.id); }
+  function rtSoloScore(s) { return rtScore(s.rating, s.jobs, "individual", s.id); }
+  function rtStars(n) { return rtFmt(n) + " \u2605"; }
+
+  function rtLine(companyKey, opts) {
+    opts = opts || {};
+    var c = RT_COMPANIES[companyKey] || RT_COMPANIES.appl;
+    var cs = rtCompanyScore(companyKey in RT_COMPANIES ? companyKey : "appl");
+    var t = rtTech(c.tech);
+    var ts = rtTechScore(t);
+    return '<button type="button" class="rt-line" data-act="rt-open" data-company="' + (companyKey in RT_COMPANIES ? companyKey : "appl") + '" data-tab-rt="' + (opts.tab || "company") + '">' +
+      '<span>' + esc(c.name) + ' ' + rtStars(cs.rating) + '</span><span class="rt-dot">·</span><span>Tech ' + esc(t.short) + ' ' + rtStars(ts.rating) + '</span>' +
+      '<span class="rt-more">Ratings &amp; reviews</span></button>';
+  }
+  function qxRatingLineForQuoter() { return rtLine(rtCompanyKeyForJob(qxEnsure().quoter.job)); }
+
+  function rtStarPicker(kind, current) {
+    return '<div class="rt-stars" role="radiogroup">' + [1, 2, 3, 4, 5].map(function (n) {
+      return '<button type="button" class="rt-star ' + (current >= n ? "on" : "") + '" data-act="rt-star" data-kind="' + kind + '" data-val="' + n + '" aria-label="' + n + ' stars">' + (current >= n ? "\u2605" : "\u2606") + '</button>';
+    }).join("") + '</div>';
+  }
+  function rtTagPicker(kind, list, sel) {
+    return '<div class="rt-tags">' + list.map(function (t) {
+      return '<button type="button" class="slot-btn rt-tag ' + (sel.indexOf(t) >= 0 ? "on" : "") + '" data-act="rt-tag" data-kind="' + kind + '" data-val="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join("") + '</div>';
+  }
+  function rtReviewRows(list) {
+    if (!list.length) return '<div class="row"><span class="row-sub">No reviews yet.</span></div>';
+    return list.map(function (v) {
+      return '<div class="row"><div class="row-main"><span class="row-title">' + rtStars(v.stars) + (v.tags && v.tags.length ? ' · ' + esc(v.tags.join(" · ")) : "") + '</span><span class="row-sub">' + esc(v.by) + ' · ' + esc(v.when) + (v.mine ? ' · Your review' : '') + '</span></div></div>';
+    }).join("");
+  }
+
+  function rtRenderSheet(sheet) {
+    var r = rtEnsure();
+    var key = RT_COMPANIES[sheet.company] ? sheet.company : "appl";
+    var c = RT_COMPANIES[key];
+    var cs = rtCompanyScore(key);
+    var tab = r.tab || "company";
+    var tech = rtTech(c.tech);
+    var tabs = [["company", "Company"], ["employees", "Employees"], ["individual", "Individual"]].map(function (x) {
+      return '<button class="slot-btn ' + (tab === x[0] ? "on" : "") + '" data-act="rt-tab" data-val="' + x[0] + '">' + x[1] + '</button>';
+    }).join("");
+    var body = '<div class="slot-grid rt-tabs">' + tabs + '</div>';
+    if (tab === "company") {
+      body += '<div class="rt-hero"><span class="qx-k">Company rating</span><div class="rt-big">' + rtStars(cs.rating) + '</div><div class="row-sub">' + esc(c.name) + ' · ' + cs.jobs + ' verified jobs</div></div>' +
+        '<div class="card card-pad">' + c.metrics.map(function (m) { return kv(m[0], m[1] + " \u2605"); }).join("") + kv("Verified jobs", String(cs.jobs)) + '</div>' +
+        '<div class="sec-label"><span>Company reviews</span></div><div class="card">' + rtReviewRows(rtReviewsFor("company", key)) + '</div>';
+    } else if (tab === "employees") {
+      var techs = RT_TECHS.filter(function (t) { return t.company === key; });
+      body += techs.map(function (t) {
+        var ts = rtTechScore(t);
+        var req = !!r.requested[t.id];
+        return '<div class="card card-pad rt-tech"><div class="rt-tech-head"><div class="row-main"><span class="row-title">' + esc(t.name) + '</span><span class="row-sub">' + esc(t.role) + '</span></div><div class="rt-tech-score"><strong>' + rtStars(ts.rating) + '</strong><span class="row-sub">' + ts.jobs + ' verified jobs</span></div></div>' +
+          '<button class="btn ' + (req ? "btn-outline" : "btn-black") + ' btn-sm" data-act="rt-request-tech" data-id="' + t.id + '"' + (req ? " disabled" : "") + '>' + (req ? "Requested" : "Request this tech") + '</button></div>';
+      }).join("");
+      body += '<div class="sec-label"><span>Technician reviews</span></div><div class="card">' + rtReviewRows(techs.reduce(function (acc, t) { return acc.concat(rtReviewsFor("employee", t.id).map(function (v) { return Object.assign({}, v, { by: t.name + " · " + v.by }); })); }, [])) + '</div>';
+    } else {
+      body += '<div class="sec-label"><span>Independent solo pros</span></div>' + RT_SOLO.map(function (s) {
+        var ss = rtSoloScore(s);
+        return '<div class="card card-pad rt-tech"><div class="rt-tech-head"><div class="row-main"><span class="row-title">' + esc(s.name) + '</span><span class="row-sub">' + esc(s.role) + '</span></div><div class="rt-tech-score"><strong>' + rtStars(ss.rating) + '</strong><span class="row-sub">' + ss.jobs + ' verified jobs</span></div></div></div>';
+      }).join("");
+      var hr = RT_HOMEOWNER.rating, hj = RT_HOMEOWNER.jobs;
+      if (r.customerRatings.length) { hr = (hr * hj + r.customerRatings.reduce(function (s, x) { return s + x.stars; }, 0)) / (hj + r.customerRatings.length); hj += r.customerRatings.length; }
+      body += '<div class="sec-label"><span>Homeowner / customer rating</span></div><div class="card card-pad rt-tech"><div class="rt-tech-head"><div class="row-main"><span class="row-title">Homeowner rating · ' + rtStars(hr) + '</span><span class="row-sub">' + esc(RT_HOMEOWNER.traits) + '</span></div><span class="row-sub">' + hj + ' verified jobs</span></div></div>';
+      body += '<div class="card">' + rtReviewRows(rtReviewsFor("individual", "s-devon").concat(rtReviewsFor("individual", "s-nina"))) + '</div>';
+    }
+    var d = r.draft;
+    body += '<div class="sec-label"><span>Rate completed job</span><span>' + esc(c.name) + '</span></div><div class="card card-pad rt-form">' +
+      '<div class="rt-form-h"><span class="row-title">Company · ' + esc(c.name) + '</span>' + rtStarPicker("company", d.companyStars) + '</div>' + rtTagPicker("company", RT_TAGS.company, d.companyTags) +
+      '<div class="rt-form-h"><span class="row-title">Technician · ' + esc(tech.name) + '</span>' + rtStarPicker("tech", d.techStars) + '</div>' + rtTagPicker("tech", RT_TAGS.employee, d.techTags) +
+      '<button class="btn btn-black btn-full" data-act="rt-submit">Submit review</button></div>';
+    return { title: "Ratings & Reviews", body: body };
+  }
+
+  function rtProSection() {
+    var r = rtEnsure();
+    var cs = rtCompanyScore("reyes");
+    var c = RT_COMPANIES.reyes;
+    var team = RT_TECHS.filter(function (t) { return t.company === "reyes"; }).map(function (t) {
+      var ts = rtTechScore(t);
+      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(t.name) + '</span><span class="row-sub">' + esc(t.role) + ' · ' + ts.jobs + ' verified jobs</span></div><strong>' + rtStars(ts.rating) + '</strong></div>';
+    }).join("");
+    var rated = r.customerRatings.length ? ' · Rated ' + r.customerRatings[0].stars + ' \u2605' : "";
+    var incoming = (state.proReadyJobs || []).map(function (j, i) {
+      var done = r.customerRatings.some(function (x) { return x.job === j.id; });
+      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(j.title) + '</span><span class="row-sub">Homeowner rating · ' + rtStars(RT_HOMEOWNER.rating - (i % 2) * 0.1) + ' · ' + esc(RT_HOMEOWNER.traits) + '</span></div>' +
+        (done ? '<span class="pill pill-dark">Rated</span>' : '<button class="btn btn-outline btn-sm" data-act="rt-rate-customer" data-id="' + j.id + '">Rate customer</button>') + '</div>';
+    }).join("") || '<div class="row"><span class="row-sub">No incoming requests.</span></div>';
+    var cd = r.custDraft;
+    var custForm = r.rateCustomerFor ? '<div class="card card-pad rt-form"><div class="rt-form-h"><span class="row-title">Rate customer</span>' + rtStarPicker("customer", cd.stars) + '</div>' + rtTagPicker("customer", RT_TAGS.customer, cd.tags) + '<button class="btn btn-black btn-full" data-act="rt-submit-customer">Submit customer rating</button></div>' : "";
+    var body = '<div class="rt-hero"><span class="qx-k">Company rating</span><div class="rt-big">' + rtStars(cs.rating) + '</div><div class="row-sub">' + esc(c.name) + ' · ' + cs.jobs + ' verified jobs' + '</div></div>' +
+      '<div class="card card-pad">' + c.metrics.map(function (m) { return kv(m[0], m[1] + " \u2605"); }).join("") + '</div>' +
+      '<div class="sec-label"><span>Employees & technicians</span></div><div class="card">' + team + '</div>' +
+      '<div class="sec-label"><span>Homeowner ratings on incoming requests</span></div><div class="card">' + incoming + '</div>' + custForm +
+      '<button class="btn btn-outline btn-full" data-act="rt-open" data-company="reyes">Open Ratings &amp; Reviews</button>';
+    return propSection("pro-ratings", "Team & Individual Ratings", esc(c.name) + " " + rtStars(cs.rating) + " · " + RT_TECHS.filter(function (t) { return t.company === "reyes"; }).length + " technicians · homeowner ratings", body);
+  }
+
+  function handleRtAction(act, el) {
+    if (act.indexOf("rt-") !== 0) return false;
+    var r = rtEnsure();
+    if (act === "rt-open") {
+      r.tab = el.dataset.tabRt || "company";
+      activeSheet = { type: "rt-ratings", company: el.dataset.company || "appl" }; render(); return true;
+    }
+    if (act === "rt-tab") { r.tab = el.dataset.val; render(); return true; }
+    if (act === "rt-request-tech") {
+      var t = rtTech(el.dataset.id);
+      if (t) { r.requested[t.id] = true; addUpdate("HOME", "Requested " + t.name, t.role); saveState(); render(); showToast("Requested " + t.name); }
+      return true;
+    }
+    if (act === "rt-star") {
+      var k = el.dataset.kind, v = Number(el.dataset.val);
+      if (k === "company") r.draft.companyStars = v; else if (k === "tech") r.draft.techStars = v; else r.custDraft.stars = v;
+      render(); return true;
+    }
+    if (act === "rt-tag") {
+      var k2 = el.dataset.kind, val = el.dataset.val;
+      var arr = k2 === "company" ? r.draft.companyTags : (k2 === "tech" ? r.draft.techTags : r.custDraft.tags);
+      var i = arr.indexOf(val); if (i >= 0) arr.splice(i, 1); else arr.push(val);
+      render(); return true;
+    }
+    if (act === "rt-submit") {
+      var d = r.draft;
+      if (!d.companyStars && !d.techStars) { showToast("Pick stars for the company or technician"); return true; }
+      var key = activeSheet && RT_COMPANIES[activeSheet.company] ? activeSheet.company : "appl";
+      var tech = rtTech(RT_COMPANIES[key].tech);
+      if (d.companyStars) r.reviews.unshift({ tier: "company", target: key, stars: d.companyStars, tags: d.companyTags.slice(), by: "You · verified job", when: "Just now", mine: true });
+      if (d.techStars) r.reviews.unshift({ tier: "employee", target: tech.id, stars: d.techStars, tags: d.techTags.slice(), by: "You · verified job", when: "Just now", mine: true });
+      r.tab = d.companyStars ? "company" : "employees";
+      r.draft = rtDraftDefault();
+      saveState(); render(); showToast("Review submitted"); return true;
+    }
+    if (act === "rt-rate-customer") { r.rateCustomerFor = el.dataset.id; r.custDraft = { stars: 0, tags: [] }; render(); return true; }
+    if (act === "rt-submit-customer") {
+      if (!r.custDraft.stars) { showToast("Pick stars for the customer"); return true; }
+      r.customerRatings.unshift({ job: r.rateCustomerFor, stars: r.custDraft.stars, tags: r.custDraft.tags.slice() });
+      r.rateCustomerFor = null; r.custDraft = { stars: 0, tags: [] };
+      saveState(); render(); showToast("Customer rated"); return true;
+    }
+    return false;
+  }
+
+  // ---------- Test Users (36) ----------
+  var TU_CATS = ["Consumer", "Property", "Trade & Pro", "Ecosystem", "Admin"];
+  var TU_PROFILES = {
+    HOME: ["Morgan Hale", "Consumer", "Approve the AC tune-up, add an appliance, upload a blueprint, run the AI Quoter"],
+    RENT: ["Casey Nguyen", "Consumer", "Snap a repair photo, pick an entry window, track dispatch status"],
+    BUY: ["Jordan Ellis", "Consumer", "Explore homes on the map, save one, request a tour, compare records"],
+    PRO: ["Rafael Reyes", "Trade & Pro", "Claim a Ready Job, edit the rate card, review team ratings, rate a customer"],
+    PM: ["Priya Shah", "Property", "Dispatch a unit ticket, approve the 5-repair batch, send owner statements"],
+    HOAB: ["Walter Briggs", "Property", "Reserve the clubhouse, review ARC requests, issue an estoppel"],
+    REA: ["Tessa Monroe", "Property", "Build a listing packet, share verified permits, track buyer views"],
+    LORD: ["Grant Holloway", "Property", "Approve a repair over the cap, set the auto-approve threshold"],
+    SELL: ["Lena Fischer", "Consumer", "Book pre-photo fixes, send the HOA letter, set the closing transfer"],
+    CARE: ["Hannah Porter", "Consumer", "Approve Mom's gutter cleaning, send a family approval, check quote check"],
+    ABS: ["Owen Castillo", "Property", "Accept done work from escrow, request a post-storm check"],
+    HOAR: ["Isabel Romero", "Consumer", "Report a common-area issue, view HOA notices, book a service day"],
+    PME: ["Malik Johnson", "Property", "Work the assigned unit queue, update ticket status, log entry"],
+    COM: ["Dana Whitfield", "Property", "Manage community requests, schedule vendors, post notices"],
+    CREW: ["Luis Ortega", "Trade & Pro", "Open today's stops, upload proof photos, complete a checklist"],
+    DISP: ["Sofia Marin", "Trade & Pro", "Assign trucks to jobs, rebalance routes, watch crew status"],
+    SUPP: ["Victor Lang", "Trade & Pro", "Quote materials for a job, confirm pickup, track orders"],
+    INV: ["Naomi Carter", "Ecosystem", "Review property returns, compare records, track a rehab budget"],
+    INSP: ["Harold Kim", "Trade & Pro", "Upload inspection findings, turn findings into firm prices"],
+    LEND: ["Claire Donovan", "Ecosystem", "Review appraisal records, check permits, request documents"],
+    INSC: ["Martin Osei", "Ecosystem", "Review 4-point and wind mit reports, check claim packs"],
+    FIN: ["Aisha Rahman", "Ecosystem", "Review financing requests, check project scope and pricing"],
+    INSA: ["Peter Novak", "Ecosystem", "Send renewal details, review policy and roof age"],
+    TITL: ["Rebecca Sloan", "Ecosystem", "Request the HOA estoppel, verify the sale packet at close"],
+    DES: ["Camille Dubois", "Ecosystem", "Open the AI Space Designer, save a design, price the scope"],
+    ARCH: ["Julian Park", "Ecosystem", "Review synced blueprints, check plans against permits"],
+    ENG: ["Samuel Ortiz", "Ecosystem", "Review structural notes, check engineering stamps"],
+    BLDR: ["Trevor Nash", "Ecosystem", "Track build milestones, review bids, log inspections"],
+    DEV: ["Bianca Torres", "Ecosystem", "Review development parcels, track permits and budgets"],
+    UTIL: ["Gordon Blake", "Ecosystem", "Review rebate programs, check eligibility, track applications"],
+    OPS: ["Nina Caldwell", "Admin", "Monitor jobs and disputes, check payouts and reviews"],
+    OPR: ["Felix Grant", "Admin", "Oversee platform health, review escalations"],
+    RES: ["Elena Vasquez", "Admin", "Review anonymized neighborhood insights and market data"],
+    API: ["Truss API Test Client", "Admin", "Check scoped record access and integration responses"],
+    VIS: ["Robin Avery", "Consumer", "Browse public home records, explore without an account"],
+    DEMO: ["Sample Account", "Consumer", "Walk the sample home end to end, reset demo data"]
+  };
+  function tuAll() {
+    var list = ROLES.map(function (r) { return { id: r.id, name: r.name, sub: r.sub }; });
+    EXTRA_ROLES.forEach(function (r) { list.push({ id: r.id, name: r.name, sub: r.sub }); });
+    return list.map(function (r) {
+      var p = TU_PROFILES[r.id] || [r.name + " Test User", "Ecosystem", "Open each tab and try the main action"];
+      return { id: r.id, type: r.name, sub: r.sub, user: p[0], cat: p[1], test: p[2], email: "test+" + r.id.toLowerCase() + "@truss.app" };
+    });
+  }
+  function tuFind(code) { return tuAll().find(function (u) { return u.id === code; }); }
+  function tuLink(code) { return "https://shawncodesai.github.io/truss/investors/#app/SHAWN?role=" + code; }
+  function tuEnsure() { if (!state.tu) state.tu = { q: "", cat: "All", active: null }; return state.tu; }
+  var tuBooted = false;
+  function tuRoleFromUrl() {
+    var src = (location.search || "") + " " + (location.hash || "");
+    try { if (window.parent && window.parent !== window) src += " " + window.parent.location.hash + " " + window.parent.location.search; } catch (e) {}
+    var m = src.match(/[?&]role=([A-Za-z]+)/);
+    return m ? m[1].toUpperCase() : null;
+  }
+  function tuBoot() {
+    if (tuBooted) return;
+    tuBooted = true;
+    var code = tuRoleFromUrl();
+    if (code && tuFind(code)) { state.role = code; state.tab = 0; state.exploreOverlay = false; state.recordHome = null; tuEnsure().active = code; saveState(); }
+  }
+  function tuSetHash(code) {
+    var h = "#app/SHAWN?role=" + code;
+    try {
+      if (window.parent && window.parent !== window) window.parent.history.replaceState(null, "", window.parent.location.pathname + window.parent.location.search + h);
+      else history.replaceState(null, "", location.pathname + location.search + h);
+    } catch (e) {}
+  }
+  function tuSwitch(code) {
+    if (!tuFind(code)) return;
+    state.role = code; state.tab = 0; state.exploreOverlay = false; state.recordHome = null;
+    tuEnsure().active = code;
+    activeSheet = null;
+    saveState(); tuSetHash(code); window.scrollTo(0, 0); render();
+    showToast("Test user: " + tuFind(code).user + " · " + tuFind(code).type);
+  }
+  function tuEntryRow() {
+    var tu = tuEnsure();
+    var cur = tu.active && tu.active === state.role ? tuFind(tu.active) : null;
+    return '<div class="section"><div class="card"><button class="row row-click" data-act="tu-open"><div class="row-main"><span class="row-title">Test Users (36)</span><span class="row-sub">' + (cur ? esc(cur.user + " · " + cur.email) : "One test account for every customer type") + '</span></div><div class="row-right">' + ICONS.chevRight + '</div></button></div></div>';
+  }
+  function tuMeBadge() {
+    var tu = tuEnsure();
+    if (!(tu.active && tu.active === state.role)) return "";
+    var u = tuFind(tu.active);
+    return '<div class="tu-badge"><span class="pill pill-dark">Test user</span><strong>' + esc(u.user) + '</strong><span class="row-sub">' + esc(u.email) + ' · ' + esc(u.type) + '</span></div>';
+  }
+  function tuRenderSheet() {
+    var tu = tuEnsure();
+    var all = tuAll();
+    var q = (tu.q || "").toLowerCase();
+    var list = all.filter(function (u) {
+      if (tu.cat !== "All" && u.cat !== tu.cat) return false;
+      if (!q) return true;
+      return (u.type + " " + u.user + " " + u.id + " " + u.email + " " + u.cat).toLowerCase().indexOf(q) >= 0;
+    });
+    var chips = ["All"].concat(TU_CATS).map(function (c) {
+      var n = c === "All" ? all.length : all.filter(function (u) { return u.cat === c; }).length;
+      return '<button class="slot-btn tu-chip ' + (tu.cat === c ? "on" : "") + '" data-act="tu-cat" data-val="' + esc(c) + '">' + esc(c) + ' (' + n + ')</button>';
+    }).join("");
+    var rows = list.map(function (u) {
+      var on = state.role === u.id;
+      return '<div class="tu-row' + (on ? " on" : "") + '"><button class="tu-main" data-act="tu-switch" data-role="' + u.id + '"><span class="row-title">' + esc(u.user) + (on ? ' <span class="pill pill-dark">Active</span>' : "") + '</span><span class="row-sub">' + esc(u.type) + ' · ' + esc(u.id) + ' · ' + esc(u.cat) + '</span><span class="row-sub">' + esc(u.email) + '</span><span class="tu-test">' + esc(u.test) + '</span></button>' +
+        '<button class="btn btn-outline btn-sm tu-copy" data-act="tu-copy" data-role="' + u.id + '">Copy test link</button></div>';
+    }).join("") || '<div class="row"><span class="row-sub">No test users match.</span></div>';
+    return {
+      title: "Test Users (36)",
+      body: '<div class="tu-top"><input class="input" id="tuSearch" type="search" placeholder="Search customer type or name" aria-label="Search test users" value="' + esc(tu.q || "") + '"><button class="btn btn-outline btn-sm" data-act="tu-reset">Reset test data</button></div>' +
+        '<div class="tu-chips">' + chips + '</div><div class="card tu-list" id="tuList">' + rows + '</div>'
+    };
+  }
+  function handleTuAction(act, el) {
+    if (act.indexOf("tu-") !== 0) return false;
+    var tu = tuEnsure();
+    if (act === "tu-open") { activeSheet = { type: "tu-users" }; render(); return true; }
+    if (act === "tu-cat") { tu.cat = el.dataset.val; saveState(); render(); return true; }
+    if (act === "tu-switch") { tuSwitch(el.dataset.role); return true; }
+    if (act === "tu-reset") {
+      var keepRole = state.role;
+      state = defaultState();
+      state.role = keepRole;
+      tuEnsure();
+      activeSheet = { type: "tu-users" };
+      saveState(); render(); showToast("Test data reset"); return true;
+    }
+    if (act === "tu-copy") {
+      var link = tuLink(el.dataset.role);
+      var ok = function () { showToast("Copied test link · " + el.dataset.role); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok, function () { tuFallbackCopy(link); ok(); });
+        else { tuFallbackCopy(link); ok(); }
+      } catch (e) { tuFallbackCopy(link); ok(); }
+      return true;
+    }
+    return false;
+  }
+  function tuFallbackCopy(text) {
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function bindTuInputs() {
+    var s = document.getElementById("tuSearch");
+    if (s) s.oninput = function () {
+      tuEnsure().q = s.value; saveState();
+      var pos = s.selectionStart;
+      render();
+      var n = document.getElementById("tuSearch");
+      if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }
+    };
+  }
+  // ===== end KURL-89b helpers =====
+
   initTalkToTruss();
+  tuBoot();
   render();
 })();
 
