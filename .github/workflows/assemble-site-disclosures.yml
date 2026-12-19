@@ -1,0 +1,28 @@
+name: assemble-site-disclosures
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'truss/site/_b64_disclosures/**'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble
+        run: |
+          set -euo pipefail
+          cat truss/site/_b64_disclosures/index.html.b64.part* | base64 -d > truss/site/index.html
+          test "$(git hash-object truss/site/index.html)" = "522df9577fd469a1cce5d0b7cf616cc119ab0f17"
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q truss/site/_b64_disclosures
+          git rm -q .github/workflows/assemble-site-disclosures.yml
+          git add truss/site/index.html
+          git commit -m "Investor site: add legal disclosures footer"
+          git pull --rebase origin main
+          git push origin HEAD:main
