@@ -4094,12 +4094,37 @@ body.simple-mode .page-head{margin-bottom:18px}
       } catch (e) {}
     }
 
+  // Founder guardrail (Shawn t375u): highest priority, runs before topic matching and answer generation.
+    var FOUNDER_DEFLECT = "I don't share details about the founders or team here. I can help with your home, quotes, service providers, or how Truss works.";
+    function isFounderQuestion(text) {
+      var s = String(text || "").toLowerCase().replace(/[\u2018\u2019`]/g, "'").replace(/co\s+founder/g, "co-founder");
+      if (/\b(co-?)?found(er|ers|er's|ers'|ing)\b/.test(s)) return true;
+      if (/\b(shawn|aaron|marshall|miller)\b/.test(s)) return true;
+      if (/\bwho('s| is| was| are| were)?\s+(the\s+|a\s+)?(one\s+)?(started|start|built|build|created|create|made|make|owns|own|runs|run|running|leads|lead|behind|founded)\b/.test(s)) return true;
+      if (/\b(started|built|created|made|owns|runs)\s+(this|truss|the company|it)\b/.test(s)) return true;
+      if (/\bbehind\s+(this|truss|the company|it)\b/.test(s)) return true;
+      if (/\b(leadership|leaders|executives?|ceo|cto|cfo|coo|management team|owners of|owner of truss|cap table|equity split)\b/.test(s)) return true;
+      if (/\b(the|your|truss|founding|management|executive|leadership)\s+team\b|\bteam\s+behind\b|\babout\s+(the\s+)?team\b|^\s*(the\s+)?team\s*\??\s*$/.test(s)) return true;
+      if (/\b(partners|partner)\b/.test(s) && /\b(truss|company|business|equity|who)\b/.test(s)) return true;
+      return false;
+    }
+    function founderLeakInAnswer(text) {
+      return /\b(co-?)?found(er|ers|ing)\b|\b(shawn|aaron|marshall)\b/i.test(String(text || ""));
+    }
     function sendUser(text, mode) {
       var q = String(text || "").trim();
       if (!q) return;
       started = true;
       renderChips();
       addMsg("user", q);
+      if (isFounderQuestion(q)) {
+        input.value = "";
+        syncComposer();
+        hideTyping();
+        addMsg("truss", FOUNDER_DEFLECT);
+        logQuestion(mode || "chat", q, FOUNDER_DEFLECT);
+        return;
+      }
       if (conversation) logQuestion("chat", q, null);
       input.value = "";
       syncComposer();
@@ -4168,6 +4193,9 @@ body.simple-mode .page-head{margin-bottom:18px}
             hideTyping();
             started = true;
             renderChips();
+            if (!isUser && ((pendingVoiceQ && isFounderQuestion(pendingVoiceQ)) || founderLeakInAnswer(text))) {
+              text = FOUNDER_DEFLECT;
+            }
             addMsg(isUser ? "user" : "truss", text);
             if (isUser) {
               pendingVoiceQ = text; logQuestion("voice", text, null);
