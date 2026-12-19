@@ -1,0 +1,33 @@
+name: assemble-legal-1219
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'truss/site/_legal1219/**'
+      - '.github/workflows/assemble-legal-1219.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: assemble
+        run: |
+          set -euo pipefail
+          S=truss/site/_legal1219
+          test "$(git hash-object truss/site/index.html)" = "9490c02a54aca88bed6adecf311ca75dff83cf64"
+          cat $S/idx.part0 $S/idx.part1 $S/idx.part2 $S/idx.part3 $S/idx.part4 $S/idx.part5 $S/idx.part6 $S/idx.part7 | tr -d '\n' | base64 -d > truss/site/index.html
+          test "$(git hash-object truss/site/index.html)" = "7fa57423fa4f5cdf4a88f8a470f343a6816206e2"
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q truss/site/_legal1219
+          git rm -q .github/workflows/assemble-legal-1219.yml
+          git add truss/site/index.html
+          git commit -m "Truss investor site: Legal & Compliance Review updated to 19 pages (community C01 to C07 and 164-email catalog legal and compliance sections)"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
