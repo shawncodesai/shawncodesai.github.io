@@ -1,0 +1,46 @@
+name: assemble-kurl106-emails
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'truss/site/vault/_kurl106/**'
+      - '.github/workflows/assemble-kurl106-emails.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: assemble
+        run: |
+          set -euo pipefail
+          S=truss/site/vault/_kurl106
+          D=truss/site/vault/docs
+          test "$(git hash-object truss/site/index.html)" = "91e9bdc92c1735c909e4f5738d76ebbdff657fa3"
+          tr -d '\n' < $S/html0.folded > $D/Truss_Email_Catalog.html.enc.part0
+          tr -d '\n' < $S/html1.folded > $D/Truss_Email_Catalog.html.enc.part1
+          tr -d '\n' < $S/pdf0.folded > $D/Truss_Email_Catalog.pdf.enc.part0
+          tr -d '\n' < $S/pdf1.folded > $D/Truss_Email_Catalog.pdf.enc.part1
+          tr -d '\n' < $S/pdf2.folded > $D/Truss_Email_Catalog.pdf.enc.part2
+          tr -d '\n' < $S/zip.folded > $D/Truss_Email_Templates_164.zip.enc
+          cat $S/idx.b64.part0 $S/idx.b64.part1 $S/idx.b64.part2 $S/idx.b64.part3 $S/idx.b64.part4 | base64 -d > truss/site/index.html
+          test "$(git hash-object $D/Truss_Email_Catalog.html.enc.part0)" = "31a337d90d6537115650fcd712976486268db358"
+          test "$(git hash-object $D/Truss_Email_Catalog.html.enc.part1)" = "220931305a9574876608929c1049a686f8e702a1"
+          test "$(git hash-object $D/Truss_Email_Catalog.pdf.enc.part0)" = "da668d5f5e1fb8feb242f9fe0b8c5ecaf45cd27b"
+          test "$(git hash-object $D/Truss_Email_Catalog.pdf.enc.part1)" = "7102e565c62336f4f49c98313bfd58c09f22af53"
+          test "$(git hash-object $D/Truss_Email_Catalog.pdf.enc.part2)" = "d20eb3184c775625dcade51b498fdb2081b5789a"
+          test "$(git hash-object $D/Truss_Email_Templates_164.zip.enc)" = "e13579a0d1450bdebed72b8b7d49984fd4e31ac1"
+          test "$(git hash-object truss/site/index.html)" = "9490c02a54aca88bed6adecf311ca75dff83cf64"
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q truss/site/vault/_kurl106
+          git rm -q .github/workflows/assemble-kurl106-emails.yml
+          git add truss/site/index.html truss/site/vault/docs/Truss_Email_Catalog.html.enc.part0 truss/site/vault/docs/Truss_Email_Catalog.html.enc.part1 truss/site/vault/docs/Truss_Email_Catalog.pdf.enc.part0 truss/site/vault/docs/Truss_Email_Catalog.pdf.enc.part1 truss/site/vault/docs/Truss_Email_Catalog.pdf.enc.part2 truss/site/vault/docs/Truss_Email_Templates_164.zip.enc
+          git commit -m "Truss Vault: Branded Email Templates (164) with interactive catalog, 171-page PDF and templates zip; Vault Documents 9; restore White Dove lock screen"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
