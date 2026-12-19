@@ -20,7 +20,6 @@ jobs:
           test "$(ls $S/option5-pitch.mp4.b64.part* | wc -l)" -eq 25
           cat $S/option5-pitch.mp4.b64.part* | base64 -d > /tmp/option5-pitch.mp4
           test "$(git hash-object /tmp/option5-pitch.mp4)" = "4bda497fda0deaf8d8b43b4858a995baa069d82f"
-          ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/option5-pitch.mp4
           cp /tmp/option5-pitch.mp4 truss/site/assets/option5-pitch.mp4
       - name: commit
         run: |
