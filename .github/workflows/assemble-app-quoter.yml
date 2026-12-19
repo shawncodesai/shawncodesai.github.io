@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'truss/investors/_b64_quoter/**'
+      - '.github/workflows/assemble-app-quoter.yml'
 permissions:
   contents: write
 jobs:
