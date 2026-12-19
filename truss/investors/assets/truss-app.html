@@ -59,9 +59,9 @@ button { cursor: pointer; }
   top: 0; left: 0; right: 0;
   height: var(--top-h);
   z-index: 40;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  gap: 12px;
   padding: 0 14px;
   background: rgba(248,247,243,0.92);
   backdrop-filter: blur(16px);
@@ -76,10 +76,23 @@ button { cursor: pointer; }
   border-bottom-color: transparent;
 }
 
-.tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.tb-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.tb-left { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; min-width: 0; }
+.topbar .role-pill { flex: 0 1 auto; min-width: 0; }
+.tb-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex: 0 0 auto; margin-left: auto; }
+.tb-exit, .tb-brand { flex: 0 0 auto; white-space: nowrap; }
+.tb-brand { line-height: 1; }
+/* Header fix 19 Dec: phones up to 640px (incl. 440px Pro Max) never show the wordmark beside Exit */
+@media (max-width: 640px) {
+  .topbar { gap: 8px; padding: 0 12px; }
+  .tb-left:has(.tb-exit) .tb-brand { display: none; }
+  .tb-explore span { display: none; }
+  .tb-explore { width: 36px; height: 36px; padding: 0; justify-content: center; flex: 0 0 auto; }
+  .topbar .role-pill { max-width: min(190px, 46vw); }
+  .tb-right { gap: 2px; }
+}
 
 .tb-exit {
+  cursor: pointer;
   display: inline-flex; align-items: center; gap: 4px;
   padding: 6px 10px; border-radius: var(--r-pill);
   border: 1px solid var(--line); background: var(--bg);
@@ -1078,7 +1091,7 @@ input[type="range"] { width: 100%; accent-color: #263849; }
 .vis-btn { height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #263849; background: #ffffff; color: #2b2b29; font-size: 13px; font-weight: 600; }
 .vis-btn[aria-checked="true"] { background: #263849; color: #ffffff; }
 
-@media (max-width: 430px) { .tb-left:has(.tb-exit) .tb-brand { display: none; } .tb-explore span { display: none; } .tb-explore { width: 36px; padding: 0; justify-content: center; } .tb-brand { font-size: 13px; letter-spacing: 0.04em; } .role-pill { max-width: 150px; } }
+@media (max-width: 430px) { .tb-brand { font-size: 13px; letter-spacing: 0.04em; } }
 /* Parity module styles (monochrome Tesla-clean) */
 .dsgn-wrap{display:flex;flex-direction:column;gap:10px}
 .dsgn-stage{position:relative;height:185px;border-radius:14px;background-size:cover;background-position:center;overflow:hidden;transition:filter .25s ease,background-position .35s ease;border:1px solid #e4ded4}
@@ -3329,7 +3342,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 
     app.innerHTML =
       '<header class="topbar">' +
-      '<div class="tb-left">' + (isEmbedded() ? '<button class="tb-exit" id="exitBtn" type="button">Exit</button>' : "") + '<span class="tb-brand">Truss</span></div>' +
+      '<div class="tb-left">' + (isEmbedded() ? '<a class="tb-exit" id="exitBtn" href="https://shawncodesai.github.io/truss/site/" target="_top">Exit</a>' : "") + '<span class="tb-brand">Truss</span></div>' +
       '<button class="role-pill" id="rolePill" type="button" aria-haspopup="dialog"><span>' + esc(r.name) + '</span>' + ICONS.chevDown + '</button>' +
       '<div class="tb-right">' +
       '<button class="tb-explore" data-act="open-explore" aria-label="Explore homes">' + ICONS.pin + '<span>Explore</span></button>' +
@@ -3358,8 +3371,11 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     bindTuInputs();
     var exitBtn = document.getElementById("exitBtn");
     if (exitBtn) {
-      exitBtn.onclick = function () {
+      // Exit returns to the investor site. It never clears storage, cookies or the saved sign-in.
+      exitBtn.onclick = function (ev) {
         var SITE = "https://shawncodesai.github.io/truss/site/";
+        if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey)) return;
+        if (ev) ev.preventDefault();
         try {
           if (window.top && window.top !== window) {
             window.top.location.href = SITE;
