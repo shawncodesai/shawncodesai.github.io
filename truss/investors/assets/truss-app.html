@@ -1374,6 +1374,35 @@ a.btn { text-decoration: none; }
 .xstep-num { width: 22px; height: 22px; border-radius: 50%; background: #263849; color: #f8f7f3; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 </style>
 
+<style id="d2ToolsCss">
+/* Variant D2 universal Tools: White Dove & Hale Navy */
+.d2-ttc-tools{flex:none;padding:12px 16px 10px;border-bottom:1px solid #e4ded4;background:#f8f7f3;max-height:58%;overflow-y:auto}
+.d2-tools-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#66645e;margin:0 2px 8px}
+.d2-emg{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid #263849;background:#263849;color:#f8f7f3;font-size:15px;font-weight:600;text-align:left;cursor:pointer;margin-bottom:8px}
+.d2-emg .d2-chev{margin-left:auto;font-size:22px;line-height:1;opacity:.85}
+.d2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.d2-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:70px;padding:8px 4px;border-radius:12px;border:1px solid #e4ded4;background:#ffffff;color:#263849;font-size:12.5px;font-weight:600;line-height:1.2;text-align:center;cursor:pointer}
+.d2-tile:hover,.d2-all:hover{background:#eeeae2}
+.d2-tile span{color:#2b2b29}
+.d2-all{display:block;width:100%;min-height:42px;margin-top:8px;border-radius:12px;border:1px solid #e4ded4;background:#ffffff;color:#263849;font-size:14px;font-weight:600;cursor:pointer}
+.d2-me .d2-emg{margin-bottom:8px}
+.d2-tool{position:fixed;inset:0;z-index:50;overflow-y:auto;background:#f8f7f3;-webkit-overflow-scrolling:touch}
+.d2-tool-head,.d2-tool-body{max-width:720px;margin-left:auto;margin-right:auto}
+.d2-tool-head{padding-top:calc(10px + env(safe-area-inset-top, 0px))}
+.d2-tool-body{padding-bottom:calc(32px + env(safe-area-inset-bottom, 0px))}
+.d2-tool-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#f8f7f3;border-bottom:1px solid #e4ded4}
+.d2-back{border:none;background:transparent;color:#263849;font-size:15px;font-weight:600;padding:6px 4px;cursor:pointer}
+.d2-tool-title{font-size:17px;font-weight:700;color:#18222c;letter-spacing:-.01em}
+.d2-tool-body{padding-top:14px}
+.d2-ctx{display:flex;align-items:center;gap:6px;margin:10px 16px 0;border:1px solid #e4ded4;border-radius:12px;background:#ffffff}
+.hero-mode .d2-ctx{position:absolute;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top, 0px));z-index:6;margin:0;background:rgba(248,247,243,.94)}
+.d2-ctx-main{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:none;background:transparent;color:#263849;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+.d2-ctx-main span:first-of-type{color:#2b2b29}
+.d2-ctx-main .d2-chev{margin-left:auto;font-size:20px}
+.d2-ctx-x{width:40px;height:40px;border:none;background:transparent;color:#66645e;font-size:20px;cursor:pointer}
+.d2-scope-design{margin-bottom:8px}
+.d2-911{text-decoration:none;display:flex;align-items:center;justify-content:center}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -4492,14 +4521,14 @@ a.btn { text-decoration: none; }
     }
     function roleChips() {
       var r = state.role;
-      if (r === "HOME") return ["Finish or fix my DIY", "Check if I need a permit", "Check repair grants", "Book my AC tune-up"];
-      if (r === "RENT") return ["My faucet is leaking", "What's the status of my request?", "How does Truss work?"];
-      if (r === "PRO") return ["Take the 9 AM job", "What Ready Jobs are open?", "How do flat fees work?"];
-      if (r === "PM") return ["Which tickets are open?", "How does dispatch work?", "How does Truss work?"];
-      if (r === "HOAB") return ["What's waiting on the board?", "How do estoppels work?", "How does Truss work?"];
-      if (r === "REA") return ["Which listings are ready?", "What's in a buyer packet?", "How does Truss work?"];
-      if (r === "LORD") return ["What's waiting for approval?", "How does auto-approve work?", "How does Truss work?"];
-      if (r === "BUY") return ["Check 4821 Bayshore permits", "Compare South Tampa homes", "Request a tour"];
+      if (r === "HOME") return ["Redesign my kitchen", "Finish or fix my DIY", "Check if I need a permit", "Check repair grants", "Book my AC tune-up"];
+      if (r === "RENT") return ["Redesign my kitchen", "My faucet is leaking", "What's the status of my request?", "How does Truss work?"];
+      if (r === "PRO") return ["Redesign my kitchen", "Take the 9 AM job", "What Ready Jobs are open?", "How do flat fees work?"];
+      if (r === "PM") return ["Redesign my kitchen", "Which tickets are open?", "How does dispatch work?", "How does Truss work?"];
+      if (r === "HOAB") return ["Redesign my kitchen", "What's waiting on the board?", "How do estoppels work?", "How does Truss work?"];
+      if (r === "REA") return ["Redesign my kitchen", "Which listings are ready?", "What's in a buyer packet?", "How does Truss work?"];
+      if (r === "LORD") return ["Redesign my kitchen", "What's waiting for approval?", "How does auto-approve work?", "How does Truss work?"];
+      if (r === "BUY") return ["Redesign my kitchen", "Check 4821 Bayshore permits", "Compare South Tampa homes", "Request a tour"];
       return ["Redesign my kitchen", "Show my care plan", "Switch to Seller"];
     }
 
@@ -4622,9 +4651,17 @@ a.btn { text-decoration: none; }
 
     // ---- Truss actions: chat executes real app state ----
     function cardHtml(c) {
+      c = c || {};
+      if (c.k == null && c.title != null) c.k = c.title;
+      if (c.t == null && c.sub != null) c.t = c.sub;
+      if (c.s == null && c.meta != null) c.s = c.meta;
+      if (typeof c.btn === "string") c.btn = { label: c.btn, act: (c.data && c.data.do) || "", role: c.data && c.data.role };
+      if (c.btn && c.btn.role == null && c.data && c.data.role) c.btn.role = c.data.role;
+      if (c.k == null) c.k = "";
+      if (c.t == null) c.t = "";
       return '<div class="ttc-card-k">' + esc(c.k) + '</div><div class="ttc-card-t">' + esc(c.t) + '</div>' +
         (c.s ? '<div class="ttc-card-s">' + esc(c.s) + '</div>' : "") +
-        (c.btn ? '<button type="button" class="ttc-card-btn" data-ttc-do="' + esc(c.btn.act) + '"' + (c.btn.trade ? ' data-trade="' + esc(c.btn.trade) + '" data-amount="' + esc(c.btn.amount) + '"' : "") + (c.btn.tab != null ? ' data-tab="' + c.btn.tab + '"' : "") + '>' + esc(c.btn.label) + '</button>' : "");
+        (c.btn ? '<button type="button" class="ttc-card-btn" data-ttc-do="' + esc(c.btn.act) + '"' + (c.btn.trade ? ' data-trade="' + esc(c.btn.trade) + '" data-amount="' + esc(c.btn.amount) + '"' : "") + (c.btn.tab != null ? ' data-tab="' + c.btn.tab + '"' : "") + (c.btn.role ? ' data-role="' + esc(c.btn.role) + '"' : "") + '>' + esc(c.btn.label) + '</button>' : "");
     }
     function addCard(c) {
       var el = document.createElement("div");
@@ -4769,7 +4806,7 @@ a.btn { text-decoration: none; }
       if (/quote|price|pricing|estimate|\$\s*\d|fair/.test(t) && !/\b(book|claim)\b/.test(t) && (r === "HOME" || r === "LORD" || r === "REA" || r === "PM")) {
         if (!/^(what'?s|whats) (scheduled|next)/.test(t)) return doQuote(t);
       }
-      if ((r === "HOME" || r === "RENT") && !asking && /leak|dripping|blowing warm|not cooling|broken|clog|jammed|\breport\b|\bfix\b/.test(t) && !/how do i|how to/.test(t)) return doReport(t);
+      if ((r === "HOME" || r === "RENT") && !asking && /leak|dripping|blowing warm|not cooling|broken|clog|jammed|\breport\b|\bfix\b/.test(t) && !/how do i|how to/.test(t) && !/diy|rescue|botched/.test(t)) return doReport(t);
       if ((r === "HOAB" || r === "LORD" || r === "PM") && !asking && /\b(approve|issue|dispatch|send)\b/.test(t)) return doApproveNext();
       if (/diy|rescue|stalled|redo|botched|finish.*project|fix.*diy/.test(t)) {
         activeSheet = { type: "diy-rescue" };
@@ -4862,9 +4899,7 @@ a.btn { text-decoration: none; }
         render();
       } else if (d === "open-designer") {
         closeTalk();
-        state.role = "HOME"; state.tab = 1; state.exploreOverlay = false; state.recordHome = null;
-        state.propOpen = Object.assign({}, state.propOpen, { design: true });
-        saveState(); render();
+        if (window.TrussD2) window.TrussD2.open("design", "talk");
       } else if (d === "pay-escrow") {
         if (state.homeActivity[0]) {
           var jmP = getJobMeta(state.homeActivity[0].id); jmP.paid = true; jmP.escrow = "Released";
@@ -4896,9 +4931,8 @@ a.btn { text-decoration: none; }
         var xp = px(); if (xp.tours.indexOf("h1") < 0) xp.tours.push("h1");
         closeTalk(); state.recordHome = "h1"; saveState(); render();
       } else if (d === "open-vault") {
-        closeTalk(); state.role = "HOME"; state.tab = 1; state.exploreOverlay = false; state.recordHome = null;
-        state.propOpen = Object.assign({}, state.propOpen, { docs: true });
-        saveState(); render();
+        closeTalk();
+        if (window.TrussD2) window.TrussD2.open("vault", "talk");
       } else if (d === "switch-role") {
         closeTalk(); state.role = b.dataset.role || "HOME"; state.tab = 0; state.exploreOverlay = false; state.recordHome = null;
         saveState(); render();
@@ -7283,6 +7317,377 @@ document.addEventListener("click", function (e) {
 
   initTalkToTruss();
   tuBoot();
+
+  // ===== Variant D2: universal Tools (KURL-108 simulation winner) + audit fixes =====
+  var d2Tool = null;      // open full-screen tool id
+  var d2From = null;      // "talk" | "me" | null
+  var d2All = false;      // All tools expanded
+  var d2CtxOff = false;   // contextual card dismissed
+
+  var D2_TOOLS = {
+    emergency: "Emergency",
+    design: "Design",
+    blueprint: "Blueprint",
+    price: "Price check",
+    find: "Find a pro",
+    services: "Services",
+    records: "Records",
+    saved: "Saved",
+    vault: "Vault",
+    care: "Care plan",
+    ratings: "Ratings",
+    servicedays: "Service days",
+    calc: "Calculator",
+    happenings: "Local happenings",
+    rescue: "DIY rescue",
+    permit: "Permit check",
+    grants: "Repair grants"
+  };
+  var D2_GROUPS = {
+    homeowners: ["design", "price", "find", "services", "vault", "care"],
+    renters: ["happenings", "services", "find", "emergency", "design", "price"],
+    pros: ["price", "ratings", "services", "blueprint", "emergency", "design"],
+    landlords: ["price", "find", "services", "vault", "emergency", "design"],
+    hoa: ["servicedays", "happenings", "find", "emergency", "price", "services"],
+    realtors: ["design", "price", "saved", "calc", "find", "services"],
+    buyers: ["saved", "calc", "design", "price", "find", "services"],
+    build: ["design", "blueprint", "price", "find", "services", "vault"],
+    lenders: ["vault", "price", "blueprint", "ratings", "calc", "find"],
+    visitors: ["price", "design", "find", "services", "saved", "calc"]
+  };
+  var D2_GROUP_OF = {
+    HOME: "homeowners", CARE: "homeowners", ABS: "homeowners",
+    RENT: "renters",
+    PRO: "pros", CREW: "pros", DISP: "pros", SUPP: "pros",
+    PM: "landlords", LORD: "landlords", PME: "landlords",
+    HOAB: "hoa", HOAR: "hoa", COM: "hoa",
+    REA: "realtors",
+    BUY: "buyers", SELL: "buyers",
+    INV: "build", DES: "build", ARCH: "build", ENG: "build", BLDR: "build", DEV: "build",
+    VIS: "visitors", DEMO: "visitors"
+  };
+  var D2_FILL = ["records", "saved", "vault", "care", "ratings", "servicedays", "calc", "happenings", "blueprint"];
+  var D2_ALL_ORDER = ["design", "blueprint", "price", "find", "services", "records", "saved", "vault", "care", "ratings", "servicedays", "calc", "happenings", "rescue", "permit", "grants"];
+
+  function d2Top6(role) {
+    var g = D2_GROUP_OF[role] || "lenders";
+    var list = D2_GROUPS[g].filter(function (k) { return k !== "emergency"; });
+    for (var i = 0; i < D2_FILL.length && list.length < 6; i++) if (list.indexOf(D2_FILL[i]) < 0) list.push(D2_FILL[i]);
+    return list.slice(0, 6);
+  }
+
+  var D2_ICONS = {
+    emergency: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4"/><path d="M12 17h.01"/>',
+    design: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>',
+    blueprint: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h6v10M10 10h10"/>',
+    price: '<path d="M4 12l8-8h8v8l-8 8z"/><circle cx="16" cy="8" r="1.4"/>',
+    find: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+    services: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    records: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
+    saved: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    vault: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 9v-1M12 16v-1"/>',
+    care: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+    ratings: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9L3.5 9.7l5.9-.8z"/>',
+    servicedays: '<circle cx="9" cy="9" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 15c2.4 0 4.3 1.3 5 4"/>',
+    calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/>',
+    happenings: '<path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
+    rescue: '<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2-2z"/>',
+    permit: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/>',
+    grants: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.5 9.5c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.4.7-2.4 1.8 0 2.6 5 1.3 5 3.9 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.1-.5-2.6-1.3"/>'
+  };
+  function d2Icon(k) {
+    return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (D2_ICONS[k] || "") + "</svg>";
+  }
+
+  function d2EmergencyRow() {
+    return '<button type="button" class="d2-emg" data-act="d2-tool" data-tool="emergency">' + d2Icon("emergency") + '<span>Emergency</span><span class="d2-chev" aria-hidden="true">&#8250;</span></button>';
+  }
+  function d2GridHtml() {
+    var keys = d2All ? D2_ALL_ORDER : d2Top6(state.role);
+    var tiles = keys.map(function (k) {
+      return '<button type="button" class="d2-tile" data-act="d2-tool" data-tool="' + k + '">' + d2Icon(k) + '<span>' + esc(D2_TOOLS[k]) + '</span></button>';
+    }).join("");
+    return d2EmergencyRow() +
+      '<div class="d2-grid">' + tiles + '</div>' +
+      '<button type="button" class="d2-all" data-act="d2-all" aria-expanded="' + (d2All ? "true" : "false") + '">' + (d2All ? "Fewer tools" : "All tools") + '</button>';
+  }
+  function d2MeTools() {
+    return '<div class="section d2-me" id="d2MeTools"><div class="sec-label"><span>Tools</span></div>' + d2GridHtml() + '</div>';
+  }
+  function d2RenderTalkTools() {
+    var host = document.getElementById("ttcTools");
+    if (host) host.innerHTML = '<div class="d2-tools-label">Tools</div>' + d2GridHtml();
+  }
+
+  // ---- tool bodies (reuse existing feature renderers; nothing is removed) ----
+  function d2VaultBody() {
+    var rows = PROP_DOCS.map(function (d) {
+      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(d.name) + '</span><span class="row-sub">' + esc(d.meta) + '</span></div><div class="row-right"><button class="btn btn-outline btn-sm" data-act="view-doc" data-id="' + d.id + '">View</button></div></div>';
+    }).join("");
+    return '<div class="card">' + rows + '</div>' + renderVaultExtras() + qxBlueprintBlock("docs") +
+      '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="open-share">Share Home Record</button>' +
+      '<div class="card" style="margin-top:10px"><div class="row"><div class="row-main"><span class="row-title">Truss Docs &amp; e-sign</span><span class="row-sub">Standards, leases, lien waivers</span></div><button class="btn btn-outline btn-sm" data-act="open-esign">Open</button></div></div>';
+  }
+  function d2CareBody() {
+    return '<div class="card card-pad">' +
+      kv("Home Care Score", "92 / 100") +
+      kv("Autopilot cap", "$" + ((state.carePlan && state.carePlan.autopilotCap) || 150) + " preventive") +
+      kv("Equipment labels", "5 scanned (Trane, Rheem, Square D)") +
+      kv("Warranty reminders", "Active · next expiry Oct 2027") +
+      '</div><div style="display:flex;gap:8px"><button class="btn btn-black btn-sm" style="flex:1" data-act="open-care-plan">Care plan &amp; visits</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="scan-label">Scan equipment label</button></div>';
+  }
+  function d2ServiceDaysBody() {
+    return '<div class="card">' +
+      '<div class="row"><div class="row-main"><span class="row-title">Group gutter service day</span><span class="row-sub">$115/home · 14 neighbors joined</span></div><button class="btn btn-black btn-sm" data-act="join-service-day">' + (state.hoaServiceDayJoined ? "Joined" : "Join") + '</button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Bayshore Estates HOA</span><span class="row-sub">Lot 42 · Dues current</span></div><button class="btn btn-outline btn-sm" data-act="reserve-clubhouse">' + (state.hoaClubhouse ? "Reserved" : "Reserve clubhouse") + '</button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Architectural request (ARC)</span><span class="row-sub">Pre-checked against Rule 4.2</span></div><button class="btn btn-outline btn-sm" data-act="submit-arc-home">Submit ARC</button></div>' +
+      '</div>';
+  }
+  function d2RecordsBody() {
+    var h = EXPLORE_HOMES.find(function (z) { return z.id === "h1"; }) || EXPLORE_HOMES[0];
+    var perms = (typeof PROP_PERMITS !== "undefined" ? PROP_PERMITS : []).slice(0, 4).map(function (p, pi) {
+      return '<button class="row row-click" data-act="open-permit-detail" data-idx="' + pi + '"><div class="row-main"><span class="row-title">' + esc(p.title) + (p.no ? ' · ' + esc(p.no) : "") + '</span><span class="row-sub">' + esc(p.date || "") + (p.by ? ' · ' + esc(p.by) : "") + '</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>';
+    }).join("");
+    return '<div class="card">' +
+      '<button class="row row-click" data-act="d2-record" data-id="' + h.id + '"><div class="row-main"><span class="row-title">' + esc(h.addr) + '</span><span class="row-sub">Property Record · systems, permits, timeline</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Address lookup &amp; claim</span><span class="row-sub">' + (state.claimedAddress ? ('Claimed: ' + esc(state.claimedAddress)) : 'Public facts and permits for any address') + '</span></div><button class="btn btn-black btn-sm" data-act="open-address-claim">Look up</button></div>' +
+      '</div>' +
+      (perms ? '<div class="section"><div class="sec-label"><span>Permits &amp; Inspections</span></div><div class="card">' + perms + '</div></div>' : "") +
+      '<button class="btn btn-outline btn-full" data-act="diy-open-permit">Pre-Project Permit Check</button>';
+  }
+  function d2CalcBody() {
+    if (!state.calcState) state.calcState = { downPct: 20, rate: 6.25, term: 30 };
+    var id = state.d2CalcHome || "h1";
+    var h = EXPLORE_HOMES.find(function (z) { return z.id === id; }) || EXPLORE_HOMES[0];
+    var cm = calcMonthly(h);
+    var opts = EXPLORE_HOMES.slice(0, 12).map(function (z) { return '<option value="' + z.id + '"' + (z.id === h.id ? " selected" : "") + '>' + esc(z.addr) + ' · ' + esc(z.price) + '</option>'; }).join("");
+    return '<div class="field-row" style="margin-bottom:12px"><select class="input" id="d2CalcHome" aria-label="Home">' + opts + '</select></div>' +
+      '<div class="xcalc-total"><span>Est. Monthly Payment</span><strong id="xCalcTotal">$' + cm.total.toLocaleString() + '/mo</strong></div>' +
+      '<div class="xcalc-grid">' +
+      '<div class="xcalc-box"><label for="xCalcDown">Down payment (%)</label><input id="xCalcDown" type="number" min="0" max="80" step="5" value="' + state.calcState.downPct + '" data-calc-home="' + h.id + '"></div>' +
+      '<div class="xcalc-box"><label for="xCalcRate">Interest rate (%)</label><input id="xCalcRate" type="number" min="2" max="12" step="0.125" value="' + state.calcState.rate + '" data-calc-home="' + h.id + '"></div>' +
+      '</div>' +
+      '<div class="card card-pad" id="xCalcBreakdown">' +
+      kv("Principal & Interest", "$" + cm.pi.toLocaleString() + "/mo") +
+      kv("Property Tax", "$" + cm.tax.toLocaleString() + "/mo") +
+      kv("Homeowners Insurance", "$" + cm.ins.toLocaleString() + "/mo") +
+      kv("HOA", "$" + cm.hoa.toLocaleString() + "/mo") +
+      '</div>' +
+      '<button class="btn btn-outline btn-full" style="margin-top:10px" data-act="d2-record" data-id="' + h.id + '">Property Record</button>';
+  }
+  function d2HappeningsBody() {
+    var items = [
+      ["Bayshore Estates HOA board meeting", "Thu Jan 7 · 6:30 PM · Clubhouse", "HOA calendar"],
+      ["Hyde Park farmers market", "Sundays · 10 AM to 2 PM", "Organizer"],
+      ["South Tampa recycling & tree giveaway", "Sat Jan 16 · 9 AM to noon", "City of Tampa"],
+      ["Neighborhood cleanup morning", "Sat Jan 23 · 8:30 AM", "HOA calendar"]
+    ];
+    return '<div class="card">' + items.map(function (x) {
+      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(x[0]) + '</span><span class="row-sub">' + esc(x[1]) + '</span></div><span class="pill">' + esc(x[2]) + '</span></div>';
+    }).join("") + '</div>' +
+      '<div class="section"><div class="sec-label"><span>Official alerts</span></div><div class="card">' +
+      '<div class="row"><div class="row-main"><span class="row-title">No active storm or outage alerts</span><span class="row-sub">Hillsborough County · National Weather Service</span></div></div>' +
+      '</div></div>';
+  }
+  function d2EmergencyBody() {
+    var shutoffs = state.d2Shutoffs || (state.d2Shutoffs = {});
+    function srow(k, title, sub) {
+      return '<div class="row"><div class="row-main"><span class="row-title">' + title + '</span><span class="row-sub">' + sub + '</span></div><button class="btn btn-outline btn-sm" data-act="d2-shutoff" data-k="' + k + '">' + (shutoffs[k] ? "Done" : "Mark done") + '</button></div>';
+    }
+    var booked = !!state.d2EmgBooked;
+    return '<a class="btn btn-black btn-full d2-911" href="tel:911">Call 911</a>' +
+      '<div class="card" style="margin-top:12px">' +
+      '<div class="row"><div class="row-main"><span class="row-title">Emergency pro, 24/7</span><span class="row-sub">Verified local pros · after-hours rate shown before booking</span></div><button class="btn ' + (booked ? "btn-outline" : "btn-black") + ' btn-sm" data-act="d2-emg-book">' + (booked ? "Requested" : "Request") + '</button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Water main shutoff</span><span class="row-sub">Garage, east wall</span></div><span class="pill">Home Record</span></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Electrical panel</span><span class="row-sub">200A main · garage</span></div><span class="pill">Home Record</span></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Gas shutoff</span><span class="row-sub">No gas service on record</span></div><span class="pill">None</span></div>' +
+      '</div>' +
+      '<div class="section"><div class="sec-label"><span>Storm prep</span></div><div class="card">' +
+      srow("shutters", "Shutters or panels up", "Windows and sliders") +
+      srow("outdoor", "Outdoor items secured", "Furniture, plants, bins") +
+      srow("docs", "Documents in Home Vault", "Insurance, photos of each room") +
+      '<div class="row"><div class="row-main"><span class="row-title">Pre-storm roof inspection</span><span class="row-sub">Verified pro · photo report</span></div><button class="btn btn-outline btn-sm" data-act="d2-emg-roof">' + (state.d2RoofBooked ? "Scheduled" : "Schedule") + '</button></div>' +
+      '</div></div>' +
+      '<div class="section"><div class="sec-label"><span>Utility outages</span></div><div class="card">' +
+      '<div class="row"><div class="row-main"><span class="row-title">TECO Electric outage line</span><span class="row-sub">Report or check an outage</span></div><a class="btn btn-outline btn-sm" href="tel:8775881010">Call</a></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">City of Tampa Water</span><span class="row-sub">Main breaks and water emergencies</span></div><a class="btn btn-outline btn-sm" href="tel:8132748811">Call</a></div>' +
+      '</div></div>' +
+      '<button class="btn btn-outline btn-full" data-act="diy-open-grants">Repair Grants &amp; Aid after a storm</button>';
+  }
+
+  function d2ToolPage() {
+    var k = d2Tool;
+    var title = D2_TOOLS[k] || "Tools";
+    var head = { design: "AI Space Designer", blueprint: "Blueprint / floor plan", price: "Instant Local Price Check", saved: "Saved homes and lists", vault: "Documents & Home Vault", ratings: "Ratings & Reviews", calc: "Monthly Payment Calculator", records: "Property Records & Permits", emergency: "Emergency help" }[k] || title;
+    var body = "";
+    if (k === "design" || k === "blueprint") {
+      body = renderDesignerBody() + (k === "blueprint" ? '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="qx-open-bp">Upload blueprint / floor plan</button>' : "");
+    } else if (k === "price") {
+      body = '<div class="card card-pad"><div class="row-main"><span class="row-title">Video, blueprint, model and local comps</span><span class="row-sub">Itemized labor and materials from the pro rate card</span></div>' +
+        '<button class="btn btn-black btn-full" data-act="qx-open-quoter">Open Instant Local Price Check</button></div>' +
+        d2QuoteCheckBlock() +
+        '<button class="btn btn-outline btn-full" data-act="diy-open-grants">Check if grants cover this</button>';
+    } else if (k === "find") {
+      body = nrFindSection();
+    } else if (k === "services") {
+      body = '<div class="chip-row" style="margin-bottom:14px">' +
+        '<button class="diy-qbtn primary" data-act="diy-open-rescue">Finish or Fix My DIY</button>' +
+        '<button class="diy-qbtn" data-act="diy-open-permit">Pre-Project Permit Check</button>' +
+        '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants &amp; Aid</button></div>' +
+        d2GetItDoneBody();
+    } else if (k === "records") body = d2RecordsBody();
+    else if (k === "saved") body = renderBuyerSaved().replace(/^<div class="page">[\s\S]*?<\/div>\s*(?=<div style="margin-bottom:14px">)/, "");
+    else if (k === "vault") body = d2VaultBody();
+    else if (k === "care") body = d2CareBody();
+    else if (k === "ratings") body = '<div class="card card-pad"><div class="row-main"><span class="row-title">Three tiers from verified jobs</span><span class="row-sub">Company, technician, and solo pro or homeowner</span></div>' +
+      '<button class="btn btn-black btn-full" data-act="rt-open" data-company="hvac">Open Ratings &amp; Reviews</button></div>' + nrFindSection();
+    else if (k === "servicedays") body = d2ServiceDaysBody();
+    else if (k === "calc") body = d2CalcBody();
+    else if (k === "happenings") body = d2HappeningsBody();
+    else if (k === "emergency") body = d2EmergencyBody();
+    return '<div class="d2-tool" id="d2ToolPage" role="region" aria-label="' + esc(head) + '">' +
+      '<div class="d2-tool-head"><button type="button" class="d2-back" data-act="d2-close" aria-label="Back">&#8249; Back</button><span class="d2-tool-title">' + esc(head) + '</span></div>' +
+      '<div class="d2-tool-body page">' + body + '</div></div>';
+  }
+  function d2GetItDoneBody() {
+    var h = renderHomeGetItDone();
+    // drop the page head and the duplicate DIY chip row; keep Quote Check, Snap a photo, All services, Verified Pros
+    var i = h.indexOf('<div class="section"><div class="sec-label"><span>Quote Check</span>');
+    if (i < 0) return h;
+    return h.slice(i).replace(/<\/div>$/, "");
+  }
+  function d2QuoteCheckBlock() {
+    var h = d2GetItDoneBody();
+    var j = h.indexOf('<div class="section"><div class="sec-label"><span>Snap a photo</span>');
+    var q = j > 0 ? h.slice(0, j) : h;
+    return q;
+  }
+
+  // ---- contextual card on the landing tab, only on a real trigger ----
+  function d2Context() {
+    if (d2CtxOff || d2Tool || state.tab !== 0 || state.exploreOverlay || state.recordHome || activeSheet) return "";
+    var tool = null, label = "";
+    if (state.role === "HOME") {
+      var pending = (state.homeQueue || []).filter(function (i) { return i.status === "pending"; });
+      var cur = pending[Math.min(state.hqIdx || 0, Math.max(0, pending.length - 1))];
+      if (!pending.length) { tool = "care"; label = "Care plan"; }
+      else if (cur && /storm/i.test((cur.kicker || "") + " " + (cur.title || ""))) { tool = "emergency"; label = "Emergency & storm prep"; }
+      else if (cur && /tune-up|filter|maintenance|gutter/i.test(cur.title || "")) { tool = "price"; label = "Price check: " + cur.title.replace(/\.$/, ""); }
+    } else if ((state.design && state.design.saved && state.design.saved.length) && /^(DES|ARCH|REA|BLDR|INV)$/.test(state.role)) {
+      tool = "design"; label = "Continue your design";
+    }
+    if (!tool) return "";
+    return '<div class="d2-ctx" id="d2Ctx"><button type="button" class="d2-ctx-main" data-act="d2-tool" data-tool="' + tool + '" data-from="ctx">' + d2Icon(tool) + '<span>' + esc(label) + '</span><span class="d2-chev" aria-hidden="true">&#8250;</span></button><button type="button" class="d2-ctx-x" data-act="d2-ctx-off" aria-label="Dismiss">&#215;</button></div>';
+  }
+
+  function d2OpenTool(k, from) {
+    if (k === "rescue" || k === "permit" || k === "grants") {
+      activeSheet = { type: "diy-" + k };
+      saveState(); render(); return;
+    }
+    d2Tool = k; d2From = from || null;
+    activeSheet = null;
+    if (window.TrussTalk) window.TrussTalk.close();
+    saveState(); window.scrollTo(0, 0); render();
+    if (k === "blueprint") { /* upload control sits at the top action of the page */ }
+  }
+  function d2CloseTool() {
+    var from = d2From;
+    d2Tool = null; d2From = null;
+    render();
+    if (from === "talk" && window.TrussTalk) window.TrussTalk.open();
+    else if (from === "me") { state.tab = 4; render(); }
+  }
+
+  // Wrap Me: Tools is the first section
+  var d2OrigMe = renderMe;
+  renderMe = function () {
+    var h = d2OrigMe();
+    var marker = '<div class="section">';
+    var i = h.indexOf(marker);
+    return i >= 0 ? h.slice(0, i) + d2MeTools() + h.slice(i) : h + d2MeTools();
+  };
+
+  // Wrap main content: full-screen tool replaces the tab body; contextual card on landing tab
+  var d2OrigMain = renderMainContent;
+  renderMainContent = function () {
+    if (d2Tool) return d2ToolPage();
+    var h = d2OrigMain();
+    var c = d2Context();
+    return c ? c + h : h;
+  };
+
+  // Fix 4: Design & Remodel Scope Card opens the designer
+  var d2OrigSheet = renderSheet;
+  renderSheet = function () {
+    var h = d2OrigSheet();
+    if (h && activeSheet && activeSheet.type === "scope" && activeSheet.id === "dsgn" && h.indexOf("d2-scope-design") < 0) {
+      var anchor = '<button class="btn btn-outline btn-full" data-act="qx-open-quoter">';
+      var i = h.indexOf(anchor);
+      var btn = '<button class="btn btn-black btn-full d2-scope-design" data-act="d2-tool" data-tool="design">Open AI Space Designer · Free AI preview</button>';
+      if (i >= 0) h = h.slice(0, i) + btn + h.slice(i);
+    }
+    return h;
+  };
+
+  // Fix 5: "See 2 more verified pros" opens Find a pro without switching role
+  var d2OrigNr = handleNrAction;
+  handleNrAction = function (act, el) {
+    if (act === "nr-more") {
+      var n = nrEnsure(); n.filter = "all"; n.county = "All";
+      activeSheet = null;
+      d2OpenTool("find", null);
+      return true;
+    }
+    return d2OrigNr(act, el);
+  };
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.dataset.act;
+    if (act === "d2-tool") {
+      e.stopPropagation();
+      var from = el.dataset.from === "ctx" ? null : (el.closest("#ttc") ? "talk" : (state.tab === 4 && !d2Tool ? "me" : (d2Tool ? d2From : null)));
+      d2OpenTool(el.dataset.tool, from);
+      return;
+    }
+    if (act === "d2-close") { e.stopPropagation(); d2CloseTool(); return; }
+    if (act === "d2-all") {
+      e.stopPropagation(); d2All = !d2All; d2RenderTalkTools();
+      var me = document.getElementById("d2MeTools");
+      if (me) me.innerHTML = '<div class="sec-label"><span>Tools</span></div>' + d2GridHtml();
+      return;
+    }
+    if (act === "d2-ctx-off") { e.stopPropagation(); d2CtxOff = true; render(); return; }
+    if (act === "d2-record") {
+      e.stopPropagation(); d2Tool = null; activeSheet = null; state.recordHome = el.dataset.id || "h1"; saveState(); window.scrollTo(0, 0); render(); return;
+    }
+    if (act === "d2-shutoff") { e.stopPropagation(); state.d2Shutoffs = state.d2Shutoffs || {}; var kk = el.dataset.k; state.d2Shutoffs[kk] = !state.d2Shutoffs[kk]; saveState(); render(); return; }
+    if (act === "d2-emg-book") { e.stopPropagation(); state.d2EmgBooked = true; saveState(); render(); showToast("Emergency pro requested"); return; }
+    if (act === "d2-emg-roof") { e.stopPropagation(); state.d2RoofBooked = true; saveState(); render(); showToast("Pre-storm roof inspection scheduled"); return; }
+    if (act === "go-tab" || act === "switch-role" || act === "open-explore") { d2Tool = null; d2From = null; }
+    // Fix 3: Interior Designer hero button opens the designer in the current role
+    if (act === "extra-hero-cta" && el.dataset.role === "DES") { e.stopPropagation(); d2OpenTool("design", null); return; }
+  }, true);
+
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.id === "d2CalcHome") { state.d2CalcHome = e.target.value; saveState(); render(); }
+  });
+
+  // Truss panel: Tools grid above the conversation
+  (function () {
+    var ttc = document.getElementById("ttc");
+    if (!ttc) return;
+    var thread = ttc.querySelector("#ttcThread");
+    var host = document.createElement("div");
+    host.className = "d2-ttc-tools"; host.id = "ttcTools";
+    thread.parentNode.insertBefore(host, thread);
+    d2RenderTalkTools();
+    var origOpen = window.TrussTalk.open;
+    window.TrussTalk.open = function () { d2RenderTalkTools(); return origOpen.apply(this, arguments); };
+  })();
+  window.TrussD2 = { open: d2OpenTool, top6: d2Top6, state: function () { return { tool: d2Tool, from: d2From, all: d2All }; } };
   render();
 })();
 
