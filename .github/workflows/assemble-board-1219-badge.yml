@@ -1,0 +1,32 @@
+name: assemble-board-1219-badge
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'truss/board/_b64_1219_badge/**'
+      - '.github/workflows/assemble-board-1219-badge.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble
+        run: |
+          set -euo pipefail
+          S=truss/board/_b64_1219_badge
+          test "$(ls $S/board.part* | wc -l)" -eq 9
+          cat $S/board.part* | base64 -d > /tmp/board_index.html
+          test "$(git hash-object /tmp/board_index.html)" = "891a6483db03a1a73d301a0a4c69da0a8d9338c1"
+          cp /tmp/board_index.html truss/board/index.html
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q truss/board/_b64_1219_badge
+          git rm -q .github/workflows/assemble-board-1219-badge.yml
+          git add truss/board/index.html
+          git commit -m "Truss board: Most Recommended badges show exact verified count and 90 days (19 Dec)"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
