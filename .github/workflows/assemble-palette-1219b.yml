@@ -1,0 +1,33 @@
+name: assemble-palette-1219b
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'truss/_b64_palette1219b/**'
+permissions:
+  contents: write
+concurrency:
+  group: assemble-palette-1219b
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: assemble
+        run: |
+          set -euo pipefail
+          cat truss/_b64_palette1219b/truss-app.html.b64.part* | base64 -d > truss/investors/assets/truss-app.html
+          cat truss/_b64_palette1219b/site-index.html.b64.part* | base64 -d > truss/site/index.html
+          test "$(git hash-object truss/investors/assets/truss-app.html)" = "ea18eda6386f967e05706f94692162ba1d0f79aa"
+          test "$(git hash-object truss/site/index.html)" = "d385caac2f0e8ffee4585d18626b574b2ad84285"
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q truss/_b64_palette1219b
+          git rm -q .github/workflows/assemble-palette-1219b.yml
+          git add truss/investors/assets/truss-app.html truss/site/index.html
+          git commit -m "Truss app + investor site: switch to White Dove & Hale Navy palette; vault card 1,135 screens; AA contrast pass (19 Dec)"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
