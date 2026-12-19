@@ -1,0 +1,37 @@
+name: assemble-board-1219-neighbor
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'truss/board/_b64_1219_neighbor/**'
+      - '.github/workflows/assemble-board-1219-neighbor.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble
+        run: |
+          set -euo pipefail
+          S=truss/board/_b64_1219_neighbor
+          test "$(ls $S/board.part* | wc -l)" -eq 9
+          cat $S/board.part* | base64 -d > truss/board/index.html
+          test "$(git hash-object truss/board/index.html)" = "d34d4b4a9e086b9789df6c74d76a05c2bcf7338e"
+          cat $S/vb0.chunk* > truss/site/vault/board.enc.part0
+          cat $S/vb1.chunk* > truss/site/vault/board.enc.part1
+          cp $S/manifest.enc truss/site/vault/manifest.enc
+          test "$(git hash-object truss/site/vault/board.enc.part0)" = "3ebd17f750cd767a037879b78b38306a6b6bf180"
+          test "$(git hash-object truss/site/vault/board.enc.part1)" = "9190d9123193d1e14408a61cccdfc800e4edbe03"
+          test "$(git hash-object truss/site/vault/manifest.enc)" = "0e5631f558c222b1ee000c8c74622b2d026ca4bc"
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q truss/board/_b64_1219_neighbor
+          git rm -q .github/workflows/assemble-board-1219-neighbor.yml
+          git add truss/board/index.html truss/site/vault/board.enc.part0 truss/site/vault/board.enc.part1 truss/site/vault/manifest.enc
+          git commit -m "Truss board: neighbor recommendations (6 frames), Instant Local Price Check labels, Tablet/desktop and marketing site board, phone header Explore outline fix (1,141 screens, 19 Dec)"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
