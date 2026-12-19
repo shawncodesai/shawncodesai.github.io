@@ -1198,6 +1198,52 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .ttc-composer:focus-within { border-color: #263849; }
 :focus-visible { outline: 2px solid #263849; outline-offset: 2px; }
 </style>
+
+<style id="nr-css">
+.nr-list{display:flex;flex-direction:column;gap:10px}
+.nr-card{display:flex;flex-direction:column;gap:10px;background:#fff}
+.nr-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;width:100%}
+.nr-proof{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nr-badge{display:inline-flex;align-items:center;background:#263849;color:#F8F7F3;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;letter-spacing:.01em}
+.nr-badge.sm{font-size:11px;padding:3px 8px}
+.nr-nb{display:inline-flex;background:#EEEAE2;color:#2B2B29;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.nr-used{display:inline-flex;border:1px solid #E4DED4;background:#fff;color:#2B2B29;border-radius:999px;padding:3px 10px;font-size:12.5px}
+.nr-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#66645E}
+.nr-trusted{color:#263849;font-weight:600}
+.nr-actions{display:flex;gap:8px;margin-top:4px}
+.nr-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.nr-photo{position:relative;aspect-ratio:4/3;border-radius:12px;background-color:#E4DED4;background-size:cover;background-position:center;overflow:hidden}
+.nr-photo span{position:absolute;left:8px;bottom:8px;background:#18222C;color:#F8F7F3;font-size:11px;font-weight:600;border-radius:999px;padding:3px 8px}
+.nr-rate{display:flex;flex-direction:column;gap:12px;margin-top:6px;padding-top:12px;border-top:1px solid #E4DED4}
+.nr-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;color:#2B2B29;cursor:pointer}
+.nr-check input{width:20px;height:20px;accent-color:#263849;flex:none;margin-top:1px}
+.nr-sharecard{background:#fff;border:1px solid #E4DED4;border-radius:18px;overflow:hidden}
+.nr-sharecard .nr-pair{padding:8px 8px 0}
+.nr-sc-body{display:flex;flex-direction:column;gap:8px;padding:14px}
+.nr-big{font-size:22px;letter-spacing:-.01em}
+.nr-by{font-size:16px;font-weight:600;color:#263849}
+.nr-verified{font-size:13px;color:#66645E}
+.nr-k{font-size:12px;color:#66645E;text-transform:uppercase;letter-spacing:.06em}
+.nr-linkrow{display:flex;justify-content:center}
+.nr-link{font-size:14px;color:#263849;font-weight:600;word-break:break-all}
+.nr-roster-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #EEEAE2}
+.nr-thumb{width:64px;height:64px;border-radius:12px;background-color:#E4DED4;background-size:cover;background-position:center;flex:none}
+.nr-subhead{padding:12px 16px 4px;font-size:13px;font-weight:600;color:#66645E}
+.nr-ref{display:flex;flex-direction:column;gap:10px}
+.nr-count{display:flex;align-items:baseline;gap:8px;padding-top:6px;border-top:1px solid #EEEAE2}
+.nr-count strong{font-size:28px;color:#263849}
+.nr-count span{font-size:13px;color:#66645E}
+.nr-vertical{width:min(100%,300px);aspect-ratio:9/16;margin:0 auto;border-radius:20px;background:#18222C;color:#F8F7F3;display:flex;flex-direction:column;overflow:hidden}
+.nr-v-top{display:flex;justify-content:space-between;align-items:center;padding:16px}
+.nr-v-brand{font-size:20px;font-weight:700}
+.nr-v-badge{background:#F8F7F3;color:#263849;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600}
+.nr-v-photos{flex:1;display:flex;flex-direction:column;gap:4px;padding:0 10px}
+.nr-v-photos .nr-photo{aspect-ratio:auto;flex:1;border-radius:10px}
+.nr-v-foot{display:flex;flex-direction:column;gap:3px;padding:14px 16px 18px;font-size:13px}
+.nr-v-title{font-size:18px;font-weight:700}
+.nr-v-small{color:#E4DED4;font-size:12px}
+</style>
+
 </head>
 <body>
 <div id="app"></div>
@@ -2279,7 +2325,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
         '<div class="sec-label"><span>Included</span></div><div class="card">' + svc.inc.map(function (x) { return '<div class="row"><span class="row-title">' + esc(x) + '</span><span class="pill">Included</span></div>'; }).join("") + '</div>' +
         '<div class="sec-label"><span>Not included</span></div><div class="card">' + svc.exc.map(function (x) { return '<div class="row"><span class="row-sub">' + esc(x) + '</span></div>'; }).join("") + '</div>' +
         '<div style="display:flex;gap:8px"><button class="btn btn-outline" style="flex:1" data-act="toggle-cart" data-id="' + svc.id + '">' + (inCart ? "In quote cart" : "Add to cart") + '</button><button class="btn btn-black" style="flex:1" data-act="req-scope-quotes" data-id="' + svc.id + '">Get 3 verified quotes</button></div>' +
-        '<button class="btn btn-outline btn-full" data-act="qx-open-quoter">AI Quoter · video, blueprint & model</button>' +
+        '<button class="btn btn-outline btn-full" data-act="qx-open-quoter">Instant Local Price Check · video, blueprint & model</button>' +
         rtLine(rtCompanyKeyForJob(svc.id)) +
         '<p class="trust-line">Your phone number is never sold.</p>';
     } else if (sheet.type === "why-range") {
@@ -2887,7 +2933,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       '<div class="card card-pad"><div class="chip-row">' + presetBtns + '</div>' +
       '<div class="field-row"><input class="input" id="qTrade" type="text" value="' + esc(q.trade) + '" placeholder="Trade or job" aria-label="Trade"><input class="input" id="qAmount" type="number" value="' + esc(q.amount) + '" placeholder="Quote $" aria-label="Amount" style="max-width:130px"></div>' +
       '<div class="card card-subtle card-pad" style="gap:6px"><div style="display:flex;align-items:center;justify-content:space-between"><strong style="font-size:15px">' + esc(q.trade || "Custom job") + '</strong><span class="pill ' + (qEval.isHigh ? "pill-danger" : "pill-dark") + '">' + esc(qEval.verdict) + '</span></div><span class="row-sub">' + esc(qEval.detail) + '</span></div>' +
-      '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-scope" data-id="hvac">Scope Card</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-why-range" data-trade="' + esc(q.trade) + '" data-range="' + esc(qEval.detail) + '">Why this range</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="qx-open-quoter">AI Quoter</button></div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-scope" data-id="hvac">Scope Card</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-why-range" data-trade="' + esc(q.trade) + '" data-range="' + esc(qEval.detail) + '">Why this range</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="qx-open-quoter">Instant Local Price Check</button></div>' +
       '<button class="btn btn-black btn-full" data-act="request-3-quotes">Get 3 verified quotes</button><p class="trust-line">Your phone number is never sold.</p>' + rtLine("hvac") + '</div></div>' +
       '<div class="section"><div class="sec-label"><span>Snap a photo</span><span>Instant triage</span></div>' +
       '<div class="card card-pad"><div class="sample-grid">' + sampleBtns + '</div>' +
@@ -4117,10 +4163,10 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       }
       if (/labor rate|hourly rate|rate card|material cost|product cost/.test(t)) {
         var qxR = qxEnsure().rates;
-        return { text: "Your rate card: " + qxMoney(qxNum(qxR.standard, 115)) + "/hr standard, " + qxMoney(qxNum(qxR.emergency, 165)) + "/hr after-hours, " + qxMoney(qxNum(qxR.trip, 89)) + " trip fee. Material costs and markup feed every AI Quoter estimate.", card: { k: "Pro workspace", t: "Rate Card & Material Costs", s: "Hourly labor rates · product & material catalog", btn: { label: "Open rate card", act: "qx-rates" } } };
+        return { text: "Your rate card: " + qxMoney(qxNum(qxR.standard, 115)) + "/hr standard, " + qxMoney(qxNum(qxR.emergency, 165)) + "/hr after-hours, " + qxMoney(qxNum(qxR.trip, 89)) + " trip fee. Material costs and markup feed every Instant Local Price Check estimate.", card: { k: "Pro workspace", t: "Rate Card & Material Costs", s: "Hourly labor rates · product & material catalog", btn: { label: "Open rate card", act: "qx-rates" } } };
       }
       if (/ai quote|quote from (a |the )?(video|walkthrough|blueprint|floor ?plan)|quoter|video quote/.test(t)) {
-        return { text: "The AI Quoter prices the job from a walkthrough video, blueprint dimensions, the attached model and serial, local comps, and the pro's labor and material rates.", card: { k: "AI Quoter", t: "Video · blueprint · model · local comps", s: "Itemized labor and materials from the pro rate card", btn: { label: "Open AI Quoter", act: "qx-quoter" } } };
+        return { text: "The Instant Local Price Check prices the job from a walkthrough video, blueprint dimensions, the attached model and serial, local comps, and the pro's labor and material rates.", card: { k: "Instant Local Price Check", t: "Video · blueprint · model · local comps", s: "Itemized labor and materials from the pro rate card", btn: { label: "Open Instant Local Price Check", act: "qx-quoter" } } };
       }
       if (r === "PRO" && /\b(take|claim|accept|grab)\b/.test(t) && /job|am|pm|diagnostic|capacitor|ready|it\b/.test(t)) return doClaim(t);
       if ((r === "HOME" || r === "LORD") && !asking && /\b(book|approve|schedule|confirm)\b/.test(t) && /tune|ac\b|hvac|dana|thursday|it\b|visit|service/.test(t) && !/quote/.test(t)) {
@@ -4647,7 +4693,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       '<div class="card card-pad qx-bp-card"><div class="qx-bp-head"><strong>' + esc(bp.name) + '</strong><span class="pill pill-dark">Measured</span></div>' +
       rows + kv("Total conditioned", "2,840 sq ft") + kv("Ceiling height", "10 ft") + '</div>' +
       '<div class="vis-row"><span class="vtag ' + (shared ? "vtag-shared" : "vtag-private") + '">' + (shared ? "Shared on active quotes & jobs" : "Owner-controlled · Private by default") + '</span><button class="vis-btn" role="switch" aria-checked="' + shared + '" data-act="qx-toggle-bp-share" aria-label="Share blueprint on active quotes and jobs">' + (shared ? "Shared" : "Share") + '</button></div>' +
-      '<div style="display:flex;gap:8px"><button class="btn btn-black btn-sm" style="flex:1" data-act="qx-bp-quote">Use in AI Quoter</button><button class="btn btn-outline btn-sm" data-act="qx-bp-remove">Remove</button></div>' +
+      '<div style="display:flex;gap:8px"><button class="btn btn-black btn-sm" style="flex:1" data-act="qx-bp-quote">Use in Instant Local Price Check</button><button class="btn btn-outline btn-sm" data-act="qx-bp-remove">Remove</button></div>' +
       '</div>';
   }
   function qxRenderBpSheet() {
@@ -4693,7 +4739,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       '<input class="input" id="qxMName" data-qx-matdraft="name" type="text" placeholder="Item name" aria-label="Item name" value="' + esc(d.name) + '">' +
       '<div class="qx-grid3"><input class="input" data-qx-matdraft="unit" type="text" placeholder="Unit" aria-label="Unit" value="' + esc(d.unit) + '"><input class="input" data-qx-matdraft="cost" type="number" inputmode="decimal" placeholder="Unit cost $" aria-label="Unit cost" value="' + esc(d.cost) + '"><input class="input" data-qx-matdraft="markup" type="number" inputmode="decimal" placeholder="Markup %" aria-label="Markup percent" value="' + esc(d.markup) + '"></div>' +
       '<button class="btn btn-black btn-full" data-act="qx-mat-add">Add to catalog</button></div>' +
-      '<button class="btn btn-outline btn-full" data-act="qx-open-quoter" data-job="hvac">Preview in AI Quoter</button>';
+      '<button class="btn btn-outline btn-full" data-act="qx-open-quoter" data-job="hvac">Preview in Instant Local Price Check</button>';
   }
 
   // ---------- AI Quoter ----------
@@ -4743,7 +4789,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       '<div class="card card-pad"><div class="kv"><span>Local historical comps<br><small>' + esc(c.est.comps) + ' · Median ' + qxMoney(c.est.median) + '</small></span><strong>33629</strong></div></div>' +
       '<div class="sec-label"><span>Pre-visit pro packet</span></div><div class="qx-pills" id="qxPacket">' + (packet.length ? packet.map(function (p) { return '<span class="pill pill-dark">' + p + '</span>'; }).join("") : '<span class="pill">Job type only</span>') + '</div>' +
       '<button class="btn btn-black btn-full" data-act="qx-q-request">Get 3 verified quotes</button><p class="trust-line">Your phone number is never sold.</p>';
-    return { title: "AI Quoter", body: inputs + qxRatingLineForQuoter() + breakdown };
+    return { title: "Instant Local Price Check", body: inputs + qxRatingLineForQuoter() + breakdown };
   }
   function qxOpenQuoter(opts) {
     var q = qxEnsure();
@@ -4757,7 +4803,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     saveState(); render();
   }
   function qxPacketHtml(p) {
-    var h = '<div class="sec-label"><span>AI Quoter estimate</span></div><div class="card card-pad">' +
+    var h = '<div class="sec-label"><span>Instant Local Price Check estimate</span></div><div class="card card-pad">' +
       kv("Estimated range", p.range) + kv("Labor", p.labor) + kv("Materials & parts", p.materials) + kv("Local comps", p.comps) + '</div>';
     if (p.appliance || p.blueprint || p.video) {
       h += '<div class="sec-label"><span>Attached for matched pros</span></div><div class="card card-pad">' +
@@ -4855,8 +4901,8 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       if (sys) bits.push(sys.kind === "appl" ? sys.brand + " " + sys.model : sys.name);
       if (bpOn) bits.push("Blueprint 2,840 sq ft");
       if (Q.video) bits.push("Walkthrough video");
-      state.homeActivity.unshift({ id: "ha" + Date.now(), title: "3 Verified Quotes · AI Quoter · " + qxJobName(Q.job), sub: "Tampa Bay 33629 · " + (bits.length ? bits.join(" · ") : "phone never sold"), price: range, slot: "Due within 24h", status: "Requested", qxPacket: packet });
-      addUpdate("HOME", "3 verified quotes requested", qxJobName(Q.job) + " · AI Quoter · " + range);
+      state.homeActivity.unshift({ id: "ha" + Date.now(), title: "3 Verified Quotes · Instant Local Price Check · " + qxJobName(Q.job), sub: "Tampa Bay 33629 · " + (bits.length ? bits.join(" · ") : "phone never sold"), price: range, slot: "Due within 24h", status: "Requested", qxPacket: packet });
+      addUpdate("HOME", "3 verified quotes requested", qxJobName(Q.job) + " · Instant Local Price Check · " + range);
       q.quoter = { job: Q.job, video: null, bp: false, applId: "", emergency: false };
       activeSheet = null; saveState(); render(); showToast("Requested 3 verified quotes · " + range); return true;
     }
@@ -5121,7 +5167,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   // ---------- Test Users (36) ----------
   var TU_CATS = ["Consumer", "Property", "Trade & Pro", "Ecosystem", "Admin"];
   var TU_PROFILES = {
-    HOME: ["Morgan Hale", "Consumer", "Approve the AC tune-up, add an appliance, upload a blueprint, run the AI Quoter"],
+    HOME: ["Morgan Hale", "Consumer", "Approve the AC tune-up, add an appliance, upload a blueprint, run the Instant Local Price Check"],
     RENT: ["Casey Nguyen", "Consumer", "Snap a repair photo, pick an entry window, track dispatch status"],
     BUY: ["Jordan Ellis", "Consumer", "Explore homes on the map, save one, request a tour, compare records"],
     PRO: ["Rafael Reyes", "Trade & Pro", "Claim a Ready Job, edit the rate card, review team ratings, rate a customer"],
@@ -5273,6 +5319,351 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     };
   }
   // ===== end KURL-89b helpers =====
+
+
+/* ===== Neighbor recommendations (nr-) ===== */
+  var NR_PROS = [
+    { id: "dana", name: "Dana HVAC", trade: "HVAC", area: "South Tampa", zip: "33629", county: "Hillsborough", neighbors: 4, usedBy: "Mike R.", most: "33629", rating: "4.9", jobs: 184, before: "p-dana", after: "p-ac_crew", job: "AC tune-up", company: "hvac" },
+    { id: "bay", name: "Bay Plumbing Co.", trade: "Plumbing", area: "Hyde Park", zip: "33606", county: "Hillsborough", neighbors: 3, usedBy: "Priya S.", most: "", rating: "4.8", jobs: 121, before: "p-undersink", after: "p-plumber", job: "Kitchen leak repair", company: "plumb" },
+    { id: "gulf", name: "Gulf Coast Roofing", trade: "Roofing", area: "St. Petersburg", zip: "33701", county: "Pinellas", neighbors: 5, usedBy: "", most: "33701", rating: "4.8", jobs: 77, before: "p-roof_a", after: "p-roof_b", job: "Roof repair", company: "" },
+    { id: "sun", name: "Suncoast Electric", trade: "Electrical", area: "Wesley Chapel", zip: "33544", county: "Pasco", neighbors: 2, usedBy: "Andre T.", most: "", rating: "4.9", jobs: 88, before: "p-priya", after: "p-living", job: "Panel inspection", company: "elec" },
+    { id: "lake", name: "Lakeland Home Services", trade: "Handyman", area: "Lakeland", zip: "33801", county: "Polk", neighbors: 3, usedBy: "", most: "33801", rating: "4.7", jobs: 41, before: "p-room", after: "p-bung", job: "Door and trim repair", company: "" },
+    { id: "orl", name: "Orlando Comfort Air", trade: "HVAC", area: "Winter Park", zip: "32789", county: "Orange", neighbors: 6, usedBy: "Dana L.", most: "32789", rating: "4.9", jobs: 63, before: "p-ac_crew", after: "p-dana", job: "AC replacement", company: "" }
+  ];
+  function nrPro(id) { return NR_PROS.find(function (p) { return p.id === id; }) || NR_PROS[0]; }
+  function nrEnsure() {
+    if (!state.nr) state.nr = {};
+    var n = state.nr;
+    if (!n.trusted) n.trusted = [];
+    if (!n.showcase) n.showcase = {};
+    if (!n.featured) n.featured = [
+      { id: "f1", kind: "photo", title: "Spring HVAC Tune-Up before/after", place: "South Tampa · 33629 · Sarah M.", pro: "dana", on: true },
+      { id: "f2", kind: "rec", title: "Recommended by Sarah M. · Dana HVAC", place: "South Tampa · 33629", pro: "dana", on: true },
+      { id: "f3", kind: "rec", title: "Recommended by Sarah M. · Bay Plumbing Co.", place: "Hyde Park · 33606", pro: "bay", on: true }
+    ];
+    if (typeof n.refs !== "number") n.refs = 7;
+    if (!n.filter) n.filter = "all";
+    if (!n.county) n.county = "All";
+    return n;
+  }
+  function nrHandle() {
+    var m = { PRO: "reyes-air", PM: "harbor-pm", REA: "bayshore-realty", CREW: "carlos-m" };
+    return m[state.role] || "sarah-m";
+  }
+  function nrLink(path) { return "truss.app/r/" + nrHandle() + (path ? "/" + path : ""); }
+  function nrIsTrusted(id) { return nrEnsure().trusted.indexOf(id) >= 0; }
+  function nrAddTrusted(id) { var n = nrEnsure(); if (n.trusted.indexOf(id) < 0) n.trusted.push(id); }
+  function nrSeedTrusted() {
+    var n = nrEnsure();
+    if (n.seeded) return;
+    n.seeded = true;
+    var done = (state.homeActivity || []).some(function (a) { return a.status === "Done" && /Dana HVAC/.test(a.sub || ""); });
+    if (done) nrAddTrusted("dana");
+    Object.keys(state.jobMeta || {}).forEach(function (k) { if (state.jobMeta[k].rating >= 4) nrAddTrusted(nrProForActivity(k)); });
+  }
+  function nrProForActivity(id) {
+    var a = (state.homeActivity || []).find(function (x) { return x.id === id; });
+    var s = a ? ((a.sub || "") + " " + (a.title || "")) : "";
+    var hit = NR_PROS.find(function (p) { return s.indexOf(p.name) >= 0; });
+    if (hit) return hit.id;
+    if (/plumb/i.test(s)) return "bay";
+    if (/roof/i.test(s)) return "gulf";
+    if (/electric/i.test(s)) return "sun";
+    return "dana";
+  }
+  function nrPhoto(key, label) {
+    return '<div class="nr-photo" style="' + photoBg(key) + '"><span>' + esc(label) + '</span></div>';
+  }
+  function nrPair(p) { return '<div class="nr-pair">' + nrPhoto(p.before, "Before") + nrPhoto(p.after, "After") + '</div>'; }
+  function nrProof(p) {
+    return '<div class="nr-proof">' +
+      (p.most ? '<span class="nr-badge">Most Recommended in ' + esc(p.most) + '</span>' : "") +
+      '<span class="nr-nb">Recommended by ' + p.neighbors + ' neighbors in ' + esc(p.zip) + '</span>' +
+      (p.usedBy ? '<span class="nr-used">Used by ' + esc(p.usedBy) + '</span>' : "") +
+      '</div>';
+  }
+  function nrCopy(text, msg) {
+    var ok = function () { showToast(msg || "Link copied"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { tuFallbackCopy(text); ok(); });
+    else { tuFallbackCopy(text); ok(); }
+  }
+  function nrNativeShare(title, text, url) {
+    if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); }
+    else nrCopy(url);
+  }
+
+  /* Feature 3: Find a Pro */
+  function nrFindSection() {
+    var n = nrEnsure(); nrSeedTrusted();
+    var counties = ["All", "Hillsborough", "Pinellas", "Pasco", "Polk", "Orange"];
+    var chips = '<div class="chip-row">' +
+      '<button class="chip ' + (n.filter === "all" ? "on" : "") + '" data-act="nr-filter" data-val="all">All pros</button>' +
+      '<button class="chip ' + (n.filter === "trusted" ? "on" : "") + '" data-act="nr-filter" data-val="trusted">My Trusted Pros</button>' +
+      '</div><div class="chip-row">' + counties.map(function (c) {
+        return '<button class="chip ' + (n.county === c ? "on" : "") + '" data-act="nr-county" data-val="' + esc(c) + '">' + esc(c) + '</button>';
+      }).join("") + '</div>';
+    var list = NR_PROS.filter(function (p) {
+      if (n.filter === "trusted" && !nrIsTrusted(p.id)) return false;
+      if (n.county !== "All" && p.county !== n.county) return false;
+      return true;
+    });
+    var cards = list.length ? list.map(function (p) {
+      return '<div class="card card-pad nr-card">' +
+        '<button class="nr-card-head" data-act="nr-profile" data-id="' + p.id + '"><div class="row-main"><span class="row-title">' + esc(p.name) + '</span><span class="row-sub">' + esc(p.trade) + ' · ' + esc(p.area) + ' · ' + esc(p.county) + '</span></div>' + ICONS.chevRight + '</button>' +
+        nrProof(p) +
+        '<div class="nr-meta"><span>' + esc(p.rating) + ' ★ · ' + p.jobs + ' verified jobs</span>' + (nrIsTrusted(p.id) ? '<span class="nr-trusted">In My Trusted Pros</span>' : "") + '</div>' +
+        '<div class="nr-actions"><button class="btn btn-black btn-sm" style="flex:1" data-act="nr-quote" data-id="' + p.id + '">Request quote</button><button class="btn btn-outline btn-sm" data-act="nr-trust-toggle" data-id="' + p.id + '">' + (nrIsTrusted(p.id) ? "Remove" : "Save") + '</button></div>' +
+        '</div>';
+    }).join("") : '<div class="card card-pad"><span class="row-sub">No pros here yet.</span></div>';
+    return '<div class="section" id="nrFind"><div class="sec-label"><span>Find a Pro</span><span>Verified completed jobs</span></div>' + chips + '<div class="nr-list">' + cards + '</div></div>';
+  }
+
+  /* Feature 2: My Trusted Pros */
+  function nrTrustedRows(withShare) {
+    var n = nrEnsure(); nrSeedTrusted();
+    var rows = n.trusted.map(function (id) {
+      var p = nrPro(id);
+      return '<button class="row row-click" data-act="nr-profile" data-id="' + p.id + '"><div class="row-main"><span class="row-title">' + esc(p.name) + '</span><span class="row-sub">' + esc(p.trade) + ' · ' + esc(p.area) + ' · ' + esc(p.zip) + '</span></div><div class="row-right">' + (p.most ? '<span class="nr-badge sm">Most Recommended</span>' : "") + ICONS.chevRight + '</div></button>';
+    }).join("") || '<div class="row"><span class="row-sub">Pros you rate 4 or 5 stars appear here.</span></div>';
+    return '<div class="card">' + rows + '</div>' + (withShare ? '<button class="btn btn-black btn-full" data-act="nr-share-list"' + (n.trusted.length ? "" : " disabled") + '>Share my list</button>' : "");
+  }
+  function nrMeSections() {
+    var n = nrEnsure();
+    var featured = n.featured.map(function (f) {
+      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(f.title) + '</span><span class="row-sub">' + esc(f.place) + (f.on ? "" : " · Removed") + '</span></div>' +
+        '<button class="btn ' + (f.on ? "btn-outline" : "btn-black") + ' btn-sm" data-act="nr-feature-toggle" data-id="' + f.id + '">' + (f.on ? "Remove" : "Restore") + '</button></div>';
+    }).join("");
+    var link = nrLink("");
+    var priv = '<div class="section" id="nrPrivacy"><div class="sec-label"><span>Privacy &amp; Sharing</span></div>' +
+      '<div class="card"><div class="nr-subhead">Featured Content &amp; Recommendations</div>' + featured + '</div>' +
+      '<div class="card card-pad nr-ref"><div class="row-main"><span class="row-title">Your recommendation link</span><span class="nr-link">' + esc(link) + '</span></div>' +
+      '<div class="nr-actions"><button class="btn btn-black btn-sm" style="flex:1" data-act="nr-copy" data-url="' + esc(link) + '">Copy link</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="nr-share-ref">Share</button></div>' +
+      '<div class="nr-count"><strong>' + n.refs + '</strong><span>Verified neighbor recommendations</span></div></div></div>';
+    var trusted = '<div class="section" id="nrTrusted"><div class="sec-label"><span>My Trusted Pros</span><span>' + n.trusted.length + '</span></div>' + nrTrustedRows(true) + '</div>';
+    var proKit = "";
+    if (state.role === "PRO" || state.role === "CREW") {
+      var jobs = nrApprovedProJobs();
+      proKit = '<div class="section" id="nrProKit"><div class="sec-label"><span>Verified jobs</span></div><div class="card">' + (jobs.length ? jobs.map(function (j) {
+        return '<div class="row"><div class="row-main"><span class="row-title">' + esc(j.title) + '</span><span class="row-sub">' + esc(j.customer) + ' · ' + esc(j.zip) + ' · Approved</span></div><button class="btn btn-black btn-sm" data-act="nr-share-job" data-id="' + j.id + '">Share Verified Job</button></div>';
+      }).join("") : '<div class="row"><span class="row-sub">Homeowner-approved jobs appear here.</span></div>') + '</div></div>';
+    }
+    return trusted + proKit + priv;
+  }
+  function nrApprovedProJobs() {
+    return (state.proJobs || []).filter(function (j) { return j.status === "Done"; });
+  }
+
+  /* Feature 1: rate completed job share block */
+  function nrRateBlock(jobId, proId, stars, approved) {
+    if (!approved || !(stars >= 4)) return "";
+    var n = nrEnsure();
+    var on = !!n.showcase[jobId];
+    return '<div class="nr-rate" id="nrRateBlock">' +
+      '<label class="nr-check"><input type="checkbox" data-nr-showcase="' + esc(jobId) + '"' + (on ? " checked" : "") + '><span>Allow Truss and this pro to feature my before/after photo (neighborhood and first name only)</span></label>' +
+      '<button class="btn btn-black btn-full" data-act="nr-share-pro" data-id="' + esc(proId) + '" data-job="' + esc(jobId) + '">Share this pro</button></div>';
+  }
+
+  function nrSheet(sheet) {
+    var n = nrEnsure();
+    if (sheet.type === "nr-card") {
+      var p = nrPro(sheet.id);
+      var f = n.featured.find(function (x) { return x.kind === "rec" && x.pro === p.id; });
+      var removed = f && !f.on;
+      var link = nrLink(p.id);
+      return { title: "Verified Recommendation Card", body:
+        '<div class="nr-sharecard" id="nrRecCard">' + nrPair(p) +
+        '<div class="nr-sc-body"><span class="row-title nr-big">' + esc(p.name) + '</span>' +
+        '<span class="row-sub">' + esc(p.area) + ' · ' + esc(p.zip) + '</span>' +
+        (removed ? "" : '<span class="nr-by">Recommended by Sarah M.</span>') +
+        '<span class="nr-verified">Verified completed job · Before/after approved</span>' +
+        nrProof(p) +
+        '<button class="btn btn-black btn-full" data-act="nr-quote" data-id="' + p.id + '">Request quote from ' + esc(p.name) + '</button>' +
+        '<button class="btn btn-outline btn-full" data-act="nr-more">See 2 more verified pros</button>' +
+        '<p class="trust-line">Your phone number is never sold.</p></div></div>' +
+        '<div class="nr-linkrow"><span class="nr-link">' + esc(link) + '</span></div>' +
+        '<div class="nr-actions"><button class="btn btn-black" style="flex:1" data-act="nr-native" data-url="' + esc(link) + '" data-title="' + esc(p.name) + ' on Truss">Share</button><button class="btn btn-outline" style="flex:1" data-act="nr-copy" data-url="' + esc(link) + '">Copy Link</button></div>' };
+    }
+    if (sheet.type === "nr-list") {
+      var items = n.trusted.map(function (id) {
+        var p = nrPro(id);
+        return '<div class="nr-roster-item">' + '<div class="nr-thumb" style="' + photoBg(p.after) + '"></div><div class="row-main"><span class="row-title">' + esc(p.name) + '</span><span class="row-sub">' + esc(p.trade) + ' · ' + esc(p.area) + '</span>' + nrProof(p) + '</div></div>';
+      }).join("");
+      var link2 = nrLink("pros");
+      return { title: "My Trusted Pros", body:
+        '<div class="nr-sharecard" id="nrRosterCard"><div class="nr-sc-body"><span class="nr-k">Shared by Sarah M. · South Tampa</span><span class="row-title nr-big">My Trusted Pros</span>' + items + '</div></div>' +
+        '<div class="nr-linkrow"><span class="nr-link">' + esc(link2) + '</span></div>' +
+        '<div class="nr-actions"><button class="btn btn-black" style="flex:1" data-act="nr-native" data-url="' + esc(link2) + '" data-title="My Trusted Pros on Truss">Share</button><button class="btn btn-outline" style="flex:1" data-act="nr-copy" data-url="' + esc(link2) + '">Copy Link</button></div>' };
+    }
+    if (sheet.type === "nr-profile") {
+      var q = nrPro(sheet.id);
+      return { title: q.name, body:
+        nrPair(q) + nrProof(q) +
+        '<div class="card card-pad">' + kv("Trade", q.trade) + kv("Serves", q.area + " · " + q.county + " County") + kv("Rating", q.rating + " ★ · " + q.jobs + " verified jobs") + kv("Last job", q.job) + '</div>' +
+        '<div class="nr-actions"><button class="btn btn-black" style="flex:1" data-act="nr-quote" data-id="' + q.id + '">Request quote from ' + esc(q.name) + '</button></div>' +
+        '<div class="nr-actions"><button class="btn btn-outline" style="flex:1" data-act="nr-trust-toggle" data-id="' + q.id + '">' + (nrIsTrusted(q.id) ? "Remove from My Trusted Pros" : "Save to My Trusted Pros") + '</button><button class="btn btn-outline" style="flex:1" data-act="nr-share-pro" data-id="' + q.id + '">Share this pro</button></div>' };
+    }
+    if (sheet.type === "nr-job") {
+      var j = (state.proJobs || []).find(function (x) { return x.id === sheet.id; }) || { title: "Completed job", customer: "South Tampa", zip: "33629" };
+      var link3 = "truss.app/r/reyes-air/quote";
+      return { title: "Share Verified Job", body:
+        '<div class="nr-vertical" id="nrJobCard"><div class="nr-v-top"><span class="nr-v-brand">Reyes Air</span><span class="nr-v-badge">Verified job</span></div>' +
+        '<div class="nr-v-photos">' + nrPhoto("p-dana", "Before") + nrPhoto("p-ac_crew", "After") + '</div>' +
+        '<div class="nr-v-foot"><span class="nr-v-title">' + esc(j.title) + '</span><span>' + esc(j.customer) + ' · ' + esc(j.zip) + ' · Sarah M.</span><span class="nr-v-small">Homeowner approved · Paid on Truss</span></div></div>' +
+        '<div class="card card-pad">' + kv("Shown", j.customer + " · " + j.zip + " · Sarah M.") + kv("Links to", link3) + kv("Your own customers", "0% fee on your own customers") + '</div>' +
+        '<div class="nr-actions"><button class="btn btn-black" style="flex:1" data-act="nr-copy" data-url="' + esc(link3) + '">Copy Link</button><button class="btn btn-outline" style="flex:1" data-act="nr-download" data-id="' + esc(j.id) + '">Download Card</button></div>' };
+    }
+    return null;
+  }
+
+  function nrDownloadCard(jobId) {
+    var j = (state.proJobs || []).find(function (x) { return x.id === jobId; }) || { title: "Completed job", customer: "South Tampa", zip: "33629" };
+    var P = window.__TRUSS_PHOTOS || {};
+    var c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+    var g = c.getContext("2d");
+    g.fillStyle = "#18222C"; g.fillRect(0, 0, 1080, 1920);
+    var draw = function (src, y, label) {
+      return new Promise(function (res) {
+        if (!src) { res(); return; }
+        var im = new Image();
+        im.onload = function () {
+          var s = Math.max(1080 / im.width, 760 / im.height), w = im.width * s, h = im.height * s;
+          g.save(); g.beginPath(); g.rect(0, y, 1080, 760); g.clip();
+          g.drawImage(im, (1080 - w) / 2, y + (760 - h) / 2, w, h); g.restore();
+          g.fillStyle = "rgba(24,34,44,0.85)"; g.fillRect(32, y + 32, 190, 64);
+          g.fillStyle = "#F8F7F3"; g.font = "600 36px sans-serif"; g.fillText(label, 56, y + 77);
+          res();
+        };
+        im.onerror = function () { res(); };
+        im.src = src;
+      });
+    };
+    g.fillStyle = "#F8F7F3"; g.font = "700 64px sans-serif"; g.fillText("Reyes Air", 64, 130);
+    Promise.all([draw(P["p-dana"], 190, "Before"), draw(P["p-ac_crew"], 960, "After")]).then(function () {
+      g.fillStyle = "#F8F7F3"; g.font = "700 60px sans-serif"; g.fillText(j.title, 64, 1810);
+      g.font = "400 40px sans-serif"; g.fillText(j.customer + " · " + j.zip + " · Sarah M.", 64, 1872);
+      var a = document.createElement("a"); a.download = "truss-verified-job.png"; a.href = c.toDataURL("image/png"); a.click();
+      showToast("Card downloaded");
+    });
+  }
+
+  function handleNrAction(act, el) {
+    if (act.indexOf("nr-") !== 0) return false;
+    var n = nrEnsure();
+    if (act === "nr-filter") { n.filter = el.dataset.val; saveState(); render(); return true; }
+    if (act === "nr-county") { n.county = el.dataset.val; saveState(); render(); return true; }
+    if (act === "nr-profile") { activeSheet = { type: "nr-profile", id: el.dataset.id }; render(); return true; }
+    if (act === "nr-trust-toggle") {
+      var id = el.dataset.id, i = n.trusted.indexOf(id);
+      if (i >= 0) n.trusted.splice(i, 1); else n.trusted.push(id);
+      saveState(); render(); showToast(i >= 0 ? "Removed from My Trusted Pros" : "Saved to My Trusted Pros"); return true;
+    }
+    if (act === "nr-quote") {
+      var p = nrPro(el.dataset.id);
+      state.homeActivity.unshift({ id: "ha" + Date.now(), title: "Quote request · " + p.name, sub: p.name + " · " + p.area, price: "Quoted", slot: "Thu 9-11 AM", status: "Requested" });
+      activeSheet = null; saveState(); render(); showToast("Quote requested from " + p.name); return true;
+    }
+    if (act === "nr-share-pro") { activeSheet = { type: "nr-card", id: el.dataset.id }; render(); return true; }
+    if (act === "nr-more") { n.filter = "all"; n.county = "All"; activeSheet = null; state.role = "HOME"; state.tab = 2; saveState(); render(); setTimeout(function () { var f = document.getElementById("nrFind"); if (f) f.scrollIntoView({ block: "start" }); }, 30); return true; }
+    if (act === "nr-share-list") { activeSheet = { type: "nr-list" }; render(); return true; }
+    if (act === "nr-share-job") { activeSheet = { type: "nr-job", id: el.dataset.id }; render(); return true; }
+    if (act === "nr-feature-toggle") {
+      var f = n.featured.find(function (x) { return x.id === el.dataset.id; });
+      if (f) { f.on = !f.on; saveState(); render(); showToast(f.on ? "Restored" : "Removed"); }
+      return true;
+    }
+    if (act === "nr-copy") { nrCopy(el.dataset.url); return true; }
+    if (act === "nr-native") { nrNativeShare(el.dataset.title || "Truss", "", "https://" + el.dataset.url); return true; }
+    if (act === "nr-share-ref") { nrNativeShare("My Truss recommendations", "", "https://" + nrLink("")); return true; }
+    if (act === "nr-download") { nrDownloadCard(el.dataset.id); return true; }
+    return true;
+  }
+
+  /* Wrap existing renderers */
+  var nrOrigGetItDone = renderHomeGetItDone;
+  renderHomeGetItDone = function () { return nrOrigGetItDone().replace(/<\/div>$/, "") + nrFindSection() + "</div>"; };
+  var nrOrigMe = renderMe;
+  renderMe = function () { var h = nrOrigMe(); var tail = '<div class="section"><button class="btn btn-black btn-full" data-act="open-talk">'; var i = h.lastIndexOf(tail); return i >= 0 ? h.slice(0, i) + nrMeSections() + h.slice(i) : h + nrMeSections(); };
+  var nrOrigExtras = renderActivityLifecycleExtras;
+  renderActivityLifecycleExtras = function (aItem) {
+    var h = nrOrigExtras(aItem);
+    var jm = getJobMeta(aItem.id);
+    if (jm.paid) {
+      var pid = nrProForActivity(aItem.id);
+      h = '<div class="sec-label"><span>Before / after</span><span>After photo approved</span></div>' + nrPair(nrPro(pid)) + h;
+      h += nrRateBlock(aItem.id, pid, jm.rating, true);
+    }
+    return h;
+  };
+  var nrOrigRt = rtRenderSheet;
+  rtRenderSheet = function (sheet) {
+    var s = nrOrigRt(sheet);
+    if (s && s.body && state.role !== "PRO") {
+      var d = rtEnsure().draft;
+      var stars = Math.max(d.companyStars || 0, d.techStars || 0);
+      var key = sheet.company && RT_COMPANIES[sheet.company] ? sheet.company : "appl";
+      var pid = key === "plumb" ? "bay" : (key === "elec" ? "sun" : "dana");
+      s.body += nrRateBlock("rt-" + key, pid, stars, true);
+    }
+    return s;
+  };
+  var nrOrigParity = renderParitySheet;
+  renderParitySheet = function (sheet) {
+    var s = nrOrigParity(sheet);
+    if (s && sheet && sheet.type === "pro-job") {
+      var pj = (state.proJobs || []).find(function (x) { return x.id === sheet.id; });
+      if (pj && pj.status === "Done") s.body += '<button class="btn btn-black btn-full" data-act="nr-share-job" data-id="' + pj.id + '">Share Verified Job</button>';
+    }
+    return s;
+  };
+  var nrOrigSheet = renderSheet;
+  renderSheet = function () {
+    if (activeSheet && String(activeSheet.type).indexOf("nr-") === 0) {
+      var s = nrSheet(activeSheet);
+      if (!s) return "";
+      return '<div class="sheet-backdrop" data-act="close-sheet"><div class="sheet-panel">' +
+        '<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">' + esc(s.title) + '</h2><button class="sheet-close" data-act="close-sheet" aria-label="Close">\x26times;</button></div>' +
+        s.body + '</div></div>';
+    }
+    return nrOrigSheet();
+  };
+  var nrOrigParityAction = handleParityAction;
+  handleParityAction = function (act, el) {
+    var res = nrOrigParityAction(act, el);
+    if (act === "job-rate") {
+      var jm = getJobMeta(el.dataset.id);
+      if (jm.rating >= 4) { nrAddTrusted(nrProForActivity(el.dataset.id)); saveState(); render(); }
+    }
+    return res;
+  };
+  var nrOrigRtAction = handleRtAction;
+  handleRtAction = function (act, el) {
+    var d = rtEnsure().draft;
+    var stars = Math.max(d.companyStars || 0, d.techStars || 0);
+    var key = activeSheet && RT_COMPANIES[activeSheet.company] ? activeSheet.company : "appl";
+    var res = nrOrigRtAction(act, el);
+    if (act === "rt-submit" && stars >= 4) { nrAddTrusted(key === "plumb" ? "bay" : (key === "elec" ? "sun" : "dana")); saveState(); }
+    return res;
+  };
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el || String(el.dataset.act).indexOf("nr-") !== 0) return;
+    e.stopPropagation();
+    handleNrAction(el.dataset.act, el);
+  }, true);
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t || !t.dataset || !t.dataset.nrShowcase) return;
+    var n = nrEnsure();
+    n.showcase[t.dataset.nrShowcase] = !!t.checked;
+    var jobId = t.dataset.nrShowcase;
+    var fid = "sc-" + jobId;
+    var f = n.featured.find(function (x) { return x.id === fid; });
+    if (t.checked && !f) n.featured.push({ id: fid, kind: "photo", title: "Before/after you allowed", place: "South Tampa · 33629 · Sarah M.", pro: "dana", on: true });
+    if (!t.checked && f) f.on = false;
+    if (t.checked && f) f.on = true;
+    saveState();
+  });
+/* ===== end neighbor recommendations ===== */
 
   initTalkToTruss();
   tuBoot();
