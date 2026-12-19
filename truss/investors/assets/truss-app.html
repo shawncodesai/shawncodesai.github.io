@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Truss: Homeowner</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 @font-face{font-family:"Public Sans";src:url(data:font/woff2;base64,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) format("woff2");font-weight:100 900;font-display:block}
 
@@ -1244,6 +1246,104 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .nr-v-small{color:#E4DED4;font-size:12px}
 </style>
 
+
+<style id="kurl91-css">
+/* Header folded map active state */
+.tb-explore.active { background: #263849; border-color: #263849; color: #f8f7f3; }
+#app.hero-mode .tb-explore.active { background: #263849; border-color: #f8f7f3; color: #f8f7f3; }
+
+/* Message Truss bottom composer cleanup (t437u) */
+.ttc-composer { display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px; border-radius: 999px; background: #ffffff; border: 1px solid #e4ded4; box-shadow: 0 6px 24px rgba(26,36,46,0.08); transition: border-color 0.16s ease, box-shadow 0.16s ease; }
+.ttc-composer:focus-within { border-color: #263849; box-shadow: 0 0 0 3px rgba(38,56,73,0.12), 0 6px 24px rgba(26,36,46,0.08); }
+.ttc-input, .ttc-input:focus, .ttc-input:focus-visible { flex: 1; min-width: 0; border: 0 !important; outline: none !important; box-shadow: none !important; background: transparent !important; -webkit-appearance: none; appearance: none; font-size: 16px; color: #2b2b29; height: 40px; padding: 0; }
+.ttc-input::placeholder { color: #66645e; }
+.ttc-send { width: 40px; height: 40px; border-radius: 50%; border: none; background: #263849; color: #ffffff; display: inline-flex !important; align-items: center; justify-content: center; flex: none; cursor: pointer; transition: opacity 0.15s ease, transform 0.12s ease; }
+.ttc-send.empty { opacity: 0.48; }
+.ttc-send:active { transform: scale(0.95); }
+
+/* Home photo banner swap button (t438u) */
+.pb-photo-btn { position: absolute; top: 12px; right: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(248,247,243,0.45); background: rgba(24,34,44,0.72); color: #f8f7f3; font-size: 12px; font-weight: 600; backdrop-filter: blur(8px); cursor: pointer; }
+.pb-photo-btn:hover { background: #18222c; }
+
+/* Interactive Explore Map (Zillow/Realtor parity) */
+.xhead { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.xbar { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; -webkit-overflow-scrolling: touch; }
+.xbar::-webkit-scrollbar { display: none; }
+.xfilters { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.xfilter { flex: 0 0 auto; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #e4ded4; background: #ffffff; color: #2b2b29; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.xfilter.on { background: #263849; border-color: #263849; color: #f8f7f3; }
+.xcount-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: #66645e; }
+.xcount-clear { border: none; background: transparent; color: #263849; font-size: 13px; font-weight: 600; padding: 0; cursor: pointer; text-decoration: underline; }
+
+.xmap-shell { position: relative; z-index: 1; isolation: isolate; width: 100%; height: min(64vh, 520px); min-height: 380px; border-radius: 20px; overflow: hidden; border: 1px solid #e4ded4; background: #eeeae2; touch-action: none; }
+.sheet-backdrop { z-index: 1000 !important; }
+@media (min-width: 900px) { .xmap-shell { height: min(68vh, 620px); } }
+#xLeafletMap { width: 100%; height: 100%; z-index: 1; background: #eeeae2; }
+#xLeafletMap.layer-default .leaflet-tile-pane { filter: sepia(10%) saturate(80%) brightness(1.01) contrast(0.98); }
+#xLeafletMap.layer-flood .leaflet-tile-pane { filter: sepia(8%) saturate(75%) brightness(1.0); }
+#xLeafletMap.layer-schools .leaflet-tile-pane { filter: sepia(8%) saturate(75%) brightness(1.01); }
+
+/* Map overlay controls */
+.xmap-ctrls { position: absolute; top: 12px; right: 12px; z-index: 500; display: flex; flex-direction: column; gap: 6px; }
+.xmap-ctrl-group { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; border: 1px solid #e4ded4; background: #ffffff; box-shadow: 0 4px 14px rgba(24,34,44,0.12); }
+.xmap-btn { width: 40px; height: 40px; border: none; background: #ffffff; color: #18222c; font-size: 20px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; line-height: 1; }
+.xmap-btn + .xmap-btn { border-top: 1px solid #e4ded4; }
+.xmap-btn:hover { background: #eeeae2; }
+.xmap-btn-single { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #e4ded4; background: #ffffff; color: #18222c; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(24,34,44,0.12); cursor: pointer; }
+.xmap-btn-single:hover { background: #eeeae2; }
+
+.xmap-area-pill { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 500; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #263849; background: #263849; color: #f8f7f3; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(24,34,44,0.22); cursor: pointer; white-space: nowrap; }
+.xmap-legend { position: absolute; top: 12px; left: 12px; z-index: 500; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.94); border: 1px solid #e4ded4; font-size: 11px; font-weight: 600; color: #263849; box-shadow: 0 4px 12px rgba(24,34,44,0.1); }
+
+/* Leaflet custom price & cluster pins (Zero green, pure White Dove & Hale Navy) */
+.xpin-wrap { background: transparent !important; border: none !important; }
+.xpin-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #ffffff; color: #18222c; border: 1.5px solid #263849; font-family: "Public Sans", system-ui, sans-serif; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 3px 10px rgba(24,34,44,0.18); cursor: pointer; transform: translate(-50%, -50%); transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease; }
+.xpin-pill:hover { transform: translate(-50%, -50%) scale(1.06); z-index: 900 !important; }
+.xpin-pill.sel { background: #263849; color: #f8f7f3; border-color: #18222c; transform: translate(-50%, -50%) scale(1.1); }
+.xpin-pill.sold { background: #eeeae2; color: #2b2b29; border-color: #66645e; }
+.xpin-pill.offmarket { background: #f8f7f3; color: #66645e; border-color: #66645e; border-style: dashed; }
+.xpin-pill .xpin-dot { width: 6px; height: 6px; border-radius: 50%; background: #263849; }
+.xpin-pill.sel .xpin-dot { background: #f8f7f3; }
+.xpin-cluster { display: inline-flex; align-items: center; justify-content: center; padding: 6px 12px; border-radius: 999px; background: #263849; color: #f8f7f3; border: 2px solid #f8f7f3; font-family: "Public Sans", system-ui, sans-serif; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 14px rgba(24,34,44,0.28); cursor: pointer; transform: translate(-50%, -50%); }
+.xpin-school { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 8px; background: #18222c; color: #f8f7f3; font-family: "Public Sans", system-ui, sans-serif; font-size: 11px; font-weight: 700; white-space: nowrap; box-shadow: 0 3px 8px rgba(24,34,44,0.25); transform: translate(-50%, -50%); }
+
+/* Zillow-style bottom preview card overlaid on map */
+.xprev-card { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 600; display: flex; gap: 12px; padding: 10px; border-radius: 16px; background: #ffffff; border: 1px solid #e4ded4; box-shadow: 0 12px 32px rgba(24,34,44,0.22); align-items: stretch; }
+a.btn { text-decoration: none; }
+.xprev-img { width: 92px; min-height: 92px; border-radius: 12px; background-size: cover; background-position: center; flex: none; position: relative; border: none; cursor: pointer; }
+.xprev-btns .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; }
+.xprev-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; justify-content: center; }
+.xprev-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-right: 22px; }
+.xprev-price { font-size: 17px; font-weight: 700; color: #18222c; letter-spacing: -0.02em; }
+.xprev-badges { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.xbadge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; background: #eeeae2; color: #263849; }
+.xbadge-navy { background: #263849; color: #f8f7f3; }
+.xprev-meta { font-size: 12px; font-weight: 600; color: #2b2b29; }
+.xprev-addr { font-size: 12px; color: #66645e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xprev-btns { display: flex; align-items: center; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.xprev-x { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; border: none; background: #eeeae2; color: #2b2b29; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* Filter sheets & Property Record depth */
+.xsheet-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.xsheet-chip { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e4ded4; background: #ffffff; color: #2b2b29; font-size: 13px; font-weight: 600; cursor: pointer; }
+.xsheet-chip.on { background: #263849; border-color: #263849; color: #f8f7f3; }
+.xsheet-lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #66645e; margin: 12px 0 6px; display: block; }
+.xcalc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.xcalc-box { padding: 10px 12px; border-radius: 12px; background: #f8f7f3; border: 1px solid #e4ded4; }
+.xcalc-box label { display: block; font-size: 11px; font-weight: 600; color: #66645e; margin-bottom: 4px; }
+.xcalc-box input, .xcalc-box select { width: 100%; border: 1px solid #e4ded4; border-radius: 8px; padding: 6px 8px; font-size: 14px; font-weight: 600; color: #18222c; background: #ffffff; }
+.xcalc-total { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: #263849; color: #f8f7f3; margin-bottom: 10px; }
+.xcalc-total strong { font-size: 24px; letter-spacing: -0.02em; }
+.xlist-photo { width: 52px; height: 52px; border-radius: 10px; background-size: cover; background-position: center; flex: none; }
+.xcompare-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.xcompare-tbl th, .xcompare-tbl td { padding: 8px 6px; border-bottom: 1px solid #e4ded4; text-align: left; vertical-align: top; }
+.xcompare-tbl th { color: #66645e; font-weight: 600; width: 34%; }
+.xcompare-tbl td { color: #18222c; font-weight: 600; }
+.xstep-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.xstep-list li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #f8f7f3; border: 1px solid #e4ded4; font-size: 14px; color: #2b2b29; }
+.xstep-num { width: 22px; height: 22px; border-radius: 50%; background: #263849; color: #f8f7f3; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+</style>
+
 </head>
 <body>
 <div id="app"></div>
@@ -1293,27 +1393,32 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       updates: [
         { id: "u0", role: "HOME", title: "Dana HVAC has Thursday open", sub: "AC tune-up · $129 fixed price", time: "Today" }
       ],
+      homePhoto: "p-ext",
       homeQueue: [
         {
-          id: "hq1", photo: "p-dana", kicker: "My home · 33629",
+          id: "hq1", photo: "p-ext", kicker: "4821 Bayshore Blvd · 33629",
           title: "Your AC tune-up is due.",
           sub: "Dana HVAC can come Thursday. $129 fixed price.",
           chips: ["$129 fixed", "Dana HVAC", "Verified pro"],
           pro: "Dana HVAC", price: "$129", systemId: "sys-hvac", status: "pending"
         },
         {
-          id: "hq2", photo: "p-roof_a", kicker: "Storm season · 33629",
+          id: "hq2", photo: "p-ext", kicker: "4821 Bayshore Blvd · Storm season",
           title: "Roof inspection before storm season.",
           sub: "Free verified check · 2019 architectural shingle.",
           chips: ["Free verified check", "Gulf Coast Roofing"],
           pro: "Gulf Coast Roofing", price: "$0", systemId: "sys-roof", status: "pending"
         },
         {
-          id: "hq3", photo: "p-living", kicker: "Preventive care · 12 days",
+          id: "hq3", photo: "p-ext", kicker: "4821 Bayshore Blvd · Preventive care",
           title: "Filter replacement due in 12 days.",
-          sub: "MERV 13 (20x25x1) · Auto-deliver $24.",
-          chips: ["$24 delivered", "MERV 13"],
-          pro: "Truss Supply", price: "$24", systemId: "sys-hvac", status: "pending"
+          sub: "MERV 13 (20x25x1) · DIY $24 or pro swap.",
+          chips: ["DIY ready", "MERV 13 · 20x25x1", "$24"],
+          pro: "Truss Supply", price: "$24", systemId: "sys-hvac", diy: true,
+          diySpec: "MERV 13 · 20x25x1 (Carrier 3-Ton AC)",
+          amazonUrl: "https://www.amazon.com/s?k=MERV+13+20x25x1+air+filter",
+          homeDepotUrl: "https://www.homedepot.com/s/MERV%2013%2020x25x1%20air%20filter",
+          status: "pending"
         }
       ],
       systems: [
@@ -2600,6 +2705,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   }
 
   var ICONS = {
+    map: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>',
     pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
     chat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.2-4A8 8 0 1 1 21 12z"/></svg>',
     phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -2617,10 +2723,12 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   };
   var TAB_ICONS = [ICONS.today, ICONS.home, ICONS.bolt, ICONS.list, ICONS.me];
 
+  function getHomePhoto() { return state.homePhoto || "p-ext"; }
   function renderHomeToday() {
     var pending = state.homeQueue.filter(function (i) { return i.status === "pending"; });
+    var hp = getHomePhoto();
     if (pending.length === 0) {
-      return '<div class="hero-screen" style="' + photoBg("p-florida") + '">' +
+      return '<div class="hero-screen" style="' + photoBg(hp) + '">' +
         '<div class="hero-scrim"></div><div class="hero-inner">' +
         '<div class="hero-kicker">4821 Bayshore Blvd · 33629</div>' +
         '<h1 class="hero-h1">Home, handled.</h1>' +
@@ -2630,22 +2738,26 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
         '<button class="btn btn-ghost-dark" data-act="go-tab" data-tab="1">Property Record</button>' +
         '</div></div></div>';
     }
-    var cur = pending[0];
-    var doneCount = state.homeQueue.length - pending.length;
-    var dots = state.homeQueue.map(function (_, idx) {
-      return '<span class="hero-dot ' + (idx === doneCount ? "on" : "") + '"></span>';
+    var curIdx = Math.min(state.hqIdx || 0, pending.length - 1);
+    var cur = pending[curIdx];
+    var dots = pending.map(function (it, idx) {
+      return '<button type="button" class="hero-dot ' + (idx === curIdx ? "on" : "") + '" data-act="hq-jump" data-idx="' + idx + '" aria-label="Card ' + (idx + 1) + '" style="border:none;padding:0;cursor:pointer"></button>';
     }).join("");
     var chips = cur.chips.map(function (c) { return '<span class="hero-chip">' + esc(c) + '</span>'; }).join("");
-    return '<div class="hero-screen" style="' + photoBg(cur.photo) + '">' +
+    var actions = cur.diy
+      ? '<button class="btn btn-white" data-act="open-diy" data-id="' + cur.id + '">Order filter (DIY)</button>' +
+        '<button class="btn btn-ghost-dark" data-act="open-approve" data-id="' + cur.id + '">Book a pro</button>' +
+        '<button class="btn btn-ghost-dark" data-act="open-notnow" data-id="' + cur.id + '">Not now</button>'
+      : '<button class="btn btn-white" data-act="open-approve" data-id="' + cur.id + '">Approve</button>' +
+        '<button class="btn btn-ghost-dark" data-act="open-diy" data-id="' + cur.id + '">DIY</button>' +
+        '<button class="btn btn-ghost-dark" data-act="open-notnow" data-id="' + cur.id + '">Not now</button>';
+    return '<div class="hero-screen" style="' + photoBg(hp) + '">' +
       '<div class="hero-scrim"></div><div class="hero-inner">' +
-      '<div class="hero-kicker"><span>' + esc(cur.kicker) + '</span><span class="hero-dots">' + dots + '</span></div>' +
+      '<div class="hero-kicker"><span>' + esc(cur.kicker.indexOf("4821") >= 0 ? cur.kicker : "4821 Bayshore Blvd · " + cur.kicker) + '</span><span class="hero-dots">' + dots + '</span></div>' +
       '<h1 class="hero-h1">' + esc(cur.title) + '</h1>' +
       '<p class="hero-sub">' + esc(cur.sub) + '</p>' +
       '<div class="hero-meta">' + chips + '</div>' +
-      '<div class="hero-actions">' +
-      '<button class="btn btn-white" data-act="open-approve" data-id="' + cur.id + '">Approve</button>' +
-      '<button class="btn btn-ghost-dark" data-act="open-notnow" data-id="' + cur.id + '">Not now</button>' +
-      '</div></div></div>';
+      '<div class="hero-actions">' + actions + '</div></div></div>';
   }
 
   var PROP_SYSTEMS = [
@@ -2712,8 +2824,8 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   function renderHomeProperty() {
     var yr = 2026;
     var sysRows = qxSystemsRows();
-    var permRows = PROP_PERMITS.map(function (p) {
-      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(p.title) + ' · ' + esc(p.no) + '</span><span class="row-sub">' + esc(p.date) + ' · ' + esc(p.by) + '</span></div><span class="pill pill-dark">' + esc(p.status) + '</span></div>';
+    var permRows = PROP_PERMITS.map(function (p, pi) {
+      return '<button class="row row-click" data-act="open-permit-detail" data-idx="' + pi + '"><div class="row-main"><span class="row-title">' + esc(p.title) + ' · ' + esc(p.no) + '</span><span class="row-sub">' + esc(p.date) + ' · ' + esc(p.by) + '</span></div><div class="row-right"><span class="pill pill-dark">' + esc(p.status) + '</span>' + ICONS.chevRight + '</div></button>';
     }).join("");
     var past = state.pastRecords || [];
     var tl = [];
@@ -2721,7 +2833,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     state.homeActivity.forEach(function (a) { if (a.status === "Done" && !tl.some(function (x) { return x.title === a.title; })) tl.push({ date: a.slot || "Dec 2026", title: a.title, pro: a.sub, cost: a.price || "" }); });
     past.forEach(function (p) { tl.unshift(p); });
     var tlRows = tl.map(function (h) {
-      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(h.title) + '</span><span class="row-sub">' + esc(h.date) + ' · ' + esc(h.pro) + '</span></div><div class="row-right"><strong>' + esc(h.cost) + '</strong><span class="pill">Verified receipt</span></div></div>';
+      return '<button class="row row-click" data-act="open-receipt-detail" data-title="' + esc(h.title) + '" data-date="' + esc(h.date) + '" data-pro="' + esc(h.pro) + '" data-cost="' + esc(h.cost) + '"><div class="row-main"><span class="row-title">' + esc(h.title) + '</span><span class="row-sub">' + esc(h.date) + ' · ' + esc(h.pro) + '</span></div><div class="row-right"><strong>' + esc(h.cost) + '</strong><span class="pill">Verified receipt</span>' + ICONS.chevRight + '</div></button>';
     }).join("");
     var tlBody = '<div class="card">' + tlRows + '</div><div class="field-row"><input class="input" id="pastTitle" type="text" placeholder="Service (e.g. Gutter cleaning)" aria-label="Past service"><input class="input" id="pastCost" type="text" placeholder="$" aria-label="Cost" style="max-width:90px"></div><button class="btn btn-outline btn-full" data-act="add-past-record">Add past record</button>';
     var provRows = PROP_PROVIDERS.map(function (p) {
@@ -2743,7 +2855,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     var docBody = '<div class="card">' + docRows + '</div>' + renderVaultExtras() + qxBlueprintBlock("docs") + '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="open-share">Share Home Record</button>';
     var verifiedCount = tl.length;
     return '<div class="page">' +
-      '<div class="photo-banner" style="' + photoBg("p-ext") + '"><h1 class="pb-title">4821 Bayshore Blvd</h1><p class="pb-sub">Tampa, FL 33629 · Verified Home Record</p></div>' +
+      '<div class="photo-banner" style="' + photoBg(getHomePhoto()) + '"><button class="pb-photo-btn" data-act="open-home-photo">Update photo</button><h1 class="pb-title">4821 Bayshore Blvd</h1><p class="pb-sub">Tampa, FL 33629 · Verified Home Record</p></div>' +
       '<div class="metrics">' +
       '<div class="metric"><span class="metric-val">' + qxSystemsCount() + '</span><span class="metric-lbl">Systems</span></div>' +
       '<div class="metric"><span class="metric-val">' + verifiedCount + '</span><span class="metric-lbl">Verified records</span></div>' +
@@ -2753,6 +2865,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       propSection("permits", "Permits & Inspections", "4 verified · City of Tampa", '<div class="card">' + permRows + '</div>', visTag("permits")) +
       propSection("timeline", "Service Timeline & Verified Receipts", verifiedCount + " completed jobs with receipts", tlBody + visToggle("timeline"), visTag("timeline")) +
       propSection("providers", "Current Service Providers", "3 pros tied to this home", provBody + visToggle("providers"), visTag("providers")) +
+      propSection("utilities", "Utilities & Services", "Electric · Water · Trash · Recycling · Fiber", renderUtilitiesBlock({ electric: "TECO Tampa Electric · avg $195/mo", water: "City of Tampa Water Dept", gas: "TECO Peoples Gas (Natural Gas)", trash: "City of Tampa Solid Waste · Mon & Thu", recycling: "City of Tampa Curbside · Thu (Blue cart)", internet: "Frontier Fiber (up to 5 Gbps · Active), Spectrum (1 Gbps), T-Mobile 5G" }), "Public record") +
       propSection("neighborhood", "Neighborhood Insights", "ZIP 33629 · anonymized", nbBody, visTag("neighborhood")) +
       propSection("value", "Valuation, Tax & Equity", "Estimated $1,240,000", valBody, visTag("value")) +
       propSection("docs", "Documents & Home Vault", (6 + (qxEnsure().blueprint ? 1 : 0)) + " documents · share Home Record", docBody + visToggle("docs"), visTag("docs")) +
@@ -2761,124 +2874,552 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   }
 
   var EXPLORE_HOMES = [
-    { id: "h1", shared: ["timeline"], price: "$685K", n: 685000, kind: "sale", beds: 3, baths: 2, sqft: 2140, addr: "3612 W Bayshore Blvd", area: "Bayshore", city: "Tampa", zip: "33629", photo: "p-florida", rec: "14 verified records · Roof 2019 · HVAC 2021", verified: true, x: 41, y: 60 },
-    { id: "h2", price: "$549K", n: 549000, kind: "sale", beds: 3, baths: 2, sqft: 1680, addr: "905 S Orleans Ave", area: "Hyde Park", city: "Tampa", zip: "33606", photo: "p-bung", rec: "9 verified records · Roof 2016 · HVAC 2020", verified: true, x: 47, y: 43 },
-    { id: "h3", shared: ["docs"], price: "$820K", n: 820000, kind: "sale", beds: 4, baths: 3, sqft: 2620, addr: "114 Danube Ave", area: "Davis Islands", city: "Tampa", zip: "33606", photo: "p-street", rec: "11 verified records · Roof 2018 · HVAC 2019", verified: true, x: 60, y: 55 },
-    { id: "h4", shared: ["timeline", "docs", "warranties", "providers"], price: "$1.15M", n: 1150000, kind: "sale", beds: 4, baths: 4, sqft: 3380, addr: "2918 W Barcelona St", area: "Palma Ceia", city: "Tampa", zip: "33629", photo: "p-oak", rec: "17 verified records · Roof 2021 · HVAC 2022", verified: true, x: 36, y: 72 },
-    { id: "h5", price: "$2,850/mo", n: 2850, kind: "rent", beds: 2, baths: 2, sqft: 1210, addr: "4100 W Spruce St", area: "Westshore", city: "Tampa", zip: "33607", photo: "p-townhouse", rec: "6 verified records · HVAC 2020", verified: false, x: 24, y: 40 },
-    { id: "h6", shared: ["providers"], price: "$3,400/mo", n: 3400, kind: "rent", beds: 3, baths: 2, sqft: 1750, addr: "2219 W Morrison Ave", area: "South Tampa", city: "Tampa", zip: "33629", photo: "p-ext", rec: "8 verified records · Roof 2017", verified: true, x: 44, y: 52 },
-    { id: "h7", shared: ["timeline"], price: "$729K", n: 729000, kind: "sale", beds: 4, baths: 3, sqft: 2490, addr: "612 18th Ave NE", area: "Historic Kenwood", city: "St. Pete", zip: "33704", photo: "p-aerial", rec: "10 verified records · Roof 2020 · HVAC 2018", verified: true, x: 20, y: 84 },
-    { id: "h8", price: "$465K", n: 465000, kind: "sale", beds: 2, baths: 2, sqft: 1320, addr: "1500 4th St N", area: "Downtown St. Pete", city: "St. Pete", zip: "33701", photo: "p-apt", rec: "5 verified records · HVAC 2021", verified: false, x: 27, y: 90 }
+    { id: "h1", shared: ["timeline"], price: "$685K", n: 685000, kind: "sale", homeType: "Single-Family", beds: 3, baths: 2, sqft: 2140, lotSqft: 6800, yearBuilt: 2008, hoa: 0, dom: 11, features: ["Garage"], lat: 27.9175, lng: -82.4870, addr: "3612 W Bayshore Blvd", area: "Bayshore", city: "Tampa", zip: "33629", photo: "p-florida", rec: "14 verified records · Roof 2019 · HVAC 2021", verified: true, x: 41, y: 60, flood: "Zone AE", walk: 72, bike: 78, transit: 42, tax: 8420, zestimate: 702000, rentEst: 3650, openHouse: "Sat 1 to 4 PM", zoning: "RS-50", parcel: "A-34-29-18-4Z2-000012" },
+    { id: "h2", price: "$549K", n: 549000, kind: "sale", homeType: "Single-Family", beds: 3, baths: 2, sqft: 1680, lotSqft: 5400, yearBuilt: 1928, hoa: 0, dom: 6, features: ["Garage"], lat: 27.9372, lng: -82.4675, addr: "905 S Orleans Ave", area: "Hyde Park", city: "Tampa", zip: "33606", photo: "p-bung", rec: "9 verified records · Roof 2016 · HVAC 2020", verified: true, x: 47, y: 43, flood: "Zone X", walk: 86, bike: 84, transit: 51, tax: 6890, zestimate: 562000, rentEst: 3150, openHouse: "Sun 12 to 3 PM", zoning: "RS-50", parcel: "A-24-29-18-3B1-000044" },
+    { id: "h3", shared: ["docs"], price: "$820K", n: 820000, kind: "sale", homeType: "Single-Family", beds: 4, baths: 3, sqft: 2620, lotSqft: 7500, yearBuilt: 2014, hoa: 0, dom: 14, features: ["Pool", "Waterfront", "Garage"], lat: 27.9212, lng: -82.4535, addr: "114 Danube Ave", area: "Davis Islands", city: "Tampa", zip: "33606", photo: "p-street", rec: "11 verified records · Roof 2018 · HVAC 2019", verified: true, x: 60, y: 55, flood: "Zone AE", walk: 74, bike: 81, transit: 38, tax: 10150, zestimate: 845000, rentEst: 4400, openHouse: "Sat 2 to 5 PM", zoning: "RS-60", parcel: "A-25-29-18-1D4-000008" },
+    { id: "h4", shared: ["timeline", "docs", "warranties", "providers"], price: "$1.15M", n: 1150000, kind: "sale", homeType: "Single-Family", beds: 4, baths: 4, sqft: 3380, lotSqft: 8400, yearBuilt: 2019, hoa: 0, dom: 9, features: ["Pool", "Garage"], lat: 27.9165, lng: -82.4962, addr: "2918 W Barcelona St", area: "Palma Ceia", city: "Tampa", zip: "33629", photo: "p-oak", rec: "17 verified records · Roof 2021 · HVAC 2022", verified: true, x: 36, y: 72, flood: "Zone X", walk: 78, bike: 76, transit: 40, tax: 14200, zestimate: 1185000, rentEst: 5800, openHouse: "Sun 1 to 4 PM", zoning: "RS-60", parcel: "A-33-29-18-5P2-000019" },
+    { id: "h5", price: "$2,850/mo", n: 2850, kind: "rent", homeType: "Townhome", beds: 2, baths: 2, sqft: 1210, lotSqft: 1800, yearBuilt: 2016, hoa: 240, dom: 5, features: ["Garage"], lat: 27.9585, lng: -82.5125, addr: "4100 W Spruce St", area: "Westshore", city: "Tampa", zip: "33607", photo: "p-townhouse", rec: "6 verified records · HVAC 2020", verified: false, x: 24, y: 40, flood: "Zone X", walk: 68, bike: 65, transit: 48, tax: 4120, zestimate: 415000, rentEst: 2850, openHouse: "By appointment", zoning: "RM-16", parcel: "A-16-29-18-2W1-000091" },
+    { id: "h6", shared: ["providers"], price: "$3,400/mo", n: 3400, kind: "rent", homeType: "Single-Family", beds: 3, baths: 2, sqft: 1750, lotSqft: 6000, yearBuilt: 2005, hoa: 0, dom: 8, features: ["Garage"], lat: 27.9348, lng: -82.4820, addr: "2219 W Morrison Ave", area: "South Tampa", city: "Tampa", zip: "33629", photo: "p-ext", rec: "8 verified records · Roof 2017", verified: true, x: 44, y: 52, flood: "Zone X", walk: 79, bike: 74, transit: 44, tax: 6950, zestimate: 620000, rentEst: 3400, openHouse: "Sat 11 AM to 1 PM", zoning: "RS-50", parcel: "A-26-29-18-3S8-000027" },
+    { id: "h7", shared: ["timeline"], price: "$729K", n: 729000, kind: "sale", homeType: "Single-Family", beds: 4, baths: 3, sqft: 2490, lotSqft: 6400, yearBuilt: 1936, hoa: 0, dom: 16, features: ["Pool", "Garage"], lat: 27.7885, lng: -82.6625, addr: "612 18th Ave NE", area: "Historic Kenwood", city: "St. Pete", zip: "33704", photo: "p-aerial", rec: "10 verified records · Roof 2020 · HVAC 2018", verified: true, x: 20, y: 84, flood: "Zone X", walk: 81, bike: 88, transit: 46, tax: 8840, zestimate: 742000, rentEst: 3800, openHouse: "Sat 1 to 3 PM", zoning: "NT-2", parcel: "P-18-31-17-4K1-000051" },
+    { id: "h8", price: "$465K", n: 465000, kind: "sale", homeType: "Condo", beds: 2, baths: 2, sqft: 1320, lotSqft: 0, yearBuilt: 2018, hoa: 490, dom: 19, features: ["Pool", "Garage"], lat: 27.7852, lng: -82.6385, addr: "1500 4th St N", area: "Downtown St. Pete", city: "St. Pete", zip: "33701", photo: "p-apt", rec: "5 verified records · HVAC 2021", verified: false, x: 27, y: 90, flood: "Zone X", walk: 91, bike: 89, transit: 62, tax: 5620, zestimate: 472000, rentEst: 2650, openHouse: "Sun 1 to 3 PM", zoning: "DC-2", parcel: "P-19-31-17-8D2-000104" },
+    { id: "h9", shared: ["timeline", "docs"], price: "$489K", n: 489000, kind: "sale", homeType: "Single-Family", beds: 3, baths: 2, sqft: 1540, lotSqft: 6200, yearBuilt: 1926, hoa: 0, dom: 7, features: [], lat: 27.9942, lng: -82.4590, addr: "5812 N Branch Ave", area: "Seminole Heights", city: "Tampa", zip: "33604", photo: "p-bung", rec: "12 verified records · Roof 2022 · HVAC 2021", verified: true, x: 52, y: 18, flood: "Zone X", walk: 71, bike: 74, transit: 47, tax: 5240, zestimate: 498000, rentEst: 2750, openHouse: "Sat 12 to 2 PM", zoning: "SH-RS", parcel: "A-02-29-18-1H4-000015" },
+    { id: "h10", price: "$615K", n: 615000, kind: "sale", homeType: "Condo", beds: 2, baths: 2, sqft: 1480, lotSqft: 0, yearBuilt: 2020, hoa: 620, dom: 13, features: ["Pool", "Waterfront", "Garage"], lat: 27.9455, lng: -82.4480, addr: "1120 E Twiggs St #1408", area: "Channelside", city: "Tampa", zip: "33602", photo: "p-apt", rec: "7 verified records · HVAC 2020", verified: true, x: 64, y: 38, flood: "Zone AE", walk: 92, bike: 86, transit: 64, tax: 7380, zestimate: 628000, rentEst: 3350, openHouse: "Sun 2 to 4 PM", zoning: "CD-2", parcel: "A-19-29-19-9C1-000408" },
+    { id: "h11", shared: ["timeline", "warranties"], price: "$965K", n: 965000, kind: "sale", homeType: "Townhome", beds: 3, baths: 3.5, sqft: 2540, lotSqft: 2900, yearBuilt: 2017, hoa: 340, dom: 10, features: ["Waterfront", "Garage"], lat: 27.9355, lng: -82.4510, addr: "708 Seddon Cove Way", area: "Harbour Island", city: "Tampa", zip: "33602", photo: "p-townhouse", rec: "13 verified records · Roof 2020 · HVAC 2021", verified: true, x: 63, y: 47, flood: "Zone AE", walk: 83, bike: 82, transit: 52, tax: 11640, zestimate: 988000, rentEst: 4850, openHouse: "Sat 1 to 4 PM", zoning: "PD", parcel: "A-24-29-18-6H9-000033" },
+    { id: "h12", price: "$1.42M", n: 1420000, kind: "sale", homeType: "Single-Family", beds: 5, baths: 4, sqft: 3890, lotSqft: 9600, yearBuilt: 2021, hoa: 0, dom: 18, features: ["Pool", "Waterfront", "Garage"], lat: 27.9338, lng: -82.5235, addr: "4910 W Bay Way Dr", area: "Beach Park", city: "Tampa", zip: "33609", photo: "p-oak", rec: "16 verified records · Roof 2021 · HVAC 2021", verified: true, x: 18, y: 50, flood: "Zone AE", walk: 62, bike: 69, transit: 35, tax: 17100, zestimate: 1450000, rentEst: 6900, openHouse: "Sun 1 to 4 PM", zoning: "RS-75", parcel: "A-29-29-18-2B7-000004" },
+    { id: "h13", price: "$890K", n: 890000, kind: "sale", homeType: "Multi-Family", beds: 6, baths: 4, sqft: 3120, lotSqft: 7800, yearBuilt: 1968, hoa: 0, dom: 21, features: ["Garage"], lat: 27.9112, lng: -82.5190, addr: "4408 W San Rafael St", area: "Sunset Park", city: "Tampa", zip: "33629", photo: "p-street", rec: "11 verified records · Roof 2020 · HVAC 2022", verified: true, x: 22, y: 66, flood: "Zone X", walk: 66, bike: 70, transit: 39, tax: 9850, zestimate: 905000, rentEst: 5400, openHouse: "By appointment", zoning: "RM-16", parcel: "A-32-29-18-4M2-000018" },
+    { id: "h14", price: "$385K", n: 385000, kind: "sale", homeType: "Land", beds: 0, baths: 0, sqft: 0, lotSqft: 7200, yearBuilt: 0, hoa: 0, dom: 29, features: ["Waterfront"], lat: 27.8878, lng: -82.4882, addr: "5409 S Interbay Blvd", area: "Ballast Point", city: "Tampa", zip: "33611", photo: "p-aerial", rec: "4 verified records · Survey 2025", verified: true, x: 40, y: 78, flood: "Zone AE", walk: 54, bike: 68, transit: 31, tax: 4180, zestimate: 395000, rentEst: 0, openHouse: "Walkable lot", zoning: "RS-50", parcel: "A-04-30-18-1L3-000062" },
+    { id: "h15", shared: ["timeline"], price: "Sold $640K", n: 640000, kind: "sold", homeType: "Single-Family", beds: 3, baths: 2.5, sqft: 2050, lotSqft: 6500, yearBuilt: 2012, hoa: 0, dom: 8, features: ["Pool", "Garage"], lat: 27.7985, lng: -82.6175, addr: "1940 Brightwaters Blvd NE", area: "Snell Isle", city: "St. Pete", zip: "33704", photo: "p-florida", rec: "15 verified records · Roof 2021 · HVAC 2022", verified: true, x: 31, y: 80, flood: "Zone AE", walk: 64, bike: 82, transit: 34, tax: 7920, zestimate: 658000, rentEst: 3500, openHouse: "Sold Nov 2026", zoning: "NS-2", parcel: "P-08-31-17-3S9-000077" },
+    { id: "h16", shared: ["timeline", "docs"], price: "Off-Mkt $795K", n: 795000, kind: "offmarket", homeType: "Single-Family", beds: 4, baths: 3, sqft: 2480, lotSqft: 6800, yearBuilt: 1931, hoa: 0, dom: 0, features: ["Garage"], lat: 27.7902, lng: -82.6305, addr: "1622 Beach Dr NE", area: "Old Northeast", city: "St. Pete", zip: "33704", photo: "p-ext", rec: "18 verified records · Roof 2022 · HVAC 2023", verified: true, x: 29, y: 85, flood: "Zone X", walk: 85, bike: 90, transit: 49, tax: 9410, zestimate: 810000, rentEst: 4200, openHouse: "Open to verified offers", zoning: "NT-3", parcel: "P-17-31-17-2N5-000011" }
   ];
-  var PRICE_STEPS = [0, 600000, 800000];
+
+  var HOME_TYPES = ["Single-Family", "Condo", "Townhome", "Multi-Family", "Land"];
+  var WATCH_ALERT_TYPES = [
+    { key: "priceDrop", label: "Price drops" },
+    { key: "statusChange", label: "Status changes" },
+    { key: "newPermits", label: "New permits" },
+    { key: "openOffers", label: "Open to offers" },
+    { key: "newComps", label: "New comps" }
+  ];
+
+  function px() {
+    if (!state.explore) {
+      state.explore = {
+        view: "map", q: "", status: "all", sale: false, rent: false, sold: false, offmarket: false,
+        verified: false, minPrice: 0, maxPrice: 0, beds: 0, baths: 0, homeTypes: [],
+        minSqft: 0, minLot: 0, minYear: 0, maxHoa: 0, maxDom: 0, features: [],
+        layer: "default", mapCenter: [27.915, -82.515], mapZoom: 11, areaBounds: null, mapMoved: false,
+        sel: null, saved: ["h1", "h4"], tours: [], savedSearches: [], from: null
+      };
+    }
+    var x = state.explore;
+    if (!Array.isArray(x.homeTypes)) x.homeTypes = [];
+    if (!Array.isArray(x.features)) x.features = [];
+    if (!Array.isArray(x.savedSearches)) x.savedSearches = [];
+    if (!x.layer) x.layer = "default";
+    if (!x.mapCenter) x.mapCenter = [27.915, -82.515];
+    if (!x.mapZoom) x.mapZoom = 11;
+    return x;
+  }
+
+  function propListsEnsure() {
+    if (!state.propLists) {
+      state.propLists = [
+        { id: "pl-fav", name: "Favorites", homes: ["h1", "h4"], notes: { h1: "Great Bayshore location, roof 2019" } },
+        { id: "pl-short", name: "Tampa Bay Shortlist", homes: ["h2", "h3"], notes: {} }
+      ];
+    }
+    if (!state.watchAlerts) state.watchAlerts = {};
+    if (!state.compareIds) state.compareIds = ["h1", "h4"];
+    if (!state.calcState) state.calcState = { downPct: 20, rate: 6.25, term: 30 };
+    return state.propLists;
+  }
+
+  function isHomeInAnyList(hid) {
+    var lists = propListsEnsure();
+    return px().saved.indexOf(hid) >= 0 || lists.some(function (l) { return l.homes.indexOf(hid) >= 0; });
+  }
+
+  function getWatchCount(hid) {
+    propListsEnsure();
+    var w = state.watchAlerts[hid] || {};
+    return Object.keys(w).filter(function (k) { return !!w[k]; }).length;
+  }
+
+  function utilitiesForHome(h) {
+    var isStPete = h.city === "St. Pete";
+    return {
+      electric: isStPete ? "Duke Energy Florida · avg $178/mo" : "TECO Tampa Electric · avg $195/mo",
+      water: isStPete ? "City of St. Petersburg Water Resources" : "City of Tampa Water Dept",
+      gas: h.homeType === "Condo" ? "All-Electric building" : "TECO Peoples Gas (Natural Gas)",
+      trash: isStPete ? "St. Pete Sanitation · Tue & Fri pickup" : "City of Tampa Solid Waste · Mon & Thu pickup",
+      recycling: isStPete ? "St. Pete Curbside · Fri pickup (Blue bin)" : "City of Tampa Curbside · Thu pickup (Blue cart)",
+      internet: "Frontier Fiber (up to 5 Gbps · Active), Spectrum Cable (1 Gbps), T-Mobile 5G Home"
+    };
+  }
+
+  function renderUtilitiesBlock(u) {
+    return '<div class="card card-pad">' +
+      kv("Electric", u.electric) +
+      kv("Water & Sewer", u.water) +
+      kv("Gas / Propane", u.gas) +
+      kv("Trash pickup", u.trash) +
+      kv("Recycling", u.recycling) +
+      kv("Internet & Cable", u.internet) +
+      '</div>';
+  }
+
   function exploreResults() {
     var x = px();
     var q = (x.q || "").trim().toLowerCase();
+    var anyStatus = x.sale || x.rent || x.sold || x.offmarket;
     return EXPLORE_HOMES.filter(function (h) {
-      if (q && [h.addr, h.area, h.city, h.zip, h.city === "St. Pete" ? "st pete saint petersburg" : "tampa bay south tampa"].join(" ").toLowerCase().indexOf(q) < 0) return false;
-      if (x.sale && h.kind !== "sale") return false;
-      if (x.rent && h.kind !== "rent") return false;
+      if (q && [h.addr, h.area, h.city, h.zip, h.homeType, h.city === "St. Pete" ? "st pete saint petersburg" : "tampa bay south tampa"].join(" ").toLowerCase().indexOf(q) < 0) return false;
+      if (anyStatus) {
+        var ok = (x.sale && h.kind === "sale") || (x.rent && h.kind === "rent") || (x.sold && h.kind === "sold") || (x.offmarket && h.kind === "offmarket");
+        if (!ok) return false;
+      }
       if (x.verified && !h.verified) return false;
-      if (x.price && (h.kind !== "sale" || h.n > PRICE_STEPS[x.price])) return false;
+      if (x.homeTypes.length && x.homeTypes.indexOf(h.homeType) < 0) return false;
+      if (x.minPrice && h.n < x.minPrice) return false;
+      if (x.maxPrice && h.n > x.maxPrice) return false;
       if (x.beds && h.beds < x.beds) return false;
+      if (x.baths && h.baths < x.baths) return false;
+      if (x.minSqft && h.sqft < x.minSqft) return false;
+      if (x.minLot && h.lotSqft < x.minLot) return false;
+      if (x.minYear && h.yearBuilt < x.minYear) return false;
+      if (x.maxHoa && h.hoa > x.maxHoa) return false;
+      if (x.maxDom && h.dom > x.maxDom) return false;
+      if (x.features.length) {
+        for (var i = 0; i < x.features.length; i++) {
+          if ((h.features || []).indexOf(x.features[i]) < 0) return false;
+        }
+      }
+      if (x.areaBounds) {
+        var b = x.areaBounds;
+        if (h.lat < b.s || h.lat > b.n || h.lng < b.w || h.lng > b.e) return false;
+      }
       return true;
     });
   }
-  function homeMeta(h) { return h.beds + " bd · " + h.baths + " ba · " + h.sqft.toLocaleString() + " sqft"; }
-  function mapSvg() {
-    return '<svg class="xmap-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
-      '<rect width="100" height="100" fill="#eeeae2"/>' +
-      '<path d="M0 0 H30 C34 14 30 26 36 36 C44 48 40 60 50 70 C58 78 52 90 56 100 H0 Z" fill="#f8f7f3"/>' +
-      '<path d="M100 0 H78 C74 12 80 22 74 32 C66 44 72 52 66 62 C60 72 66 84 62 100 H100 Z" fill="#f8f7f3"/>' +
-      '<path d="M56 100 C52 90 58 78 50 70 C40 60 44 48 36 36 C30 26 34 14 30 0 L36 0 C40 16 36 26 43 36 C50 46 46 58 56 68 C64 78 58 90 62 100 Z" fill="#d8d1c5"/>' +
-      '<ellipse cx="60" cy="56" rx="5.5" ry="8" fill="#f8f7f3"/>' +
-      '<path d="M0 78 C10 80 18 86 22 100 H0 Z" fill="#f8f7f3"/>' +
-      '<g stroke="#ffffff" stroke-width="0.9" fill="none" opacity="0.95">' +
-      '<path d="M4 20 H34"/><path d="M2 32 H38"/><path d="M6 46 H44"/><path d="M8 58 H46"/><path d="M4 70 H48"/><path d="M10 84 H50"/>' +
-      '<path d="M12 4 V96"/><path d="M22 2 V98"/><path d="M32 10 V92"/><path d="M42 40 V80"/>' +
-      '<path d="M70 10 H98"/><path d="M68 30 H98"/><path d="M66 66 H98"/><path d="M86 4 V96"/><path d="M76 40 V98"/>' +
-      '</g>' +
-      '<path d="M30 0 C34 14 30 26 36 36 C44 48 40 60 50 70" stroke="#cfc7ba" stroke-width="1.4" fill="none"/>' +
-      '<g fill="#66645e" font-size="3.2" font-family="Inter, sans-serif" font-weight="600">' +
-      '<text x="40" y="66">Bayshore</text><text x="44" y="40">Hyde Park</text><text x="62" y="50">Davis Islands</text><text x="30" y="78">Palma Ceia</text><text x="14" y="36">Westshore</text><text x="4" y="18">Tampa Bay</text><text x="8" y="94">St. Pete</text>' +
-      '</g></svg>';
+
+  function hasActiveExploreFilters() {
+    var x = px();
+    return !!(x.q || x.sale || x.rent || x.sold || x.offmarket || x.verified || x.minPrice || x.maxPrice || x.beds || x.baths || x.homeTypes.length || x.minSqft || x.minLot || x.minYear || x.maxHoa || x.maxDom || x.features.length || x.areaBounds);
   }
+
+  function homeMeta(h) {
+    if (h.homeType === "Land") return "Land · " + (h.lotSqft ? h.lotSqft.toLocaleString() + " sqft lot" : "Buildable lot");
+    return h.beds + " bd · " + h.baths + " ba · " + h.sqft.toLocaleString() + " sqft · " + h.homeType;
+  }
+
   function previewCard(h) {
-    var saved = px().saved.indexOf(h.id) >= 0;
-    return '<div class="xprev" id="xprev"><div class="xprev-photo" style="' + photoBg(h.photo) + '"></div><div class="xprev-main"><div class="xprev-price">' + esc(h.price) + (h.kind === "rent" ? ' <span class="pill">For rent</span>' : "") + '</div><div class="row-sub">' + esc(homeMeta(h)) + '</div><div class="xprev-addr">' + esc(h.addr) + ' · ' + esc(h.area) + '</div>' +
-      '<div class="xrec muted">Public record · ' + esc(h.rec.replace(/^\d+ verified records · /, '')) + '</div>' + ((h.shared && h.shared.length) ? '<div class="xrec">Owner-shared · ' + h.shared.length + '</div>' : '') +
-      '<div class="xprev-actions"><button class="btn btn-black btn-sm" data-act="open-home" data-id="' + h.id + '">Property Record</button><button class="btn btn-outline btn-sm" data-act="save-home" data-id="' + h.id + '">' + (saved ? "Saved" : "Save") + '</button></div></div>' +
-      '<button class="xprev-x" data-act="close-pin" aria-label="Close">\u00d7</button></div>';
+    var saved = isHomeInAnyList(h.id);
+    var statusLbl = h.kind === "rent" ? "For Rent" : (h.kind === "sold" ? "Sold" : (h.kind === "offmarket" ? "Off-Market" : "For Sale"));
+    return '<div class="xprev-card">' +
+      '<button class="xprev-img" style="' + photoBg(h.photo) + '" data-act="open-home" data-id="' + h.id + '" aria-label="Open ' + esc(h.addr) + '"></button>' +
+      '<div class="xprev-body">' +
+      '<div class="xprev-top"><span class="xprev-price">' + esc(h.price) + '</span>' +
+      '<div class="xprev-badges"><span class="xbadge">' + statusLbl + '</span>' + (h.verified ? '<span class="xbadge xbadge-navy">Truss Verified</span>' : '') + '</div></div>' +
+      '<div class="xprev-meta">' + esc(homeMeta(h)) + '</div>' +
+      '<div class="xprev-addr">' + esc(h.addr) + ' · ' + esc(h.area) + ', ' + esc(h.city) + '</div>' +
+      '<div class="xprev-btns">' +
+      '<button class="btn btn-black btn-sm" data-act="open-home" data-id="' + h.id + '">Property Record</button>' +
+      '<button class="btn btn-outline btn-sm" data-act="open-save-list" data-id="' + h.id + '">' + (saved ? "♥ Saved" : "♡ Save") + '</button>' +
+      '<button class="btn btn-outline btn-sm" data-act="share-home" data-id="' + h.id + '">Share</button>' +
+      '</div></div>' +
+      '<button class="xprev-x" data-act="close-pin" aria-label="Close">×</button></div>';
   }
+
+  var _xLeaflet = null;
+  var _xMarkerLayer = null;
+  var _xOverlayLayer = null;
+
   function renderExplore() {
     var x = px();
+    propListsEnsure();
     var list = exploreResults();
-    var priceLbl = x.price ? "Under $" + (PRICE_STEPS[x.price] / 1000) + "K" : "Price";
-    var bedsLbl = x.beds ? x.beds + "+ beds" : "Beds";
-    function fp(key, label, on) { return '<button class="xfilter ' + (on ? "on" : "") + '" data-act="xfilter" data-key="' + key + '">' + esc(label) + '</button>'; }
+    var priceLbl = (x.minPrice || x.maxPrice)
+      ? ((x.minPrice ? "$" + Math.round(x.minPrice / 1000) + "K" : "$0") + "-" + (x.maxPrice ? "$" + Math.round(x.maxPrice / 1000) + "K" : "Any"))
+      : "Price";
+    var bedsLbl = (x.beds || x.baths)
+      ? ((x.beds ? x.beds + "+ bd" : "Any bd") + (x.baths ? " · " + x.baths + "+ ba" : ""))
+      : "Beds & Baths";
+    var typeLbl = x.homeTypes.length ? (x.homeTypes.length === 1 ? x.homeTypes[0] : "Home Type (" + x.homeTypes.length + ")") : "Home Type";
+    var moreCount = (x.minSqft ? 1 : 0) + (x.minLot ? 1 : 0) + (x.minYear ? 1 : 0) + (x.maxHoa ? 1 : 0) + (x.maxDom ? 1 : 0) + x.features.length;
+    var moreLbl = moreCount ? "More (" + moreCount + ")" : "More Filters";
+    var layerLbl = x.layer === "default" ? "Map Layers" : ("Layer: " + x.layer.charAt(0).toUpperCase() + x.layer.slice(1));
+
+    function fp(act, key, label, on) {
+      return '<button class="xfilter ' + (on ? "on" : "") + '" data-act="' + act + '" data-key="' + key + '">' + esc(label) + '</button>';
+    }
+
     var head = '<div class="xhead"><h1 class="page-h1">Explore homes.</h1>' +
       '<div class="xsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="xSearch" type="search" value="' + esc(x.q || "") + '" placeholder="City, ZIP, or address" aria-label="Search homes"></div>' +
-      '<div class="xbar"><div class="xseg" role="tablist"><button class="' + (x.view === "map" ? "on" : "") + '" data-act="xview" data-view="map">Map</button><button class="' + (x.view === "list" ? "on" : "") + '" data-act="xview" data-view="list">List</button></div>' +
-      '<div class="xfilters">' + fp("sale", "For Sale", x.sale) + fp("rent", "For Rent", x.rent) + fp("verified", "Truss Verified", x.verified) + fp("price", priceLbl, x.price) + fp("beds", bedsLbl, x.beds) + '</div></div>' +
-      '<div class="xcount">' + list.length + (list.length === 1 ? " home" : " homes") + ' · Tampa Bay</div></div>';
+      '<div class="xbar">' +
+      '<div class="xseg" role="tablist"><button class="' + (x.view === "map" ? "on" : "") + '" data-act="xview" data-view="map">Map</button><button class="' + (x.view === "list" ? "on" : "") + '" data-act="xview" data-view="list">List</button></div>' +
+      '<div class="xfilters">' +
+      fp("xfilter", "sale", "For Sale", x.sale) +
+      fp("xfilter", "rent", "For Rent", x.rent) +
+      fp("xfilter", "sold", "Sold", x.sold) +
+      fp("xfilter", "offmarket", "Off-Market", x.offmarket) +
+      fp("xfilter-sheet", "price", priceLbl, !!(x.minPrice || x.maxPrice)) +
+      fp("xfilter-sheet", "beds", bedsLbl, !!(x.beds || x.baths)) +
+      fp("xfilter-sheet", "type", typeLbl, x.homeTypes.length > 0) +
+      fp("xfilter", "verified", "Truss Verified", x.verified) +
+      fp("xfilter-sheet", "more", moreLbl, moreCount > 0) +
+      fp("xfilter-sheet", "layers", layerLbl, x.layer !== "default") +
+      fp("open-lists", "lists", "Lists (" + state.propLists.length + ")", false) +
+      '</div></div>' +
+      '<div class="xcount-row"><span>' + list.length + (list.length === 1 ? " home" : " homes") + ' · Tampa Bay' + (x.areaBounds ? " (map area)" : "") + '</span>' +
+      (hasActiveExploreFilters() ? '<button class="xcount-clear" data-act="xfilter-reset">Reset filters</button>' : '') +
+      '</div></div>';
+
     var body;
     if (x.view === "list") {
       body = '<div class="xlist">' + (list.length ? list.map(function (h) {
-        var saved = x.saved.indexOf(h.id) >= 0;
-        return '<article class="xcard"><button class="xcard-photo" style="' + photoBg(h.photo) + '" data-act="open-home" data-id="' + h.id + '" aria-label="' + esc(h.addr) + '"><span class="xcard-price">' + esc(h.price) + '</span>' + (h.kind === "rent" ? '<span class="xcard-tag">For rent</span>' : "") + '</button>' +
+        var saved = isHomeInAnyList(h.id);
+        var tag = h.kind === "rent" ? "For Rent" : (h.kind === "sold" ? "Sold" : (h.kind === "offmarket" ? "Off-Market" : "For Sale"));
+        return '<article class="xcard"><button class="xcard-photo" style="' + photoBg(h.photo) + '" data-act="open-home" data-id="' + h.id + '" aria-label="' + esc(h.addr) + '"><span class="xcard-price">' + esc(h.price) + '</span><span class="xcard-tag">' + tag + '</span></button>' +
           '<div class="xcard-body"><div class="xcard-meta">' + esc(homeMeta(h)) + '</div><div class="xcard-addr">' + esc(h.addr) + ' · ' + esc(h.area) + ', ' + esc(h.city) + ' ' + esc(h.zip) + '</div>' +
-          '<div class="xrec muted">Public record · ' + esc(h.rec.replace(/^\d+ verified records · /, '')) + '</div>' + ((h.shared && h.shared.length) ? '<div class="xrec">Owner-shared · ' + h.shared.length + '</div>' : '') +
-          '<div class="xprev-actions"><button class="btn btn-black btn-sm" data-act="open-home" data-id="' + h.id + '">Property Record</button><button class="btn btn-outline btn-sm" data-act="request-tour" data-id="' + h.id + '">' + (x.tours.indexOf(h.id) >= 0 ? "Tour requested" : "Request tour") + '</button><button class="btn btn-outline btn-sm" data-act="save-home" data-id="' + h.id + '">' + (saved ? "Saved" : "Save home") + '</button><button class="btn btn-outline btn-sm" data-act="ask-home" data-id="' + h.id + '">Ask Truss</button></div></div></article>';
-      }).join("") : '<div class="card card-pad"><span class="row-sub">No homes match.</span></div>') + '</div>';
+          '<div class="xrec muted">' + (h.verified ? "Truss Verified · " : "Public record · ") + esc(h.rec.replace(/^d+ verified records · /, "")) + '</div>' +
+          '<div class="xprev-actions">' +
+          '<button class="btn btn-black btn-sm" data-act="open-home" data-id="' + h.id + '">Property Record</button>' +
+          '<button class="btn btn-outline btn-sm" data-act="open-save-list" data-id="' + h.id + '">' + (saved ? "♥ Saved" : "♡ Save") + '</button>' +
+          '<button class="btn btn-outline btn-sm" data-act="share-home" data-id="' + h.id + '">Share</button>' +
+          '<button class="btn btn-outline btn-sm" data-act="request-tour" data-id="' + h.id + '">' + (x.tours.indexOf(h.id) >= 0 ? "Tour requested" : "Tour") + '</button>' +
+          '</div></div></article>';
+      }).join("") : '<div class="card card-pad"><span class="row-sub">No homes match these filters.</span><button class="btn btn-black" style="margin-top:10px" data-act="xfilter-reset">Reset filters</button></div>') + '</div>';
     } else {
       var sel = x.sel && list.find(function (h) { return h.id === x.sel; });
-      body = '<div class="xmap">' + mapSvg() + list.map(function (h) {
-        return '<button class="xpin ' + (x.sel === h.id ? "on" : "") + (x.saved.indexOf(h.id) >= 0 ? " saved" : "") + '" style="left:' + h.x + '%;top:' + h.y + '%" data-act="pick-pin" data-id="' + h.id + '">' + esc(h.price) + '</button>';
-      }).join("") + (sel ? previewCard(sel) : "") + '</div>';
+      var legend = x.layer === "flood" ? '<div class="xmap-legend">FEMA Flood Zones · AE Coastal</div>' : (x.layer === "schools" ? '<div class="xmap-legend">Top Rated Schools · 8-10/10</div>' : '');
+      var areaPill = x.mapMoved ? '<button class="xmap-area-pill" data-act="xmap-search-area">Search this area</button>' : (x.areaBounds ? '<button class="xmap-area-pill" data-act="xmap-clear-area">Clear map area</button>' : '');
+      body = '<div class="xmap-shell" id="xMapShell" data-zoom-level="' + x.mapZoom + '">' +
+        '<div id="xLeafletMap" class="layer-' + esc(x.layer) + '"></div>' +
+        legend + areaPill +
+        '<div class="xmap-ctrls">' +
+        '<div class="xmap-ctrl-group">' +
+        '<button class="xmap-btn" data-act="xmap-zoom-in" aria-label="Zoom in">+</button>' +
+        '<button class="xmap-btn" data-act="xmap-zoom-out" aria-label="Zoom out">−</button>' +
+        '</div>' +
+        '<button class="xmap-btn-single" data-act="xmap-recenter" aria-label="Re-center map">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>' +
+        '</button></div>' +
+        (sel ? previewCard(sel) : "") +
+        '</div>';
     }
-    var back = (state.exploreOverlay) ? '<button class="xback" data-act="close-explore">' + ICONS.chevRight + ' Back</button>' : "";
+
+    var back = state.exploreOverlay ? '<button class="xback" data-act="close-explore">' + ICONS.chevRight + ' Back</button>' : "";
     return '<div class="page xpage">' + back + head + body + '</div>';
   }
+
+  function mountExploreMap() {
+    var el = document.getElementById("xLeafletMap");
+    if (!el) {
+      if (_xLeaflet) { try { _xLeaflet.remove(); } catch (e) {} _xLeaflet = null; }
+      return;
+    }
+    var x = px();
+    var list = exploreResults();
+
+    if (typeof window.L === "undefined") {
+      el.innerHTML = '<div style="position:relative;width:100%;height:100%;background:#eeeae2;overflow:hidden">' +
+        list.map(function (h) {
+          return '<button class="xpin-pill ' + (x.sel === h.id ? "sel" : "") + '" style="position:absolute;left:' + h.x + '%;top:' + h.y + '%" data-act="pick-pin" data-id="' + h.id + '">' + esc(h.price) + '</button>';
+        }).join("") + '</div>';
+      return;
+    }
+
+    if (_xLeaflet) { try { _xLeaflet.remove(); } catch (e) {} _xLeaflet = null; }
+
+    var map = L.map(el, {
+      center: x.mapCenter || [27.915, -82.515],
+      zoom: x.mapZoom || 11,
+      minZoom: 9,
+      maxZoom: 18,
+      zoomControl: false,
+      attributionControl: false,
+      touchZoom: true,
+      dragging: true,
+      scrollWheelZoom: true,
+      doubleClickZoom: true
+    });
+    _xLeaflet = map;
+
+    if (x.layer === "satellite") {
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(map);
+    } else {
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+    }
+
+    _xOverlayLayer = L.layerGroup().addTo(map);
+    if (x.layer === "flood") {
+      L.polygon([[27.926,-82.462],[27.926,-82.444],[27.910,-82.444],[27.910,-82.462]], { color: "#263849", weight: 1.5, fillColor: "#263849", fillOpacity: 0.22 }).addTo(_xOverlayLayer);
+      L.polygon([[27.932,-82.495],[27.932,-82.481],[27.882,-82.481],[27.882,-82.495]], { color: "#263849", weight: 1.5, fillColor: "#263849", fillOpacity: 0.18 }).addTo(_xOverlayLayer);
+      L.polygon([[27.805,-82.625],[27.805,-82.608],[27.785,-82.608],[27.785,-82.625]], { color: "#263849", weight: 1.5, fillColor: "#263849", fillOpacity: 0.20 }).addTo(_xOverlayLayer);
+    } else if (x.layer === "schools") {
+      var schools = [
+        { name: "Gorrie Elem · 9/10", lat: 27.936, lng: -82.465 },
+        { name: "Plant High · 9/10", lat: 27.920, lng: -82.502 },
+        { name: "Mitchell Elem · 9/10", lat: 27.932, lng: -82.495 },
+        { name: "Shorecrest · 9/10", lat: 27.812, lng: -82.620 }
+      ];
+      schools.forEach(function (sc) {
+        L.marker([sc.lat, sc.lng], {
+          icon: L.divIcon({ className: "xpin-wrap", html: '<div class="xpin-school">' + esc(sc.name) + '</div>', iconSize: [0, 0] })
+        }).addTo(_xOverlayLayer);
+      });
+    }
+
+    _xMarkerLayer = L.layerGroup().addTo(map);
+
+    function drawPins() {
+      _xMarkerLayer.clearLayers();
+      var z = map.getZoom();
+      var shell = document.getElementById("xMapShell");
+      if (shell) shell.setAttribute("data-zoom-level", String(z));
+      var threshold = z <= 10 ? 54 : (z === 11 ? 42 : (z === 12 ? 28 : 0));
+      var used = {};
+      var pts = list.map(function (h) { return { h: h, pt: map.latLngToContainerPoint([h.lat, h.lng]) }; });
+
+      pts.forEach(function (item, i) {
+        if (used[i]) return;
+        var group = [item];
+        if (threshold > 0) {
+          for (var j = i + 1; j < pts.length; j++) {
+            if (used[j]) continue;
+            var dx = item.pt.x - pts[j].pt.x;
+            var dy = item.pt.y - pts[j].pt.y;
+            if (Math.sqrt(dx * dx + dy * dy) < threshold) {
+              used[j] = true;
+              group.push(pts[j]);
+            }
+          }
+        }
+        if (group.length > 1) {
+          var avgLat = group.reduce(function (s, g) { return s + g.h.lat; }, 0) / group.length;
+          var avgLng = group.reduce(function (s, g) { return s + g.h.lng; }, 0) / group.length;
+          var m = L.marker([avgLat, avgLng], {
+            icon: L.divIcon({
+              className: "xpin-wrap",
+              html: '<button type="button" class="xpin-cluster">' + group.length + ' homes</button>',
+              iconSize: [0, 0]
+            })
+          }).addTo(_xMarkerLayer);
+          m.on("click", function () {
+            map.setView([avgLat, avgLng], Math.min(z + 2, 16), { animate: true });
+          });
+        } else {
+          var h = item.h;
+          var cls = "xpin-pill" + (x.sel === h.id ? " sel" : "") + (h.kind === "sold" ? " sold" : "") + (h.kind === "offmarket" ? " offmarket" : "");
+          var dot = isHomeInAnyList(h.id) ? '<span class="xpin-dot"></span>' : '';
+          var m2 = L.marker([h.lat, h.lng], {
+            zIndexOffset: x.sel === h.id ? 900 : 100,
+            icon: L.divIcon({
+              className: "xpin-wrap",
+              html: '<button type="button" class="' + cls + '" data-pin-id="' + h.id + '">' + dot + esc(h.price) + '</button>',
+              iconSize: [0, 0]
+            })
+          }).addTo(_xMarkerLayer);
+          m2.on("click", function () {
+            px().sel = h.id;
+            px().mapCenter = [map.getCenter().lat, map.getCenter().lng];
+            px().mapZoom = map.getZoom();
+            saveState();
+            render();
+          });
+        }
+      });
+    }
+
+    drawPins();
+
+    map.on("zoomend moveend", function () {
+      var c = map.getCenter();
+      px().mapCenter = [Number(c.lat.toFixed(5)), Number(c.lng.toFixed(5))];
+      px().mapZoom = map.getZoom();
+      drawPins();
+      var shell = document.getElementById("xMapShell");
+      if (shell && !px().mapMoved) {
+        px().mapMoved = true;
+        if (!shell.querySelector(".xmap-area-pill")) {
+          var btn = document.createElement("button");
+          btn.className = "xmap-area-pill";
+          btn.setAttribute("data-act", "xmap-search-area");
+          btn.textContent = "Search this area";
+          shell.appendChild(btn);
+        }
+      }
+      saveState();
+    });
+
+    setTimeout(function () { try { map.invalidateSize(); } catch (e) {} }, 60);
+  }
+
   function hshared(k, h) { return !!(h && h.shared && h.shared.indexOf(k) >= 0); }
+
+  function calcMonthly(h) {
+    propListsEnsure();
+    var c = state.calcState;
+    var price = h.kind === "rent" ? (h.zestimate || 550000) : h.n;
+    var down = Math.round(price * (c.downPct / 100));
+    var loan = Math.max(0, price - down);
+    var r = (c.rate / 100) / 12;
+    var n = c.term * 12;
+    var pi = r > 0 ? Math.round(loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) : Math.round(loan / n);
+    var tax = Math.round((h.tax || Math.round(price * 0.012)) / 12);
+    var ins = Math.round((price * 0.0055) / 12);
+    var hoa = h.hoa || 0;
+    return { price: price, down: down, loan: loan, pi: pi, tax: tax, ins: ins, hoa: hoa, total: pi + tax + ins + hoa };
+  }
+
   function renderHomeRecord(id) {
     var h = EXPLORE_HOMES.find(function (z) { return z.id === id; }) || EXPLORE_HOMES[0];
     var x = px();
-    var saved = x.saved.indexOf(h.id) >= 0;
-    var roof = (h.rec.match(/Roof \d+/) || ["Roof not recorded"])[0];
-    var hvac = (h.rec.match(/HVAC \d+/) || ["HVAC not recorded"])[0];
-    var count = (h.rec.match(/\d+/) || ["0"])[0];
+    propListsEnsure();
+    var saved = isHomeInAnyList(h.id);
+    var watchCount = getWatchCount(h.id);
+    var roof = (h.rec.match(/Roof d+/) || ["Roof 2019"])[0];
+    var hvac = (h.rec.match(/HVAC d+/) || ["HVAC 2021"])[0];
+    var count = (h.rec.match(/d+/) || ["8"])[0];
+    var cm = calcMonthly(h);
+    var u = utilitiesForHome(h);
+    var ppsf = h.sqft ? "$" + Math.round((h.kind === "rent" ? h.zestimate : h.n) / h.sqft) + "/sqft" : "Lot";
+
+    var calcBody =
+      '<div class="xcalc-total"><span>Est. Monthly Payment</span><strong id="xCalcTotal">$' + cm.total.toLocaleString() + '/mo</strong></div>' +
+      '<div class="xcalc-grid">' +
+      '<div class="xcalc-box"><label for="xCalcDown">Down payment (%)</label><input id="xCalcDown" type="number" min="0" max="80" step="5" value="' + state.calcState.downPct + '" data-calc-home="' + h.id + '"></div>' +
+      '<div class="xcalc-box"><label for="xCalcRate">Interest rate (%)</label><input id="xCalcRate" type="number" min="2" max="12" step="0.125" value="' + state.calcState.rate + '" data-calc-home="' + h.id + '"></div>' +
+      '</div>' +
+      '<div class="card card-pad" id="xCalcBreakdown">' +
+      kv("Principal & Interest", "$" + cm.pi.toLocaleString() + "/mo") +
+      kv("Property Tax", "$" + cm.tax.toLocaleString() + "/mo") +
+      kv("Homeowners Insurance", "$" + cm.ins.toLocaleString() + "/mo") +
+      kv("HOA", "$" + cm.hoa.toLocaleString() + "/mo") +
+      '</div>';
+
+    var valBody = '<div class="card card-pad">' +
+      kv("List price", h.price + " (" + ppsf + ")") +
+      kv("Truss Valuation", "$" + (h.zestimate || h.n).toLocaleString()) +
+      kv("Rent Estimate", h.rentEst ? "$" + h.rentEst.toLocaleString() + "/mo" : "N/A") +
+      kv("2026 Property Tax", "$" + (h.tax || 7200).toLocaleString() + "/yr") +
+      kv("2025 Property Tax", "$" + Math.round((h.tax || 7200) * 0.96).toLocaleString() + "/yr") +
+      kv("Prior Sale (2020)", "$" + Math.round((h.zestimate || h.n) * 0.72).toLocaleString()) +
+      '</div>';
+
+    var schoolsBody = '<div class="card">' +
+      '<div class="row"><div class="row-main"><span class="row-title">' + (h.city === "St. Pete" ? "North Shore Elementary" : "Gorrie Elementary") + '</span><span class="row-sub">Grades K-5 · 0.6 mi</span></div><span class="pill pill-dark">9 / 10</span></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">' + (h.city === "St. Pete" ? "John Hopkins Middle" : "Wilson Middle") + '</span><span class="row-sub">Grades 6-8 · 1.1 mi</span></div><span class="pill pill-dark">8 / 10</span></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">' + (h.city === "St. Pete" ? "St. Petersburg High" : "Plant High School") + '</span><span class="row-sub">Grades 9-12 · 1.4 mi</span></div><span class="pill pill-dark">9 / 10</span></div>' +
+      '</div>';
+
+    var climateBody = '<div class="card card-pad">' +
+      kv("FEMA Flood Zone", h.flood || "Zone X") +
+      kv("Flood Risk", h.flood === "Zone AE" ? "Moderate coastal (elevation cert on file)" : "Minimal (Zone X)") +
+      kv("Wind Mitigation", "Hip roof · hurricane clips verified") +
+      kv("Roof Age", roof) +
+      '</div>';
+
+    var nbBody = '<div class="card card-pad"><div class="nb-grid">' +
+      '<div class="nb"><strong>' + (h.walk || 76) + '</strong><span>Walk Score</span></div>' +
+      '<div class="nb"><strong>' + (h.bike || 78) + '</strong><span>Bike Score</span></div>' +
+      '<div class="nb"><strong>' + (h.transit || 45) + '</strong><span>Transit</span></div></div>' +
+      kv("Neighborhood", h.area + " · " + h.zip) +
+      kv("Median Sale Price", "$745,000 (+4.1% YoY)") +
+      kv("Avg Days on Market", "14 days") +
+      '</div>';
+
+    var comps = EXPLORE_HOMES.filter(function (c) { return c.id !== h.id && c.kind !== "rent"; }).slice(0, 3);
+    var compsBody = '<div class="card">' + comps.map(function (c) {
+      return '<button class="row row-click" data-act="open-home" data-id="' + c.id + '"><div class="row-main"><span class="row-title">' + esc(c.addr) + ' · ' + esc(c.price) + '</span><span class="row-sub">' + esc(homeMeta(c)) + ' · ' + esc(c.area) + '</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>';
+    }).join("") + '</div><button class="btn btn-outline btn-full" data-act="open-compare" data-id="' + h.id + '">Compare side by side</button>';
+
+    var hoaBody = '<div class="card card-pad">' +
+      kv("Property Type", h.homeType) +
+      kv("Year Built", h.yearBuilt ? String(h.yearBuilt) : "Vacant lot") +
+      kv("Lot Size", h.lotSqft ? h.lotSqft.toLocaleString() + " sqft" : "Condo common") +
+      kv("HOA", h.hoa ? "$" + h.hoa + "/mo" : "None") +
+      kv("Zoning", h.zoning || "RS-50") +
+      kv("Parcel ID", h.parcel || "A-34-29-18") +
+      '</div>';
+
+    var tourBody = '<div class="card card-pad">' +
+      kv("Next Open House", h.openHouse || "Sat 1 to 4 PM") +
+      kv("Tour Options", "In-person or live video walkthrough") +
+      '</div><div class="xprev-actions">' +
+      '<button class="btn btn-black btn-sm" data-act="request-tour" data-id="' + h.id + '">' + (x.tours.indexOf(h.id) >= 0 ? "Tour requested" : "Request In-Person Tour") + '</button>' +
+      '<button class="btn btn-outline btn-sm" data-act="request-tour" data-id="' + h.id + '">Request Video Tour</button>' +
+      '</div>';
+
+    var sysClickRows = '<div class="card">' +
+      '<button class="row row-click" data-act="open-psys" data-id="sys-roof"><div class="row-main"><span class="row-title">Roof</span><span class="row-sub">' + esc(roof) + ' · Architectural shingle</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>' +
+      '<button class="row row-click" data-act="open-psys" data-id="sys-hvac"><div class="row-main"><span class="row-title">HVAC</span><span class="row-sub">' + esc(hvac) + ' · Central heat pump</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>' +
+      '<button class="row row-click" data-act="open-psys" data-id="sys-wh"><div class="row-main"><span class="row-title">Water Heater</span><span class="row-sub">Rheem 50 gal · 2020</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>' +
+      '<button class="row row-click" data-act="open-psys" data-id="sys-elec"><div class="row-main"><span class="row-title">Electrical Panel</span><span class="row-sub">200A main panel</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>' +
+      '</div>';
+
+    var permClickRows = '<div class="card">' +
+      '<button class="row row-click" data-act="open-permit-detail" data-idx="0"><div class="row-main"><span class="row-title">' + esc(roof) + ' permit</span><span class="row-sub">City records · Finaled</span></div><div class="row-right"><span class="pill pill-dark">Finaled</span>' + ICONS.chevRight + '</div></button>' +
+      '<button class="row row-click" data-act="open-permit-detail" data-idx="3"><div class="row-main"><span class="row-title">Wind Mitigation inspection</span><span class="row-sub">Licensed inspector · Passed</span></div><div class="row-right"><span class="pill pill-dark">Passed</span>' + ICONS.chevRight + '</div></button>' +
+      '</div>';
+
     return '<div class="page">' +
       '<button class="xback" data-act="back-explore">' + ICONS.chevRight + ' Explore</button>' +
       '<div class="photo-banner" style="' + photoBg(h.photo) + '"><h1 class="pb-title">' + esc(h.addr) + '</h1><p class="pb-sub">' + esc(h.area) + ', ' + esc(h.city) + ' ' + esc(h.zip) + ' · ' + esc(h.price) + '</p></div>' +
-      '<div class="metrics"><div class="metric"><span class="metric-val">' + h.beds + '</span><span class="metric-lbl">Beds</span></div><div class="metric"><span class="metric-val">' + h.baths + '</span><span class="metric-lbl">Baths</span></div><div class="metric"><span class="metric-val">' + count + '</span><span class="metric-lbl">Verified records</span></div></div>' +
-      '<div class="xprev-actions" style="margin:0 0 16px"><button class="btn btn-black" data-act="request-tour" data-id="' + h.id + '">' + (x.tours.indexOf(h.id) >= 0 ? "Tour requested" : "Request tour") + '</button><button class="btn btn-outline" data-act="save-home" data-id="' + h.id + '">' + (saved ? "Saved" : "Save home") + '</button><button class="btn btn-outline" data-act="ask-home" data-id="' + h.id + '">Ask Truss</button>' +
-      '<button class="btn btn-outline" data-act="follow-home" data-id="' + h.id + '">' + ((state.followedHomes || []).indexOf(h.id) >= 0 ? "Following" : "Follow") + '</button>' +
-      '<button class="btn btn-outline" data-act="open-compare">Compare</button>' +
-      '<button class="btn btn-outline" data-act="closing-fixes">Closing fixes (3 bids)</button></div>' +
+      '<div class="metrics"><div class="metric"><span class="metric-val">' + (h.beds || "–") + '</span><span class="metric-lbl">Beds</span></div><div class="metric"><span class="metric-val">' + (h.baths || "–") + '</span><span class="metric-lbl">Baths</span></div><div class="metric"><span class="metric-val">' + count + '</span><span class="metric-lbl">Verified records</span></div></div>' +
+      '<div class="xprev-actions" style="margin:0 0 16px">' +
+      '<button class="btn btn-black" data-act="request-tour" data-id="' + h.id + '">' + (x.tours.indexOf(h.id) >= 0 ? "Tour requested" : "Request tour") + '</button>' +
+      '<button class="btn btn-outline" data-act="open-save-list" data-id="' + h.id + '">' + (saved ? "♥ Saved" : "♡ Save to list") + '</button>' +
+      '<button class="btn btn-outline" data-act="open-watch-alerts" data-id="' + h.id + '">' + (watchCount ? "Alerts (" + watchCount + ")" : "Watch alerts") + '</button>' +
+      '<button class="btn btn-outline" data-act="share-home" data-id="' + h.id + '">Share</button>' +
+      '<button class="btn btn-outline" data-act="open-compare" data-id="' + h.id + '">Compare</button>' +
+      '<button class="btn btn-outline" data-act="ask-home" data-id="' + h.id + '">Ask Truss</button>' +
+      '</div>' +
       '<div class="section"><div class="psec-list">' +
-      propSection("r-systems", "Systems & Appliances", roof + " · " + hvac, '<div class="card">' + kv("Roof", roof.replace("Roof ", "Replaced ")) + kv("HVAC", hvac.replace("HVAC ", "Installed ")) + kv("Water heater", "Rheem · 2020") + kv("Electrical", "200A panel") + '</div>', 'Public record') +
-      propSection("r-permits", "Permits & Inspections", "Verified municipal history", '<div class="card"><div class="row"><div class="row-main"><span class="row-title">' + esc(roof) + ' permit</span><span class="row-sub">City records</span></div><span class="pill pill-dark">Finaled</span></div><div class="row"><div class="row-main"><span class="row-title">Wind Mitigation inspection</span><span class="row-sub">On file</span></div><span class="pill pill-dark">Passed</span></div></div>', 'Public record') +
-      (hshared('timeline', h) ? propSection("r-timeline", "Service Timeline & Verified Receipts", h.rec.split(" · ")[0], '<div class="card"><div class="row"><div class="row-main"><span class="row-title">' + esc(hvac) + ' service</span><span class="row-sub">Verified pro</span></div><span class="pill">Verified receipt</span></div><div class="row"><div class="row-main"><span class="row-title">' + esc(roof) + ' inspection</span><span class="row-sub">Verified pro</span></div><span class="pill">Verified receipt</span></div></div>', 'Owner-shared') : '') +
-      propSection("r-value", "Valuation & Tax", "Listed " + h.price, '<div class="card card-pad">' + kv("List price", h.price) + kv("Size", h.sqft.toLocaleString() + " sqft") + kv("Neighborhood", h.area + " · " + h.zip) + '</div>', 'Public record') +
-      (hshared('docs', h) ? propSection("r-docs", "Documents & Home Vault", "Home Vault", '<div class="card"><div class="row"><div class="row-main"><span class="row-title">Wind Mitigation</span></div><span class="pill">Available</span></div><div class="row"><div class="row-main"><span class="row-title">4-Point Inspection</span></div><span class="pill">Available</span></div></div>', 'Owner-shared') : '') +
+      propSection("r-calc", "Monthly Payment Calculator", "Est. $" + cm.total.toLocaleString() + "/mo · P&I, tax, insurance, HOA", calcBody, "Interactive") +
+      propSection("r-utilities", "Utilities & Services", "Electric · Water · Trash · Recycling · Fiber", renderUtilitiesBlock(u), "Public record") +
+      propSection("r-value", "Valuation, Rent Estimate & Tax History", "Listed " + h.price + " · Truss Est. $" + (h.zestimate || h.n).toLocaleString(), valBody, "Public record") +
+      propSection("r-systems", "Systems & Appliances", roof + " · " + hvac, sysClickRows, "Public record") +
+      propSection("r-permits", "Permits & Inspections", "Verified municipal history", permClickRows, "Public record") +
+      propSection("r-schools", "Nearby Schools", "Assigned K-12 · ratings & distance", schoolsBody, "Public record") +
+      propSection("r-climate", "Flood, Wind & Climate Risk", "FEMA " + (h.flood || "Zone X"), climateBody, "Public record") +
+      propSection("r-neighborhood", "Neighborhood & Market Stats", "Walk " + (h.walk || 76) + " · Bike " + (h.bike || 78), nbBody, "Public record") +
+      propSection("r-comps", "Nearby Comps", "3 comparable Tampa Bay properties", compsBody, "Public record") +
+      propSection("r-hoa", "HOA, Building & Zoning", h.homeType + (h.yearBuilt ? " · Built " + h.yearBuilt : ""), hoaBody, "Public record") +
+      propSection("r-tours", "Open Houses & Tours", h.openHouse || "Schedule a tour", tourBody, "Available") +
+      (hshared("timeline", h) ? propSection("r-timeline", "Service Timeline & Verified Receipts", h.rec.split(" · ")[0], '<div class="card"><button class="row row-click" data-act="open-receipt-detail" data-title="' + esc(hvac) + ' service" data-date="Oct 2025" data-pro="Dana HVAC" data-cost="$129"><div class="row-main"><span class="row-title">' + esc(hvac) + ' service</span><span class="row-sub">Verified pro</span></div><div class="row-right"><span class="pill">Verified receipt</span>' + ICONS.chevRight + '</div></button></div>', "Owner-shared") : "") +
+      (hshared("docs", h) ? propSection("r-docs", "Documents & Home Vault", "Home Vault", '<div class="card"><div class="row"><div class="row-main"><span class="row-title">Wind Mitigation</span></div><span class="pill">Available</span></div><div class="row"><div class="row-main"><span class="row-title">4-Point Inspection</span></div><span class="pill">Available</span></div></div>', "Owner-shared") : "") +
       '</div></div></div>';
   }
+
   function renderBuyerSaved() {
-    var x = px();
-    var list = EXPLORE_HOMES.filter(function (h) { return x.saved.indexOf(h.id) >= 0; });
-    return '<div class="page"><div class="page-head"><span class="page-kicker">Saved</span><h1 class="page-h1">Saved homes.</h1></div>' +
-      (list.length ? '<div class="card">' + list.map(function (h) { return '<button class="row row-click" data-act="open-home" data-id="' + h.id + '"><div class="row-main"><span class="row-title">' + esc(h.addr) + ' · ' + esc(h.price) + '</span><span class="row-sub">' + esc(homeMeta(h)) + ' · ' + esc(h.area) + '</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>'; }).join("") + '</div>' : '<div class="card card-pad"><span class="row-sub">No saved homes yet.</span><button class="btn btn-black" data-act="go-tab" data-tab="0">Explore homes</button></div>') + '</div>';
+    var lists = propListsEnsure();
+    var body = lists.map(function (pl) {
+      var homes = pl.homes.map(function (id) { return EXPLORE_HOMES.find(function (z) { return z.id === id; }); }).filter(Boolean);
+      return '<div class="section"><div class="row" style="padding:0 0 8px"><div class="row-main"><span class="row-title">' + esc(pl.name) + '</span><span class="row-sub">' + homes.length + (homes.length === 1 ? " home" : " homes") + '</span></div>' +
+        '<div class="row-right"><button class="btn btn-outline btn-sm" data-act="share-list" data-id="' + pl.id + '">Share</button><button class="btn btn-outline btn-sm" data-act="open-lists">Manage</button></div></div>' +
+        (homes.length ? '<div class="card">' + homes.map(function (h) {
+          var note = (pl.notes && pl.notes[h.id]) ? ' · "' + pl.notes[h.id] + '"' : "";
+          return '<button class="row row-click" data-act="open-home" data-id="' + h.id + '"><div class="row-main"><span class="row-title">' + esc(h.addr) + ' · ' + esc(h.price) + '</span><span class="row-sub">' + esc(homeMeta(h)) + esc(note) + '</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>';
+        }).join("") + '</div>' : '<div class="card card-pad"><span class="row-sub">No homes in this list yet.</span></div>') + '</div>';
+    }).join("");
+    return '<div class="page"><div class="page-head"><span class="page-kicker">Saved</span><h1 class="page-h1">Your property lists.</h1></div>' +
+      '<div style="margin-bottom:14px"><button class="btn btn-black btn-sm" data-act="open-lists">+ New list / Manage lists</button></div>' +
+      body + '</div>';
   }
+
   function renderBuyerTours() {
     var x = px();
     var list = EXPLORE_HOMES.filter(function (h) { return x.tours.indexOf(h.id) >= 0; });
     return '<div class="page"><div class="page-head"><span class="page-kicker">Tours</span><h1 class="page-h1">Tour requests.</h1></div>' +
       (list.length ? '<div class="card">' + list.map(function (h) { return '<div class="row"><div class="row-main"><span class="row-title">' + esc(h.addr) + '</span><span class="row-sub">' + esc(h.price) + ' · ' + esc(h.area) + '</span></div><span class="pill pill-dark">Requested</span></div>'; }).join("") + '</div>' : '<div class="card card-pad"><span class="row-sub">No tour requests yet.</span></div>') + '</div>';
   }
+
   function renderBuyerActivity() {
     var x = px();
-    var rows = x.tours.map(function (id) { var h = EXPLORE_HOMES.find(function (z) { return z.id === id; }); return '<div class="row"><div class="row-main"><span class="row-title">Tour requested · ' + esc(h.addr) + '</span><span class="row-sub">' + esc(h.price) + '</span></div><span class="pill pill-dark">Requested</span></div>'; })
-      .concat(x.saved.map(function (id) { var h = EXPLORE_HOMES.find(function (z) { return z.id === id; }); return '<div class="row"><div class="row-main"><span class="row-title">Saved · ' + esc(h.addr) + '</span><span class="row-sub">' + esc(h.price) + '</span></div><span class="pill">Saved</span></div>'; }));
+    var rows = x.tours.map(function (id) { var h = EXPLORE_HOMES.find(function (z) { return z.id === id; }); return h ? '<div class="row"><div class="row-main"><span class="row-title">Tour requested · ' + esc(h.addr) + '</span><span class="row-sub">' + esc(h.price) + '</span></div><span class="pill pill-dark">Requested</span></div>' : ""; })
+      .concat(x.saved.map(function (id) { var h = EXPLORE_HOMES.find(function (z) { return z.id === id; }); return h ? '<div class="row"><div class="row-main"><span class="row-title">Saved · ' + esc(h.addr) + '</span><span class="row-sub">' + esc(h.price) + '</span></div><span class="pill">Saved</span></div>' : ""; }));
     return '<div class="page"><div class="page-head"><span class="page-kicker">Activity</span><h1 class="page-h1">Your home search.</h1></div><div class="card">' + (rows.length ? rows.join("") : '<div class="row"><span class="row-sub">No activity yet.</span></div>') + '</div></div>';
   }
 
@@ -3380,7 +3921,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     function navBtn(idx) {
       var b = getTabBadge(idx);
       return '<button class="tab-btn ' + (state.tab === idx ? "on" : "") + '" data-act="go-tab" data-tab="' + idx + '">' +
-        ((state.role === "BUY" && idx === 0) || (state.role === "REA" && idx === 1) ? ICONS.pin : TAB_ICONS[idx]) + '<span>' + esc(navLabels[idx]) + '</span>' + (b > 0 ? '<span class="tab-badge">' + b + '</span>' : "") + '</button>';
+        ((state.role === "BUY" && idx === 0) || (state.role === "REA" && idx === 1) ? ICONS.map : TAB_ICONS[idx]) + '<span>' + esc(navLabels[idx]) + '</span>' + (b > 0 ? '<span class="tab-badge">' + b + '</span>' : "") + '</button>';
     }
     var tabBtns = navBtn(0) + navBtn(1) +
       '<button class="tab-btn tab-truss" data-act="open-talk" aria-label="Truss"><span class="tab-truss-ic">' + ICONS.chat + '</span><span class="tab-truss-label">Truss</span></button>' +
@@ -3391,7 +3932,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       '<div class="tb-left">' + (isEmbedded() ? '<a class="tb-exit" id="exitBtn" href="https://shawncodesai.github.io/truss/site/" target="_top">Exit</a>' : "") + '<span class="tb-brand">Truss</span></div>' +
       '<button class="role-pill" id="rolePill" type="button" aria-haspopup="dialog"><span>' + esc(r.name) + '</span>' + ICONS.chevDown + '</button>' +
       '<div class="tb-right">' +
-      '<button class="tb-explore" data-act="open-explore" aria-label="Explore homes">' + ICONS.pin + '<span>Explore</span></button>' +
+      '<button class="tb-explore' + ((state.exploreOverlay || (state.role === "BUY" && state.tab === 0) || (state.role === "REA" && state.tab === 1)) ? " active" : "") + '" data-act="open-explore" aria-label="Explore homes">' + ICONS.map + '<span>Explore</span></button>' +
       '<button class="icon-btn" data-act="open-call" aria-label="Call Truss">' + ICONS.phone + '</button>' +
       '<button class="icon-btn" data-act="open-updates" aria-label="Updates">' + ICONS.bell + (state.unreadUpdates > 0 ? '<span class="badge-dot">' + state.unreadUpdates + '</span>' : "") + '</button>' +
       '<button class="icon-btn" data-act="go-tab" data-tab="4" aria-label="Profile">' + ICONS.user + '</button>' +
@@ -3413,6 +3954,8 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
         if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }
       };
     }
+    mountExploreMap();
+    bindKurl91Inputs();
     bindQxInputs();
     bindTuInputs();
     var exitBtn = document.getElementById("exitBtn");
@@ -3861,8 +4404,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       '<form class="ttc-composer" id="ttcForm" autocomplete="off">' +
       '<input class="ttc-input" id="ttcInput" type="text" placeholder="Message Truss..." aria-label="Message Truss">' +
       '<button type="button" class="ttc-icon" id="ttcMic" aria-label="Voice">' + ICON.mic + '</button>' +
-      '<button type="button" class="ttc-callpill" id="ttcCall">' + ICON.phone + '<span>Call</span></button>' +
-      '<button type="submit" class="ttc-send" id="ttcSend" aria-label="Send" hidden>' + ICON.up + '</button>' +
+      '<button type="submit" class="ttc-send empty" id="ttcSend" aria-label="Send">' + ICON.up + '</button>' +
       '</form></div></div>';
     document.body.appendChild(sheet);
 
@@ -3938,8 +4480,8 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     }
     function syncComposer() {
       var has = input.value.trim().length > 0;
-      sendBtn.hidden = !has;
-      callPill.hidden = has;
+      sendBtn.classList.toggle("empty", !has);
+      if (callPill) callPill.hidden = true;
     }
 
     function resetThread() {
@@ -4489,7 +5031,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       if (b) sendUser(b.textContent, "chat");
     });
     micBtn.onclick = startDictation;
-    callPill.onclick = startCall;
+    if (callPill) callPill.onclick = startCall;
     headCall.onclick = startCall;
     muteBtn.onclick = toggleMute;
     sheet.querySelector("#ttcEnd").onclick = endCall;
@@ -5032,7 +5574,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
     var ts = rtTechScore(t);
     return '<button type="button" class="rt-line" data-act="rt-open" data-company="' + (companyKey in RT_COMPANIES ? companyKey : "appl") + '" data-tab-rt="' + (opts.tab || "company") + '">' +
       '<span>' + esc(c.name) + ' ' + rtStars(cs.rating) + '</span><span class="rt-dot">·</span><span>Tech ' + esc(t.short) + ' ' + rtStars(ts.rating) + '</span>' +
-      '<span class="rt-more">Ratings &amp; reviews</span></button>';
+      '<span class="rt-more">Ratings & reviews</span></button>';
   }
   function qxRatingLineForQuoter() { return rtLine(rtCompanyKeyForJob(qxEnsure().quoter.job)); }
 
@@ -5115,7 +5657,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
       '<div class="card card-pad">' + c.metrics.map(function (m) { return kv(m[0], m[1] + " \u2605"); }).join("") + '</div>' +
       '<div class="sec-label"><span>Employees & technicians</span></div><div class="card">' + team + '</div>' +
       '<div class="sec-label"><span>Homeowner ratings on incoming requests</span></div><div class="card">' + incoming + '</div>' + custForm +
-      '<button class="btn btn-outline btn-full" data-act="rt-open" data-company="reyes">Open Ratings &amp; Reviews</button>';
+      '<button class="btn btn-outline btn-full" data-act="rt-open" data-company="reyes">Open Ratings & Reviews</button>';
     return propSection("pro-ratings", "Team & Individual Ratings", esc(c.name) + " " + rtStars(cs.rating) + " · " + RT_TECHS.filter(function (t) { return t.company === "reyes"; }).length + " technicians · homeowner ratings", body);
   }
 
@@ -5434,8 +5976,8 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
         '<button class="btn ' + (f.on ? "btn-outline" : "btn-black") + ' btn-sm" data-act="nr-feature-toggle" data-id="' + f.id + '">' + (f.on ? "Remove" : "Restore") + '</button></div>';
     }).join("");
     var link = nrLink("");
-    var priv = '<div class="section" id="nrPrivacy"><div class="sec-label"><span>Privacy &amp; Sharing</span></div>' +
-      '<div class="card"><div class="nr-subhead">Featured Content &amp; Recommendations</div>' + featured + '</div>' +
+    var priv = '<div class="section" id="nrPrivacy"><div class="sec-label"><span>Privacy & Sharing</span></div>' +
+      '<div class="card"><div class="nr-subhead">Featured Content & Recommendations</div>' + featured + '</div>' +
       '<div class="card card-pad nr-ref"><div class="row-main"><span class="row-title">Your recommendation link</span><span class="nr-link">' + esc(link) + '</span></div>' +
       '<div class="nr-actions"><button class="btn btn-black btn-sm" style="flex:1" data-act="nr-copy" data-url="' + esc(link) + '">Copy link</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="nr-share-ref">Share</button></div>' +
       '<div class="nr-count"><strong>' + n.refs + '</strong><span>Verified neighbor recommendations</span></div></div></div>';
@@ -5665,6 +6207,514 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
   });
 /* ===== end neighbor recommendations ===== */
 
+
+/* ===== KURL-91 Explore Map, Lists, Watch Alerts, DIY, Property Detail Sheets ===== */
+  function bindKurl91Inputs() {
+    var dIn = document.getElementById("xCalcDown");
+    var rIn = document.getElementById("xCalcRate");
+    function recalc() {
+      var hid = (dIn && dIn.dataset.calcHome) || (rIn && rIn.dataset.calcHome);
+      var h = EXPLORE_HOMES.find(function (z) { return z.id === hid; });
+      if (!h) return;
+      propListsEnsure();
+      state.calcState.downPct = Math.max(0, Math.min(80, Number(dIn ? dIn.value : 20) || 0));
+      state.calcState.rate = Math.max(1, Math.min(15, Number(rIn ? rIn.value : 6.25) || 6.25));
+      var cm = calcMonthly(h);
+      var tot = document.getElementById("xCalcTotal");
+      var br = document.getElementById("xCalcBreakdown");
+      if (tot) tot.textContent = "$" + cm.total.toLocaleString() + "/mo";
+      if (br) br.innerHTML = kv("Principal & Interest", "$" + cm.pi.toLocaleString() + "/mo") + kv("Property Tax", "$" + cm.tax.toLocaleString() + "/mo") + kv("Homeowners Insurance", "$" + cm.ins.toLocaleString() + "/mo") + kv("HOA", "$" + cm.hoa.toLocaleString() + "/mo");
+      saveState();
+    }
+    if (dIn) dIn.oninput = recalc;
+    if (rIn) rIn.oninput = recalc;
+  }
+
+  function renderKurl91Sheet(sheet) {
+    var x = px();
+    propListsEnsure();
+
+    if (sheet.type === "k91-price") {
+      var presets = [
+        { l: "Any", min: 0, max: 0 },
+        { l: "Under $500K", min: 0, max: 500000 },
+        { l: "Under $750K", min: 0, max: 750000 },
+        { l: "$500K-$1M", min: 500000, max: 1000000 },
+        { l: "$1M+", min: 1000000, max: 0 },
+        { l: "Rent under $3.5K", min: 0, max: 3500 }
+      ];
+      return {
+        title: "Price range",
+        body: '<span class="xsheet-lbl">Quick presets</span><div class="xsheet-chips">' +
+          presets.map(function (p) {
+            var on = x.minPrice === p.min && x.maxPrice === p.max;
+            return '<button class="xsheet-chip ' + (on ? "on" : "") + '" data-act="k91-set-price" data-min="' + p.min + '" data-max="' + p.max + '">' + esc(p.l) + '</button>';
+          }).join("") +
+          '</div><div class="field-row"><input class="input" id="k91MinP" type="number" placeholder="Min $" value="' + (x.minPrice || "") + '"><input class="input" id="k91MaxP" type="number" placeholder="Max $" value="' + (x.maxPrice || "") + '"></div>' +
+          '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="k91-apply-price">Apply price</button>'
+      };
+    }
+
+    if (sheet.type === "k91-beds") {
+      return {
+        title: "Beds & Baths",
+        body: '<span class="xsheet-lbl">Bedrooms</span><div class="xsheet-chips">' +
+          [0, 1, 2, 3, 4, 5].map(function (n) {
+            return '<button class="xsheet-chip ' + (x.beds === n ? "on" : "") + '" data-act="k91-set-beds" data-val="' + n + '">' + (n ? n + "+" : "Any") + '</button>';
+          }).join("") +
+          '</div><span class="xsheet-lbl">Bathrooms</span><div class="xsheet-chips">' +
+          [0, 1, 2, 3, 4].map(function (n) {
+            return '<button class="xsheet-chip ' + (x.baths === n ? "on" : "") + '" data-act="k91-set-baths" data-val="' + n + '">' + (n ? n + "+" : "Any") + '</button>';
+          }).join("") +
+          '</div><button class="btn btn-black btn-full" data-act="close-sheet">Show ' + exploreResults().length + ' homes</button>'
+      };
+    }
+
+    if (sheet.type === "k91-type") {
+      return {
+        title: "Home type",
+        body: '<div class="xsheet-chips">' +
+          HOME_TYPES.map(function (t) {
+            var on = x.homeTypes.indexOf(t) >= 0;
+            return '<button class="xsheet-chip ' + (on ? "on" : "") + '" data-act="k91-toggle-type" data-val="' + esc(t) + '">' + esc(t) + '</button>';
+          }).join("") +
+          '</div><button class="btn btn-black btn-full" data-act="close-sheet">Show ' + exploreResults().length + ' homes</button>'
+      };
+    }
+
+    if (sheet.type === "k91-more") {
+      return {
+        title: "More filters",
+        body: '<span class="xsheet-lbl">Minimum Sq Ft</span><div class="xsheet-chips">' +
+          [0, 1200, 1800, 2500, 3000].map(function (v) { return '<button class="xsheet-chip ' + (x.minSqft === v ? "on" : "") + '" data-act="k91-more-val" data-field="minSqft" data-val="' + v + '">' + (v ? v.toLocaleString() + "+" : "Any") + '</button>'; }).join("") +
+          '</div><span class="xsheet-lbl">Year built</span><div class="xsheet-chips">' +
+          [0, 2000, 2015, 2020].map(function (v) { return '<button class="xsheet-chip ' + (x.minYear === v ? "on" : "") + '" data-act="k91-more-val" data-field="minYear" data-val="' + v + '">' + (v ? v + "+" : "Any") + '</button>'; }).join("") +
+          '</div><span class="xsheet-lbl">Max HOA / mo</span><div class="xsheet-chips">' +
+          [0, 300, 500, 750].map(function (v) { return '<button class="xsheet-chip ' + (x.maxHoa === v ? "on" : "") + '" data-act="k91-more-val" data-field="maxHoa" data-val="' + v + '">' + (v ? "$" + v : "Any") + '</button>'; }).join("") +
+          '</div><span class="xsheet-lbl">Days on market</span><div class="xsheet-chips">' +
+          [0, 7, 14, 30].map(function (v) { return '<button class="xsheet-chip ' + (x.maxDom === v ? "on" : "") + '" data-act="k91-more-val" data-field="maxDom" data-val="' + v + '">' + (v ? "<= " + v + "d" : "Any") + '</button>'; }).join("") +
+          '</div><span class="xsheet-lbl">Features</span><div class="xsheet-chips">' +
+          ["Pool", "Waterfront", "Garage"].map(function (f) { return '<button class="xsheet-chip ' + (x.features.indexOf(f) >= 0 ? "on" : "") + '" data-act="k91-toggle-feat" data-val="' + f + '">' + f + '</button>'; }).join("") +
+          '</div><div class="xprev-actions" style="margin-top:8px">' +
+          '<button class="btn btn-black" data-act="close-sheet">Show ' + exploreResults().length + ' homes</button>' +
+          '<button class="btn btn-outline" data-act="k91-save-search">Save search</button>' +
+          '<button class="btn btn-outline" data-act="xfilter-reset">Reset</button></div>'
+      };
+    }
+
+    if (sheet.type === "k91-layers") {
+      var layers = [
+        { k: "default", t: "Default", s: "Clean light map matched to Truss" },
+        { k: "satellite", t: "Satellite", s: "High-resolution aerial imagery" },
+        { k: "flood", t: "Flood & Climate", s: "FEMA coastal flood zones" },
+        { k: "schools", t: "Schools", s: "Top rated Tampa Bay K-12 schools" }
+      ];
+      return {
+        title: "Map layers",
+        body: '<div class="card">' + layers.map(function (l) {
+          return '<button class="row row-click" data-act="k91-set-layer" data-val="' + l.k + '"><div class="row-main"><span class="row-title">' + l.t + '</span><span class="row-sub">' + l.s + '</span></div>' + (x.layer === l.k ? '<span class="pill pill-dark">Active</span>' : '') + '</button>';
+        }).join("") + '</div>'
+      };
+    }
+
+    if (sheet.type === "k91-save-list") {
+      var h = EXPLORE_HOMES.find(function (z) { return z.id === sheet.id; }) || EXPLORE_HOMES[0];
+      var lists = propListsEnsure();
+      return {
+        title: "Save to list",
+        body: '<div class="card card-pad" style="margin-bottom:10px"><strong>' + esc(h.addr) + '</strong><div class="row-sub">' + esc(h.price) + ' · ' + esc(h.area) + '</div></div>' +
+          '<div class="card">' + lists.map(function (pl) {
+            var has = pl.homes.indexOf(h.id) >= 0;
+            return '<button class="row row-click" data-act="k91-toggle-in-list" data-list="' + pl.id + '" data-home="' + h.id + '"><div class="row-main"><span class="row-title">' + esc(pl.name) + '</span><span class="row-sub">' + pl.homes.length + ' homes</span></div><span class="pill ' + (has ? "pill-dark" : "") + '">' + (has ? "Saved" : "Add") + '</span></button>';
+          }).join("") + '</div>' +
+          '<span class="xsheet-lbl">Optional note for this home</span>' +
+          '<div class="field-row"><input class="input" id="k91HomeNote" type="text" placeholder="e.g. Love the yard, check roof" value="' + esc((lists[0] && lists[0].notes && lists[0].notes[h.id]) || "") + '"><button class="btn btn-black btn-sm" data-act="k91-save-note" data-home="' + h.id + '">Save note</button></div>' +
+          '<button class="btn btn-outline btn-full" style="margin-top:10px" data-act="open-lists">Create or manage lists</button>'
+      };
+    }
+
+    if (sheet.type === "k91-lists") {
+      var lists2 = propListsEnsure();
+      return {
+        title: "Property lists",
+        body: '<div class="field-row" style="margin-bottom:12px"><input class="input" id="k91NewListName" type="text" placeholder="New list name (e.g. Waterfront)"><button class="btn btn-black btn-sm" data-act="k91-create-list">Create</button></div>' +
+          '<div class="card">' + lists2.map(function (pl) {
+            return '<div class="row"><div class="row-main"><span class="row-title">' + esc(pl.name) + '</span><span class="row-sub">' + pl.homes.length + (pl.homes.length === 1 ? " home" : " homes") + '</span></div>' +
+              '<div class="row-right">' +
+              '<button class="btn btn-outline btn-sm" data-act="share-list" data-id="' + pl.id + '">Share</button>' +
+              '<button class="btn btn-outline btn-sm" data-act="k91-rename-list" data-id="' + pl.id + '">Rename</button>' +
+              (lists2.length > 1 ? '<button class="btn btn-outline btn-sm" data-act="k91-del-list" data-id="' + pl.id + '">Delete</button>' : '') +
+              '</div></div>';
+          }).join("") + '</div>'
+      };
+    }
+
+    if (sheet.type === "k91-watch") {
+      var hw = EXPLORE_HOMES.find(function (z) { return z.id === sheet.id; }) || EXPLORE_HOMES[0];
+      var w = state.watchAlerts[hw.id] || {};
+      return {
+        title: "Watch alerts",
+        body: '<div class="card card-pad" style="margin-bottom:10px"><strong>' + esc(hw.addr) + '</strong><div class="row-sub">' + esc(hw.price) + ' · ' + esc(hw.area) + '</div></div>' +
+          '<div class="card">' + WATCH_ALERT_TYPES.map(function (at) {
+            var on = !!w[at.key];
+            return '<div class="row"><div class="row-main"><span class="row-title">' + at.label + '</span></div>' +
+              '<button class="toggle" role="switch" aria-checked="' + on + '" data-act="k91-toggle-watch" data-home="' + hw.id + '" data-key="' + at.key + '" aria-label="' + at.label + '"></button></div>';
+          }).join("") + '</div>'
+      };
+    }
+
+    if (sheet.type === "k91-compare") {
+      var cIds = state.compareIds || ["h1", "h4"];
+      var ha = EXPLORE_HOMES.find(function (z) { return z.id === cIds[0]; }) || EXPLORE_HOMES[0];
+      var hb = EXPLORE_HOMES.find(function (z) { return z.id === cIds[1]; }) || EXPLORE_HOMES[1];
+      var cma = calcMonthly(ha), cmb = calcMonthly(hb);
+      return {
+        title: "Compare homes",
+        body: '<table class="xcompare-tbl">' +
+          '<tr><th>Home</th><td>' + esc(ha.addr) + '</td><td>' + esc(hb.addr) + '</td></tr>' +
+          '<tr><th>Price</th><td>' + esc(ha.price) + '</td><td>' + esc(hb.price) + '</td></tr>' +
+          '<tr><th>Est. Monthly</th><td>$' + cma.total.toLocaleString() + '/mo</td><td>$' + cmb.total.toLocaleString() + '/mo</td></tr>' +
+          '<tr><th>Layout</th><td>' + ha.beds + 'bd / ' + ha.baths + 'ba</td><td>' + hb.beds + 'bd / ' + hb.baths + 'ba</td></tr>' +
+          '<tr><th>Sq Ft</th><td>' + ha.sqft.toLocaleString() + '</td><td>' + hb.sqft.toLocaleString() + '</td></tr>' +
+          '<tr><th>Year Built</th><td>' + (ha.yearBuilt || "Lot") + '</td><td>' + (hb.yearBuilt || "Lot") + '</td></tr>' +
+          '<tr><th>HOA</th><td>' + (ha.hoa ? "$" + ha.hoa + "/mo" : "None") + '</td><td>' + (hb.hoa ? "$" + hb.hoa + "/mo" : "None") + '</td></tr>' +
+          '<tr><th>Flood Zone</th><td>' + esc(ha.flood) + '</td><td>' + esc(hb.flood) + '</td></tr>' +
+          '<tr><th>Walk Score</th><td>' + ha.walk + '</td><td>' + hb.walk + '</td></tr>' +
+          '</table>' +
+          '<button class="btn btn-outline btn-full" style="margin-top:12px" data-act="k91-swap-compare">Swap second home</button>'
+      };
+    }
+
+    if (sheet.type === "k91-receipt") {
+      return {
+        title: "Verified service receipt",
+        body: '<div class="card card-pad" style="margin-bottom:10px">' +
+          kv("Service", sheet.title || "Fall coil cleaning & check") +
+          kv("Date", sheet.date || "Oct 2025") +
+          kv("Verified Pro", (sheet.pro || "Dana HVAC") + " · Lic #CAC1819402") +
+          kv("Total Paid", sheet.cost || "$129") +
+          kv("Itemized", "Diagnostic & coil wash $99 · Capacitor & consumables $30") +
+          kv("Tech Notes", "Subcooling verified at 10F. Drain line flushed. MERV 13 filter inspected.") +
+          kv("Workmanship Warranty", "12 months parts & labor (Active)") +
+          kv("Linked System", "HVAC · Carrier Infinity 2021") +
+          '</div>' +
+          '<div class="photo-banner" style="height:120px;margin-bottom:12px;' + photoBg("p-ac_crew") + '"><p class="pb-sub">Verified technician completion photo</p></div>' +
+          '<div class="xprev-actions">' +
+          '<button class="btn btn-black" data-act="k91-rebook-pro" data-pro="' + esc(sheet.pro || "Dana HVAC") + '">Rebook ' + esc(sheet.pro || "pro") + '</button>' +
+          '<button class="btn btn-outline" data-act="k91-share-receipt">Share / Download PDF</button>' +
+          '</div>'
+      };
+    }
+
+    if (sheet.type === "k91-permit") {
+      var p = PROP_PERMITS[sheet.idx] || PROP_PERMITS[0];
+      return {
+        title: "Permit & inspection record",
+        body: '<div class="card card-pad" style="margin-bottom:12px">' +
+          kv("Permit", p.title) +
+          kv("Number", p.no) +
+          kv("Jurisdiction", p.by || "City of Tampa") +
+          kv("Status", p.status) +
+          kv("Filed / Issued / Finaled", p.date + " · Final inspection signed off") +
+          kv("Contractor", p.title.indexOf("Roof") >= 0 ? "Gulf Coast Roofing · #CCC1331088" : "Dana HVAC · #CAC1819402") +
+          kv("Scope of Work", p.title + " completed to Florida Building Code 8th Ed.") +
+          kv("Sign-offs", "Dry-in Passed · Rough-in Passed · Final Passed") +
+          '</div>' +
+          '<button class="btn btn-black btn-full" data-act="k91-share-permit" data-no="' + esc(p.no) + '">Share / Export permit</button>'
+      };
+    }
+
+    if (sheet.type === "k91-diy") {
+      var hq = state.homeQueue.find(function (i) { return i.id === sheet.id; }) || state.homeQueue[2] || state.homeQueue[0];
+      var spec = hq.diySpec || "MERV 13 · 20x25x1 (Carrier 3-Ton AC)";
+      var amz = hq.amazonUrl || "https://www.amazon.com/s?k=MERV+13+20x25x1+air+filter";
+      var hd = hq.homeDepotUrl || "https://www.homedepot.com/s/MERV%2013%2020x25x1%20air%20filter";
+      return {
+        title: "DIY · " + hq.title.replace(/.$/, ""),
+        body: '<div class="card card-pad" style="margin-bottom:12px">' +
+          kv("Matched Part Spec", spec) +
+          kv("Property", "4821 Bayshore Blvd · 33629") +
+          kv("Est. DIY Cost", "$24 · 5 minutes") +
+          '</div>' +
+          '<span class="xsheet-lbl">Order exact fit</span>' +
+          '<div class="xprev-actions" style="margin-bottom:14px">' +
+          '<a class="btn btn-black" href="' + amz + '" target="_blank" rel="noopener">Order on Amazon</a>' +
+          '<a class="btn btn-outline" href="' + hd + '" target="_blank" rel="noopener">Order on Home Depot</a>' +
+          '</div>' +
+          '<span class="xsheet-lbl">3-step swap checklist</span>' +
+          '<ol class="xstep-list" style="margin-bottom:14px">' +
+          '<li><span class="xstep-num">1</span><span>Turn thermostat fan to Off before opening the return grille.</span></li>' +
+          '<li><span class="xstep-num">2</span><span>Slide out the old filter and check airflow arrow direction toward the air handler.</span></li>' +
+          '<li><span class="xstep-num">3</span><span>Insert new MERV 13 (20x25x1), latch grille, and turn thermostat back to Auto.</span></li>' +
+          '</ol>' +
+          '<button class="btn btn-black btn-full" data-act="k91-diy-done" data-id="' + hq.id + '">Mark replaced (log to Home Record)</button>'
+      };
+    }
+
+    if (sheet.type === "k91-home-photo") {
+      var opts = [
+        { id: "p-ext", label: "4821 Bayshore Exterior (Current)" },
+        { id: "p-florida", label: "Front Elevation · Sunny" },
+        { id: "p-oak", label: "Driveway & Oak Canopy" },
+        { id: "p-aerial", label: "Aerial Lot View" }
+      ];
+      return {
+        title: "Update property photo",
+        body: '<div class="card">' + opts.map(function (o) {
+          return '<button class="row row-click" data-act="k91-set-home-photo" data-photo="' + o.id + '"><div class="xlist-photo" style="' + photoBg(o.id) + '"></div><div class="row-main"><span class="row-title">' + o.label + '</span></div>' + (getHomePhoto() === o.id ? '<span class="pill pill-dark">Active</span>' : '') + '</button>';
+        }).join("") + '</div>'
+      };
+    }
+    return null;
+  }
+
+  var k91OrigSheet = renderSheet;
+  renderSheet = function () {
+    if (activeSheet && String(activeSheet.type).indexOf("k91-") === 0) {
+      var s = renderKurl91Sheet(activeSheet);
+      if (!s) return "";
+      return '<div class="sheet-backdrop" data-act="close-sheet"><div class="sheet-panel">' +
+        '<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">' + esc(s.title) + '</h2><button class="sheet-close" data-act="close-sheet" aria-label="Close">×</button></div>' +
+        s.body + '</div></div>';
+    }
+    return k91OrigSheet();
+  };
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.dataset.act;
+    var x = px();
+    propListsEnsure();
+
+    if (act === "xfilter") {
+      var k = el.dataset.key;
+      if (k === "sale" || k === "rent" || k === "sold" || k === "offmarket") { x[k] = !x[k]; }
+      else if (k === "verified") { x.verified = !x.verified; }
+      else return;
+      e.stopPropagation();
+      x.sel = null; saveState(); render(); return;
+    }
+    if (act === "xfilter-sheet") {
+      e.stopPropagation();
+      activeSheet = { type: "k91-" + el.dataset.key };
+      render(); return;
+    }
+    if (act === "xfilter-reset") {
+      e.stopPropagation();
+      x.q = ""; x.sale = false; x.rent = false; x.sold = false; x.offmarket = false;
+      x.verified = false; x.minPrice = 0; x.maxPrice = 0; x.beds = 0; x.baths = 0;
+      x.homeTypes = []; x.minSqft = 0; x.minLot = 0; x.minYear = 0; x.maxHoa = 0; x.maxDom = 0;
+      x.features = []; x.areaBounds = null; x.mapMoved = false; x.sel = null;
+      activeSheet = null; saveState(); render(); showToast("Filters reset"); return;
+    }
+    if (act === "xmap-zoom-in") {
+      e.stopPropagation();
+      if (_xLeaflet) { _xLeaflet.zoomIn(); }
+      else { x.mapZoom = Math.min(18, (x.mapZoom || 11) + 1); render(); }
+      return;
+    }
+    if (act === "xmap-zoom-out") {
+      e.stopPropagation();
+      if (_xLeaflet) { _xLeaflet.zoomOut(); }
+      else { x.mapZoom = Math.max(9, (x.mapZoom || 11) - 1); render(); }
+      return;
+    }
+    if (act === "xmap-recenter") {
+      e.stopPropagation();
+      x.mapCenter = [27.915, -82.515]; x.mapZoom = 11; x.areaBounds = null; x.mapMoved = false;
+      saveState();
+      if (_xLeaflet) _xLeaflet.setView(x.mapCenter, x.mapZoom, { animate: true });
+      else render();
+      return;
+    }
+    if (act === "xmap-search-area") {
+      e.stopPropagation();
+      if (_xLeaflet) {
+        var b = _xLeaflet.getBounds();
+        x.areaBounds = { s: b.getSouth(), n: b.getNorth(), w: b.getWest(), e: b.getEast() };
+        x.mapMoved = false; saveState(); render(); showToast("Filtered to map area");
+      }
+      return;
+    }
+    if (act === "xmap-clear-area") {
+      e.stopPropagation();
+      x.areaBounds = null; x.mapMoved = false; saveState(); render(); return;
+    }
+    if (act === "k91-set-price") {
+      e.stopPropagation();
+      x.minPrice = Number(el.dataset.min) || 0; x.maxPrice = Number(el.dataset.max) || 0;
+      activeSheet = null; saveState(); render(); return;
+    }
+    if (act === "k91-apply-price") {
+      e.stopPropagation();
+      var mi = document.getElementById("k91MinP"), ma = document.getElementById("k91MaxP");
+      x.minPrice = Number(mi && mi.value) || 0; x.maxPrice = Number(ma && ma.value) || 0;
+      activeSheet = null; saveState(); render(); return;
+    }
+    if (act === "k91-set-beds") { e.stopPropagation(); x.beds = Number(el.dataset.val) || 0; saveState(); render(); return; }
+    if (act === "k91-set-baths") { e.stopPropagation(); x.baths = Number(el.dataset.val) || 0; saveState(); render(); return; }
+    if (act === "k91-toggle-type") {
+      e.stopPropagation();
+      var tv = el.dataset.val, ti = x.homeTypes.indexOf(tv);
+      if (ti >= 0) x.homeTypes.splice(ti, 1); else x.homeTypes.push(tv);
+      saveState(); render(); return;
+    }
+    if (act === "k91-more-val") {
+      e.stopPropagation();
+      x[el.dataset.field] = Number(el.dataset.val) || 0; saveState(); render(); return;
+    }
+    if (act === "k91-toggle-feat") {
+      e.stopPropagation();
+      var fv = el.dataset.val, fi = x.features.indexOf(fv);
+      if (fi >= 0) x.features.splice(fi, 1); else x.features.push(fv);
+      saveState(); render(); return;
+    }
+    if (act === "k91-save-search") {
+      e.stopPropagation();
+      x.savedSearches.push({ at: "Today", count: exploreResults().length });
+      activeSheet = null; saveState(); render(); showToast("Search saved · Alerts enabled"); return;
+    }
+    if (act === "k91-set-layer") {
+      e.stopPropagation();
+      x.layer = el.dataset.val; activeSheet = null; saveState(); render(); return;
+    }
+    if (act === "open-save-list") {
+      e.stopPropagation();
+      activeSheet = { type: "k91-save-list", id: el.dataset.id }; render(); return;
+    }
+    if (act === "open-lists") {
+      e.stopPropagation();
+      activeSheet = { type: "k91-lists" }; render(); return;
+    }
+    if (act === "k91-toggle-in-list") {
+      e.stopPropagation();
+      var pl = state.propLists.find(function (l) { return l.id === el.dataset.list; });
+      if (pl) {
+        var hi = pl.homes.indexOf(el.dataset.home);
+        if (hi >= 0) pl.homes.splice(hi, 1); else pl.homes.push(el.dataset.home);
+        if (hi < 0 && x.saved.indexOf(el.dataset.home) < 0) x.saved.push(el.dataset.home);
+        saveState(); render(); showToast(hi >= 0 ? "Removed from " + pl.name : "Saved to " + pl.name);
+      }
+      return;
+    }
+    if (act === "k91-save-note") {
+      e.stopPropagation();
+      var ni = document.getElementById("k91HomeNote");
+      if (state.propLists[0]) {
+        state.propLists[0].notes = state.propLists[0].notes || {};
+        state.propLists[0].notes[el.dataset.home] = ni ? ni.value.trim() : "";
+      }
+      saveState(); showToast("Note saved"); return;
+    }
+    if (act === "k91-create-list") {
+      e.stopPropagation();
+      var li = document.getElementById("k91NewListName");
+      var nm = li && li.value.trim();
+      if (!nm) return;
+      state.propLists.push({ id: "pl-" + Date.now(), name: nm, homes: [], notes: {} });
+      saveState(); render(); showToast("Created list · " + nm); return;
+    }
+    if (act === "k91-rename-list") {
+      e.stopPropagation();
+      var lr = state.propLists.find(function (l) { return l.id === el.dataset.id; });
+      if (lr) {
+        var nn = window.prompt("Rename list:", lr.name);
+        if (nn && nn.trim()) { lr.name = nn.trim(); saveState(); render(); showToast("List renamed"); }
+      }
+      return;
+    }
+    if (act === "k91-del-list") {
+      e.stopPropagation();
+      state.propLists = state.propLists.filter(function (l) { return l.id !== el.dataset.id; });
+      saveState(); render(); showToast("List deleted"); return;
+    }
+    if (act === "share-list") {
+      e.stopPropagation();
+      var ls = state.propLists.find(function (l) { return l.id === el.dataset.id; });
+      var url = "https://shawncodesai.github.io/truss/investors/assets/truss-app.html#list=" + (ls ? ls.id : "fav");
+      if (navigator.clipboard && navigator.clipboard.writeText) { try { navigator.clipboard.writeText(url); } catch (err) {} }
+      showToast("Shareable list link copied"); return;
+    }
+    if (act === "share-home") {
+      e.stopPropagation();
+      var hs = EXPLORE_HOMES.find(function (z) { return z.id === el.dataset.id; });
+      var hurl = "https://shawncodesai.github.io/truss/investors/assets/truss-app.html#home=" + (hs ? hs.id : "h1");
+      if (navigator.clipboard && navigator.clipboard.writeText) { try { navigator.clipboard.writeText(hurl); } catch (err) {} }
+      showToast("Link copied · " + (hs ? hs.addr : "Home")); return;
+    }
+    if (act === "open-watch-alerts") {
+      e.stopPropagation();
+      activeSheet = { type: "k91-watch", id: el.dataset.id }; render(); return;
+    }
+    if (act === "k91-toggle-watch") {
+      e.stopPropagation();
+      state.watchAlerts[el.dataset.home] = state.watchAlerts[el.dataset.home] || {};
+      state.watchAlerts[el.dataset.home][el.dataset.key] = !state.watchAlerts[el.dataset.home][el.dataset.key];
+      saveState(); render(); return;
+    }
+    if (act === "open-compare") {
+      e.stopPropagation();
+      if (el.dataset.id) {
+        var other = EXPLORE_HOMES.find(function (z) { return z.id !== el.dataset.id; });
+        state.compareIds = [el.dataset.id, other ? other.id : "h4"];
+      }
+      activeSheet = { type: "k91-compare" }; render(); return;
+    }
+    if (act === "k91-swap-compare") {
+      e.stopPropagation();
+      var idx = EXPLORE_HOMES.findIndex(function (z) { return z.id === state.compareIds[1]; });
+      var next = EXPLORE_HOMES[(idx + 1) % EXPLORE_HOMES.length];
+      if (next.id === state.compareIds[0]) next = EXPLORE_HOMES[(idx + 2) % EXPLORE_HOMES.length];
+      state.compareIds[1] = next.id;
+      saveState(); render(); return;
+    }
+    if (act === "open-receipt-detail") {
+      e.stopPropagation();
+      activeSheet = { type: "k91-receipt", title: el.dataset.title, date: el.dataset.date, pro: el.dataset.pro, cost: el.dataset.cost };
+      render(); return;
+    }
+    if (act === "open-permit-detail") {
+      e.stopPropagation();
+      activeSheet = { type: "k91-permit", idx: Number(el.dataset.idx) || 0 };
+      render(); return;
+    }
+    if (act === "k91-rebook-pro") {
+      e.stopPropagation();
+      activeSheet = null; render(); showToast("Rebook request sent to " + (el.dataset.pro || "pro")); return;
+    }
+    if (act === "k91-share-receipt") { e.stopPropagation(); showToast("Verified receipt PDF ready"); return; }
+    if (act === "k91-share-permit") { e.stopPropagation(); showToast("Permit " + (el.dataset.no || "") + " exported"); return; }
+    if (act === "open-diy") {
+      e.stopPropagation();
+      activeSheet = { type: "k91-diy", id: el.dataset.id }; render(); return;
+    }
+    if (act === "k91-diy-done") {
+      e.stopPropagation();
+      var hq = state.homeQueue.find(function (i) { return i.id === el.dataset.id; });
+      if (hq) {
+        hq.status = "done";
+        state.pastRecords = state.pastRecords || [];
+        state.pastRecords.unshift({ date: "Dec 2026", title: "DIY · " + hq.title.replace(/.$/, ""), pro: "Homeowner DIY", cost: hq.price || "$24" });
+      }
+      activeSheet = null; saveState(); render(); showToast("Logged DIY replacement to Home Record"); return;
+    }
+    if (act === "hq-jump") {
+      e.stopPropagation();
+      state.hqIdx = Number(el.dataset.idx) || 0; saveState(); render(); return;
+    }
+    if (act === "open-home-photo") {
+      e.stopPropagation();
+      activeSheet = { type: "k91-home-photo" }; render(); return;
+    }
+    if (act === "k91-set-home-photo") {
+      e.stopPropagation();
+      state.homePhoto = el.dataset.photo || "p-ext";
+      activeSheet = null; saveState(); render(); showToast("Property photo updated"); return;
+    }
+  }, true);
+/* ===== end KURL-91 ===== */
+
   initTalkToTruss();
   tuBoot();
   render();
@@ -5673,3 +6723,4 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 </script>
 </body>
 </html>
+
