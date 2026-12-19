@@ -1199,6 +1199,36 @@ select.input{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .rt-star.on { color: #263849; }
 .ttc-composer:focus-within { border-color: #263849; }
 :focus-visible { outline: 2px solid #263849; outline-offset: 2px; }
+
+/* === DIY & GRANT OUTCOMES (White Dove & Hale Navy) === */
+.diy-quick-strip{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.diy-quick-strip::-webkit-scrollbar{display:none}
+.diy-qbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--r-pill);border:1px solid var(--line);background:#ffffff;color:#18222c;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.diy-qbtn:hover{border-color:#263849;background:#f1efe9}
+.diy-qbtn.primary{background:#263849;color:#f8f7f3;border-color:#263849}
+.diy-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.diy-stat-box{background:#ffffff;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px}
+.diy-stat-k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);display:block;margin-bottom:3px}
+.diy-stat-v{font-size:13.5px;font-weight:600;color:#18222c;display:block;line-height:1.35}
+.diy-select{width:100%;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:#ffffff;color:var(--ink);font-family:inherit;font-size:14px}
+.diy-prog{background:#ffffff;border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px;display:flex;flex-direction:column;gap:7px}
+.diy-prog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.diy-prog-title{font-size:14.5px;font-weight:600;color:#18222c;line-height:1.3}
+.diy-prog-meta{font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.diy-prog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.diy-check-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line);cursor:pointer;background:#ffffff;width:100%;border-left:0;border-right:0;border-top:0;text-align:left;font-family:inherit;font-size:13.5px;color:#18222c}
+.diy-check-row:last-child{border-bottom:none}
+.diy-check-box{width:18px;height:18px;border-radius:5px;border:1.5px solid #263849;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#f8f7f3;background:#ffffff;flex:0 0 18px}
+.diy-check-box.on{background:#263849}
+.diy-fine{font-size:11.5px;color:var(--ink-2);line-height:1.4}
+.habit-strip{padding:14px 16px 96px;background:var(--bg)}
+.habit-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.habit-card{background:#ffffff;border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+.habit-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.habit-title{font-size:14.5px;font-weight:600;color:#18222c}
+.habit-sub{font-size:12.5px;color:var(--ink-2);line-height:1.38}
+.habit-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+
 </style>
 
 <style id="nr-css">
@@ -1465,7 +1495,11 @@ a.btn { text-decoration: none; }
       proReadyJobs: [
         { id: "pj1", time: "9:00 AM", zip: "33629", title: "AC Diagnostic & Capacitor", customer: "Bayshore Blvd", pay: 285, flatFee: 24.31 },
         { id: "pj2", time: "1:30 PM", zip: "33606", title: "Coil Cleaning & Tune-Up", customer: "Hyde Park", pay: 240, flatFee: 24.31 },
-        { id: "pj3", time: "3:30 PM", zip: "33576", title: "Smart Thermostat Swap", customer: "Wesley Chapel", pay: 195, flatFee: 24.31 }
+        { id: "pj3", time: "3:30 PM", zip: "33576", title: "Smart Thermostat Swap", customer: "Wesley Chapel", pay: 195, flatFee: 24.31 },
+        { id: "pjg1", time: "Flex Window", zip: "33756", title: "Impact Windows & Doors", customer: "Clearwater (Pinellas)", pay: 12400, flatFee: 0, grant: true, fundingSource: "My Safe FL Home", trade: "Windows/Doors" },
+        { id: "pjg2", time: "Flex Window", zip: "33705", title: "Full Roof Replacement", customer: "St. Petersburg (Pinellas)", pay: 18900, flatFee: 0, grant: true, fundingSource: "Pinellas SHIP", trade: "Roofing" },
+        { id: "pjg3", time: "Flex Window", zip: "33610", title: "3.5-Ton HVAC System Swap", customer: "Tampa (Hillsborough)", pay: 9600, flatFee: 0, grant: true, fundingSource: "Hillsborough SHIP", trade: "HVAC" },
+        { id: "pjg4", time: "Flex Window", zip: "33604", title: "200A Electrical Panel Upgrade", customer: "Tampa (Hillsborough)", pay: 4200, flatFee: 0, grant: true, fundingSource: "Tampa CDBG / SHIP", trade: "Electrical" }
       ],
       proJobs: [
         { id: "pb0", time: "7:30 AM", zip: "33609", title: "Air Handler Drain Flush", customer: "Palma Ceia", pay: 165, flatFee: 24.31, status: "Scheduled" }
@@ -2736,7 +2770,7 @@ a.btn { text-decoration: none; }
         '<div class="hero-actions">' +
         '<button class="btn btn-white" data-act="open-care-plan">Care plan & autopilot</button>' +
         '<button class="btn btn-ghost-dark" data-act="go-tab" data-tab="1">Property Record</button>' +
-        '</div></div></div>';
+        '</div></div></div>' + renderDiyHomeStrip();
     }
     var curIdx = Math.min(state.hqIdx || 0, pending.length - 1);
     var cur = pending[curIdx];
@@ -2757,7 +2791,7 @@ a.btn { text-decoration: none; }
       '<h1 class="hero-h1">' + esc(cur.title) + '</h1>' +
       '<p class="hero-sub">' + esc(cur.sub) + '</p>' +
       '<div class="hero-meta">' + chips + '</div>' +
-      '<div class="hero-actions">' + actions + '</div></div></div>';
+      '<div class="hero-actions">' + actions + '</div></div></div>' + renderDiyHomeStrip();
   }
 
   var PROP_SYSTEMS = [
@@ -3470,11 +3504,17 @@ a.btn { text-decoration: none; }
     return '<div class="page">' +
       '<div class="truss-askbar"><button type="button" class="truss-askbar-main" data-act="open-talk">Tell Truss what you need...</button><button type="button" class="truss-askbar-ico" data-act="open-talk" aria-label="Voice">' + ICONS.mic + '</button><button type="button" class="truss-askbar-ico dark" data-act="open-call" aria-label="Call Truss">' + ICONS.phone + '</button></div>' +
       '<div class="page-head"><span class="page-kicker">Get it done</span><h1 class="page-h1">Price it or fix it.</h1></div>' +
+      '<div class="chip-row" style="margin-bottom:14px">' +
+      '<button class="diy-qbtn primary" data-act="diy-open-rescue">Finish or Fix My DIY</button>' +
+      '<button class="diy-qbtn" data-act="diy-open-permit">Pre-Project Permit Check</button>' +
+      '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants & Aid</button>' +
+      '</div>' + '' +
       '<div class="section"><div class="sec-label"><span>Quote Check</span><span>Tampa Bay 33629</span></div>' +
       '<div class="card card-pad"><div class="chip-row">' + presetBtns + '</div>' +
       '<div class="field-row"><input class="input" id="qTrade" type="text" value="' + esc(q.trade) + '" placeholder="Trade or job" aria-label="Trade"><input class="input" id="qAmount" type="number" value="' + esc(q.amount) + '" placeholder="Quote $" aria-label="Amount" style="max-width:130px"></div>' +
       '<div class="card card-subtle card-pad" style="gap:6px"><div style="display:flex;align-items:center;justify-content:space-between"><strong style="font-size:15px">' + esc(q.trade || "Custom job") + '</strong><span class="pill ' + (qEval.isHigh ? "pill-danger" : "pill-dark") + '">' + esc(qEval.verdict) + '</span></div><span class="row-sub">' + esc(qEval.detail) + '</span></div>' +
       '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-scope" data-id="hvac">Scope Card</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-why-range" data-trade="' + esc(q.trade) + '" data-range="' + esc(qEval.detail) + '">Why this range</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="qx-open-quoter">Instant Local Price Check</button></div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn btn-outline btn-sm btn-full" data-act="diy-open-grants">Check if grants cover this</button></div>' +
       '<button class="btn btn-black btn-full" data-act="request-3-quotes">Get 3 verified quotes</button><p class="trust-line">Your phone number is never sold.</p>' + rtLine("hvac") + '</div></div>' +
       '<div class="section"><div class="sec-label"><span>Snap a photo</span><span>Instant triage</span></div>' +
       '<div class="card card-pad"><div class="sample-grid">' + sampleBtns + '</div>' +
@@ -3567,10 +3607,22 @@ a.btn { text-decoration: none; }
   }
 
   function renderProReady() {
-    var rows = state.proReadyJobs.length === 0 ? '<div class="row"><span class="row-sub">All Tuesday Ready Jobs claimed.</span></div>' : state.proReadyJobs.map(function (j) {
-      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(j.time) + ' · ' + esc(j.title) + '</span><span class="row-sub">' + esc(j.customer) + ' (' + esc(j.zip) + ') · $' + j.pay + ' payout · $' + j.flatFee.toFixed(2) + ' fee on completion</span></div><button class="btn btn-black btn-sm" data-act="claim-pro-job" data-id="' + j.id + '">Take job</button></div>';
+    var d = diyEnsure();
+    var mode = d.proFilter || "all";
+    var grantCount = state.proReadyJobs.filter(function (j) { return !!j.grant; }).length;
+    var list = mode === "grant" ? state.proReadyJobs.filter(function (j) { return !!j.grant; }) : state.proReadyJobs;
+    var filterBar = '<div class="chip-row" style="margin-bottom:12px">' +
+      '<button class="chip ' + (mode === "all" ? "on" : "") + '" data-act="diy-pro-filter" data-mode="all">All Ready Jobs (' + state.proReadyJobs.length + ')</button>' +
+      '<button class="chip ' + (mode === "grant" ? "on" : "") + '" data-act="diy-pro-filter" data-mode="grant">Grant-Funded Jobs (' + grantCount + ')</button>' +
+      '</div>';
+    var rows = list.length === 0 ? '<div class="row"><span class="row-sub">All Ready Jobs in this view claimed.</span></div>' : list.map(function (j) {
+      var badge = j.grant ? ' <span class="pill pill-dark">' + esc(j.fundingSource) + '</span>' : '';
+      var sub = j.grant
+        ? esc(j.customer) + ' (' + esc(j.zip) + ') · $' + j.pay.toLocaleString() + ' payout · DBPR license required · $0 extra CAC'
+        : esc(j.customer) + ' (' + esc(j.zip) + ') · $' + j.pay.toLocaleString() + ' payout · $' + j.flatFee.toFixed(2) + ' fee on completion';
+      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(j.time) + ' · ' + esc(j.title) + badge + '</span><span class="row-sub">' + sub + '</span></div><button class="btn btn-black btn-sm" data-act="claim-pro-job" data-id="' + j.id + '">' + (j.grant ? 'Bid / Take' : 'Take job') + '</button></div>';
     }).join("");
-    return '<div class="page"><div class="page-head"><span class="page-kicker">Ready jobs</span><h1 class="page-h1">Pre-priced. Zero lead fees.</h1></div><div class="card">' + rows + '</div></div>';
+    return '<div class="page"><div class="page-head"><span class="page-kicker">Ready jobs</span><h1 class="page-h1">Pre-priced. Zero lead fees.</h1></div>' + filterBar + '<div class="card">' + rows + '</div></div>';
   }
 
   function renderProBusiness() {
@@ -4440,7 +4492,7 @@ a.btn { text-decoration: none; }
     }
     function roleChips() {
       var r = state.role;
-      if (r === "HOME") return ["Book my AC tune-up", "Check my $11,400 quote", "My faucet is leaking"];
+      if (r === "HOME") return ["Finish or fix my DIY", "Check if I need a permit", "Check repair grants", "Book my AC tune-up"];
       if (r === "RENT") return ["My faucet is leaking", "What's the status of my request?", "How does Truss work?"];
       if (r === "PRO") return ["Take the 9 AM job", "What Ready Jobs are open?", "How do flat fees work?"];
       if (r === "PM") return ["Which tickets are open?", "How does dispatch work?", "How does Truss work?"];
@@ -4719,6 +4771,24 @@ a.btn { text-decoration: none; }
       }
       if ((r === "HOME" || r === "RENT") && !asking && /leak|dripping|blowing warm|not cooling|broken|clog|jammed|\breport\b|\bfix\b/.test(t) && !/how do i|how to/.test(t)) return doReport(t);
       if ((r === "HOAB" || r === "LORD" || r === "PM") && !asking && /\b(approve|issue|dispatch|send)\b/.test(t)) return doApproveNext();
+      if (/diy|rescue|stalled|redo|botched|finish.*project|fix.*diy/.test(t)) {
+        activeSheet = { type: "diy-rescue" };
+        closeTalk();
+        render();
+        return { text: "Opened Finish or Fix My DIY. Pick your trade and state to match a licensed local rescue pro." };
+      }
+      if (/permit|owner-builder|penalty|clearwater|sarasota|after-the-fact/.test(t)) {
+        activeSheet = { type: "diy-permit" };
+        closeTalk();
+        render();
+        return { text: "Opened the Free Pre-Project Permit Check. Select your county or city and project type." };
+      }
+      if (/grant|ship|charity|afford|assistance|aid|my safe florida/.test(t)) {
+        activeSheet = { type: "diy-grants" };
+        closeTalk();
+        render();
+        return { text: "Opened the Repair Grants & Aid Router. Select your county, household size, and income band." };
+      }
       if (/redesign|space designer|360|kitchen|living room/.test(t)) {
         return {
           text: "I opened the AI Space Designer for 4821 Bayshore Blvd. Toggle Before/After, pick a style, pan 360, and price the scope.",
@@ -6714,6 +6784,502 @@ a.btn { text-decoration: none; }
     }
   }, true);
 /* ===== end KURL-91 ===== */
+
+
+/* === DIY, PERMIT, HABIT LOOP & GRANT ROUTER MODULE === */
+var DIY_RESCUE_TRADES = [
+  { id: "Drywall", pct: "55%", pro: "Bayshore Drywall & Patch", lic: "FL DBPR #CGC1529841", range: "$280 - $540", eta: "Tomorrow 9-11 AM" },
+  { id: "Plumbing", pct: "51%", pro: "Bay Plumbing Co.", lic: "FL DBPR #CFC1431180", range: "$220 - $480", eta: "Today 3-5 PM" },
+  { id: "Electrical", pct: "51%", pro: "Suncoast Electric", lic: "FL DBPR #EC13009412", range: "$240 - $590", eta: "Tomorrow 8-10 AM" },
+  { id: "Flooring", pct: "48%", pro: "Pinellas Floor Craft", lic: "FL DBPR #SCC13115602", range: "$360 - $820", eta: "Thu 10 AM-12 PM" },
+  { id: "Other", pct: "All trades", pro: "Harbor Licensed Trades", lic: "FL DBPR #CBC1264019", range: "$190 - $420", eta: "Tomorrow 1-3 PM" }
+];
+var DIY_RESCUE_STATES = ["Stalled mid-project", "Needs redo / fix", "Hit a permit wall"];
+
+var DIY_PERMIT_JURISDICTIONS = [
+  { id: "Hillsborough County", penalty: "2x normal permit fee", detail: "Stop-work order; mandatory inspection or tear-out if concealed; owner-builder affidavit required.", ref: "Hillsborough County Building Services / FBC 8th Ed." },
+  { id: "Pinellas County", penalty: "2x normal permit fee (10x repeat)", detail: "Repeat after-the-fact permit to same contractor within 12 months escalates to 10x normal fee.", ref: "Pinellas County Building Services / FBC 8th Ed." },
+  { id: "Pasco County", penalty: "2x normal permit fee + $50 fine", detail: "Repeat offense within 6 months escalates to 3x permit fee + $100 fine.", ref: "Pasco County Building Construction Services / FBC 8th Ed." },
+  { id: "Manatee County", penalty: "2x normal permit fee", detail: "Stop-work order and code enforcement penalties if unaddressed.", ref: "Manatee County Building & Development Services / FBC 8th Ed." },
+  { id: "Sarasota County", penalty: "4x total (3x penalty + original fee)", detail: "Citations starting at $100 for first offense; escalates on repeat violations.", ref: "Sarasota County Permitting / Code Enforcement" },
+  { id: "City of Tampa", penalty: "2x normal permit fee", detail: "Potential misdemeanor charges and stop-work orders.", ref: "Tampa Code of Ordinances Sec. 5-109.4" },
+  { id: "City of St. Petersburg", penalty: "200% (2x) 1st; 300% (3x) 2nd; 400% (4x) next", detail: "Residential owner-occupants assessed 100% penalty (double total fee).", ref: "St. Petersburg Code of Ordinances Sec. 12-4" },
+  { id: "City of Clearwater", penalty: "3x normal permit fee (10x repeat)", detail: "3x permit fee on first offense; repeat after-the-fact offense escalates to 10x permit fee.", ref: "Clearwater Building Permit Fee Schedule" },
+  { id: "City of Bradenton", penalty: "2x total fee ($200 minimum)", detail: "100% penalty with a $200 minimum even on small projects under $200 valuation.", ref: "Bradenton Building & Permitting Division" },
+  { id: "City of Sarasota", penalty: "Civil citation + after-the-fact permit fee", detail: "Direct civil citations for unlicensed contracting or unpermitted work.", ref: "Sarasota Code of Ordinances Sec. 2-322" }
+];
+
+var DIY_PERMIT_PROJECTS = [
+  { id: "Water Heater", req: true, trigger: "FBC 8th Ed. Plumbing / Mechanical (tank or tankless replacement)" },
+  { id: "HVAC Swap", req: true, trigger: "FBC 8th Ed. Mechanical (condenser, air handler, or ductwork change)" },
+  { id: "Roof", req: true, trigger: "FBC 8th Ed. Building (roof replacement or structural repair >25%)" },
+  { id: "Windows/Doors", req: true, trigger: "FBC 8th Ed. Wind-Borne Debris / Impact glazing & buck attachment" },
+  { id: "Electrical Circuit/Panel", req: true, trigger: "FBC 8th Ed. / NEC (new circuits, panel upgrades, EV chargers)" },
+  { id: "Plumbing Line", req: true, trigger: "FBC 8th Ed. Plumbing (supply/drain repipe or line relocation)" },
+  { id: "Fence", req: true, trigger: "Local Zoning & FBC 8th Ed. (new fence or structural post replacement)" },
+  { id: "Deck", req: true, trigger: "FBC 8th Ed. Structural (attached decks, footings, or elevated platforms)" },
+  { id: "Flooring", req: false, trigger: "Cosmetic finish replacement (exempt when no structural subfloor alteration)" },
+  { id: "Interior Painting", req: false, trigger: "Cosmetic finish maintenance (permit not required)" },
+  { id: "Air Filter / Lawn", req: false, trigger: "Routine homeowner maintenance (permit not required)" }
+];
+
+var DIY_HABITS = [
+  {
+    id: "hab-filter",
+    title: "Air Filter (MERV 13)",
+    badge: "Due in 12 days",
+    sub: "20x25x1 Carrier 3-Ton AC · DIY $24 or pro swap",
+    pro: "Dana HVAC",
+    proPrice: "$45",
+    steps: [
+      "Turn thermostat to OFF before opening return grille",
+      "Slide out old 20x25x1 filter and check airflow arrow",
+      "Insert new MERV 13 filter with arrow pointing toward duct",
+      "Latch grille and set next 90-day reminder"
+    ]
+  },
+  {
+    id: "hab-gutter",
+    title: "Gutter Check",
+    badge: "Due in 18 days",
+    sub: "Spring rain prep · Clear downspouts & fascia seams",
+    pro: "Bayshore Exterior Care",
+    proPrice: "$115",
+    steps: [
+      "Clear leaves and oak tassels from roof valleys and troughs",
+      "Flush each downspout with a garden hose to confirm flow",
+      "Check splash blocks drain at least 4 ft away from foundation",
+      "Inspect hangers for loose spikes or sagging seams"
+    ]
+  },
+  {
+    id: "hab-roof",
+    title: "15-Year Florida Roof Clock",
+    badge: "7 of 15 yrs · 4-Pt Ready",
+    sub: "2019 GAF Shingle · 8 yrs remaining before insurer 15-yr threshold",
+    pro: "Gulf Coast Roofing",
+    proPrice: "$0 check",
+    steps: [
+      "Walk perimeter from ground and check for lifted or missing tabs",
+      "Inspect attic decking after heavy rain for damp sheathing",
+      "Confirm 2019 permit #BLD-2019-44182 is on file for 4-Point",
+      "Schedule free wind-mitigation or pre-storm check if needed"
+    ]
+  }
+];
+
+var DIY_GRANT_LOCAL = {
+  "Hillsborough County": { name: "Hillsborough County Owner-Occupied Rehab (OOR / SHIP)", benefit: "Up to $100,000 forgivable loan (up to $200K with ADU)", elig: "<=80% AMI ($58,450 1-person; $83,450 family of 4); homesteaded owner", covers: "Roofing, HVAC, plumbing, electrical, windows/doors, structural & accessibility", maxAmi: 80, url: "https://hcfl.gov/residents/property-owners-and-renters/homeowners-and-neighborhoods/get-financial-assistance-with-home-repairs/owner-occupied-rehabilitation-oor-program" },
+  "Pinellas County": { name: "Pinellas County Home Repair Loan & Independent Living (SHIP)", benefit: "Up to $75,000 forgivable / deferred loan", elig: "<=80% AMI ($58,450 single; $83,450 family of 4); home value cap $375,000", covers: "Roofing, HVAC, electrical, plumbing, hurricane hardening, ADA mods", maxAmi: 80, url: "https://pinellas.gov/programs/home-repair-loan-program/" },
+  "Pasco County": { name: "Pasco County Owner-Occupied Rehabilitation (SHIP)", benefit: "0% deferred loan (forgiven after 5 to 30 yrs)", elig: "Up to 120% AMI ($96,380 1-person; $137,640 family of 4); value cap $330,000", covers: "Code compliance, roofing, HVAC, plumbing, electrical, structural safety", maxAmi: 120, url: "https://pascocountyfl.gov/services/community_development/programs/owner_occupied_rehab.php" },
+  "Manatee County": { name: "Manatee County SHIP Owner-Occupied Rehabilitation", benefit: "Up to $100,000 forgivable deferred loan", elig: "Income-qualified Manatee County homesteaded owners (<=80% AMI priority)", covers: "Critical roof, mechanical, electrical, plumbing, and code-compliance rehab", maxAmi: 80, url: "https://www.mymanatee.org/media/docs/default-source/community-and-veterans-services-documents/community-development/ship/2024-2027-local-housing-assistance-plan.pdf" },
+  "Sarasota County": { name: "Sarasota County Owner-Occupied Rehab (HERO / SHIP)", benefit: "Up to $100,000 forgivable loan", elig: "Income-qualified Sarasota County homesteaded owners (<=80% AMI)", covers: "Roof, HVAC, electrical, plumbing, wind mitigation, accessibility", maxAmi: 80, url: "https://www.herosrq.net/ship-rehab" },
+  "City of Tampa": { name: "City of Tampa Owner-Occupied Rehab (SHIP / CDBG)", benefit: "Up to $100,000 forgivable deferred loan", elig: "City of Tampa homesteaded homeowners <=80% AMI", covers: "Roof, HVAC, electrical, plumbing, windows, structural & accessibility", maxAmi: 80, url: "https://apps.tampagov.net/DepartmentPDFs/168381/2025-2027-lhap-city-of-tampa-final-with-exhibits/index.html" },
+  "City of St. Petersburg": { name: "City of St. Petersburg Housing Rehabilitation Assistance", benefit: "Home repair loan + up to $20,000 accessibility ($5K grant / $15K loan)", elig: "Income-qualified City of St. Petersburg owner-occupants (<=80% AMI)", covers: "Critical home repairs, code remediation, ADA/accessibility modifications", maxAmi: 80, url: "https://www.stpete.org/residents/housing/homeowners/housing_rehabilitation_assistance_program.php" },
+  "City of Clearwater": { name: "City of Clearwater Housing Rehabilitation Program", benefit: "Up to $60,000 0% loan + $15,000 ADA grant", elig: "Income-qualified City of Clearwater owner-occupants (<=80% AMI)", covers: "Roofing, HVAC, electrical, plumbing, ADA accessibility", maxAmi: 80, url: "https://www.myclearwater.com/" },
+  "City of Bradenton": { name: "Manatee County / Bradenton SHIP Owner-Occupied Rehab", benefit: "Up to $100,000 forgivable deferred loan", elig: "Income-qualified homesteaded owners in Manatee County / Bradenton", covers: "Critical roof, mechanical, electrical, plumbing, and code-compliance rehab", maxAmi: 80, url: "https://www.mymanatee.org/media/docs/default-source/community-and-veterans-services-documents/community-development/ship/2024-2027-local-housing-assistance-plan.pdf" },
+  "City of Sarasota": { name: "City of Sarasota Home Repair Programs", benefit: "Up to $75,000 rehab loan (or up to $20,000 essential repairs)", elig: "Income-qualified City of Sarasota owner-occupants (<=80% AMI)", covers: "Essential roof, HVAC, plumbing, electrical repairs and full rehabilitation", maxAmi: 80, url: "https://www.sarasotafl.gov/government/office-of-housing-and-community-development/home-repair-programs" }
+};
+
+function diyEnsure() {
+  if (!state.diy) {
+    state.diy = {
+      rescueTrade: "Drywall",
+      rescueState: "Stalled mid-project",
+      rescuePhoto: "",
+      permitGeo: "City of Clearwater",
+      permitProj: "Water Heater",
+      grantGeo: "Pinellas County",
+      grantSize: "2",
+      grantBand: "80",
+      grantVet: false,
+      grantSenior: false,
+      grantRural: false,
+      proFilter: "all",
+      habitDone: {}
+    };
+  }
+  if (!state.diy.grantsSeeded) {
+    var seedGrants = [
+      { id: "pjg1", time: "Flex Window", zip: "33756", title: "Impact Windows & Doors", customer: "Clearwater (Pinellas)", pay: 12400, flatFee: 0, grant: true, fundingSource: "My Safe FL Home", trade: "Windows/Doors" },
+      { id: "pjg2", time: "Flex Window", zip: "33705", title: "Full Roof Replacement", customer: "St. Petersburg (Pinellas)", pay: 18900, flatFee: 0, grant: true, fundingSource: "Pinellas SHIP", trade: "Roofing" },
+      { id: "pjg3", time: "Flex Window", zip: "33610", title: "3.5-Ton HVAC System Swap", customer: "Tampa (Hillsborough)", pay: 9600, flatFee: 0, grant: true, fundingSource: "Hillsborough SHIP", trade: "HVAC" },
+      { id: "pjg4", time: "Flex Window", zip: "33604", title: "200A Electrical Panel Upgrade", customer: "Tampa (Hillsborough)", pay: 4200, flatFee: 0, grant: true, fundingSource: "Tampa CDBG / SHIP", trade: "Electrical" }
+    ];
+    seedGrants.forEach(function (g) {
+      var exists = state.proReadyJobs.some(function (x) { return x.id === g.id; }) || state.proJobs.some(function (x) { return x.id === g.id; });
+      if (!exists) state.proReadyJobs.push(g);
+    });
+    state.diy.grantsSeeded = true;
+  }
+  return state.diy;
+}
+
+function renderDiyHomeStrip() {
+  var d = diyEnsure();
+  var cards = DIY_HABITS.map(function (h) {
+    var logged = !!d.habitDone[h.id];
+    return '<div class="habit-card">' +
+      '<div class="habit-card-top"><span class="habit-title">' + esc(h.title) + '</span><span class="pill ' + (logged ? 'pill-dark' : '') + '">' + (logged ? 'Logged' : esc(h.badge)) + '</span></div>' +
+      '<div class="habit-sub">' + esc(h.sub) + '</div>' +
+      '<div class="habit-btns">' +
+      '<button class="btn btn-outline btn-sm" data-act="diy-open-habit" data-id="' + h.id + '">DIY Checklist</button>' +
+      '<button class="btn btn-outline btn-sm" data-act="diy-log-habit" data-id="' + h.id + '">Log to Home Record</button>' +
+      '<button class="btn btn-black btn-sm" data-act="diy-book-habit" data-id="' + h.id + '">Book Pro</button>' +
+      '</div></div>';
+  }).join("");
+
+  return '<div class="diy-quick-strip">' +
+    '<button class="diy-qbtn primary" data-act="diy-open-rescue">Finish or Fix My DIY</button>' +
+    '<button class="diy-qbtn" data-act="diy-open-permit">Pre-Project Permit Check</button>' +
+    '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants & Aid</button>' +
+    '</div>' +
+    '<div class="habit-strip"><div class="sec-label"><span>Micro-Maintenance Habit Loop</span><span>4821 Bayshore Blvd</span></div>' +
+    '<div class="habit-cards">' + cards + '</div></div>';
+}
+
+function renderDiySheet(sheet) {
+  var d = diyEnsure();
+
+  if (sheet.type === "diy-rescue") {
+    var tradeObj = DIY_RESCUE_TRADES.find(function (t) { return t.id === d.rescueTrade; }) || DIY_RESCUE_TRADES[0];
+    var tradeChips = DIY_RESCUE_TRADES.map(function (t) {
+      return '<button class="chip ' + (d.rescueTrade === t.id ? "on" : "") + '" data-act="diy-set-rescue-trade" data-val="' + esc(t.id) + '">' + esc(t.id) + ' · ' + esc(t.pct) + '</button>';
+    }).join("");
+    var stateChips = DIY_RESCUE_STATES.map(function (st) {
+      return '<button class="chip ' + (d.rescueState === st ? "on" : "") + '" data-act="diy-set-rescue-state" data-val="' + esc(st) + '">' + esc(st) + '</button>';
+    }).join("");
+    var photoPrev = d.rescuePhoto
+      ? (d.rescuePhoto === "sample"
+          ? '<div class="diy-stat-box"><span class="diy-stat-k">Photo attached</span><span class="diy-stat-v">' + esc(d.rescueTrade) + ' · ' + esc(d.rescueState) + ' (site photo ready)</span></div>'
+          : '<img src="' + d.rescuePhoto + '" alt="DIY project photo" style="width:100%;height:130px;object-fit:cover;border-radius:10px;border:1px solid var(--line)">')
+      : '';
+    return {
+      title: "Finish or Fix My DIY",
+      body: '<div class="sec-label"><span>1. Trade</span></div><div class="chip-row" style="margin-bottom:12px">' + tradeChips + '</div>' +
+        '<div class="sec-label"><span>2. Current state</span></div><div class="chip-row" style="margin-bottom:12px">' + stateChips + '</div>' +
+        '<div class="sec-label"><span>3. Photo</span></div>' +
+        '<div style="display:flex;gap:8px;margin-bottom:10px">' +
+        '<label class="btn btn-outline btn-sm" style="flex:1;text-align:center;cursor:pointer">Attach photo<input type="file" accept="image/*" id="diyRescuePhotoInput" style="display:none"></label>' +
+        '<button class="btn btn-outline btn-sm" style="flex:1" data-act="diy-rescue-sample-photo">Use sample photo</button>' +
+        '</div>' + photoPrev +
+        '<div class="sec-label" style="margin-top:12px"><span>Matched rescue-ready pro</span></div>' +
+        '<div class="card card-subtle card-pad" style="gap:6px;margin-bottom:12px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:15px">' + esc(tradeObj.pro) + '</strong><span class="pill pill-dark">' + esc(tradeObj.range) + '</span></div>' +
+        '<span class="row-sub">' + esc(tradeObj.lic) + ' · Flat-rate upfront estimate range</span>' +
+        '<span class="row-sub">Earliest arrival: <strong>' + esc(tradeObj.eta) + '</strong></span>' +
+        '</div>' +
+        '<button class="btn btn-black btn-full" data-act="diy-submit-rescue">Request Rescue Pro</button>'
+    };
+  }
+
+  if (sheet.type === "diy-permit") {
+    var geoObj = DIY_PERMIT_JURISDICTIONS.find(function (g) { return g.id === d.permitGeo; }) || DIY_PERMIT_JURISDICTIONS[0];
+    var projObj = DIY_PERMIT_PROJECTS.find(function (p) { return p.id === d.permitProj; }) || DIY_PERMIT_PROJECTS[0];
+    var geoOpts = DIY_PERMIT_JURISDICTIONS.map(function (g) {
+      return '<option value="' + esc(g.id) + '"' + (g.id === d.permitGeo ? ' selected' : '') + '>' + esc(g.id) + '</option>';
+    }).join("");
+    var projOpts = DIY_PERMIT_PROJECTS.map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (p.id === d.permitProj ? ' selected' : '') + '>' + esc(p.id) + '</option>';
+    }).join("");
+    var ownerRule = projObj.req
+      ? '<div class="diy-stat-box" style="margin-top:8px"><span class="diy-stat-k">F.S. 489.103(7) Owner-Builder Rule</span><span class="diy-stat-v">1- or 2-family personal residence only. Cannot sell or lease for 1 year. Must appear in person; cannot hire unlicensed subs.</span></div>'
+      : '';
+    var cta = projObj.req
+      ? '<button class="btn btn-black btn-full" data-act="diy-permit-book-pro">Book Licensed Pro</button>'
+      : '<button class="btn btn-black btn-full" data-act="diy-permit-log-safe">Log DIY Safe</button>';
+    return {
+      title: "Pre-Project Permit Check",
+      body: '<div class="diy-grid-2" style="margin-bottom:12px">' +
+        '<div><div class="sec-label"><span>County / City</span></div><select class="diy-select" id="diyPermitGeoSelect">' + geoOpts + '</select></div>' +
+        '<div><div class="sec-label"><span>Project Type</span></div><select class="diy-select" id="diyPermitProjSelect">' + projOpts + '</select></div>' +
+        '</div>' +
+        '<div class="card card-subtle card-pad" style="gap:8px;margin-bottom:12px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:15px">' + esc(projObj.id) + ' · ' + esc(geoObj.id) + '</strong>' +
+        '<span class="pill ' + (projObj.req ? 'pill-danger' : 'pill-dark') + '">' + (projObj.req ? 'Permit Required: YES' : 'Permit Required: NO') + '</span></div>' +
+        '<div class="diy-stat-box"><span class="diy-stat-k">Code Trigger</span><span class="diy-stat-v">' + esc(projObj.trigger) + '</span></div>' +
+        '<div class="diy-stat-box"><span class="diy-stat-k">After-the-Fact Penalty (' + esc(geoObj.id) + ')</span><span class="diy-stat-v">' + esc(geoObj.penalty) + '</span><span class="diy-fine" style="display:block;margin-top:3px">' + esc(geoObj.detail) + ' (' + esc(geoObj.ref) + ')</span></div>' +
+        ownerRule +
+        '</div>' + cta +
+        '<p class="diy-fine" style="margin-top:10px">Informational guide based on Florida Building Code 8th Ed. and local fee schedules. Confirm with your local building department.</p>'
+    };
+  }
+
+  if (sheet.type === "diy-grants") {
+    var geoOpts = Object.keys(DIY_GRANT_LOCAL).map(function (k) {
+      return '<option value="' + esc(k) + '"' + (k === d.grantGeo ? ' selected' : '') + '>' + esc(k) + '</option>';
+    }).join("");
+    var sizes = ["1", "2", "3", "4+"];
+    var bands = [
+      { id: "80", label: "<=80% AMI (e.g. <=$83.4K / 4)" },
+      { id: "120", label: "80%-120% AMI" },
+      { id: "over", label: "Over 120% AMI" }
+    ];
+    var progs = [];
+    // 1. My Safe Florida Home (all FL homesteaded owners)
+    progs.push({
+      name: "My Safe Florida Home (Wind Mitigation Grant)",
+      badge: "Up to $10,000 (2:1 match)",
+      elig: "Florida homesteaded single-family / townhouse owners; free inspection; priority for low-income & 60+.",
+      covers: "Roof-to-wall connections, secondary water barrier, impact windows & doors.",
+      url: "https://wusf.org/text/weather/2025-08-11/my-safe-florida-home-reopens-with-352m-in-funds-and-new-eligibility-requirements"
+    });
+    // 2. Local County/City SHIP
+    var local = DIY_GRANT_LOCAL[d.grantGeo];
+    if (local && (d.grantBand === "80" || (d.grantBand === "120" && local.maxAmi >= 120))) {
+      progs.push({
+        name: local.name,
+        badge: local.benefit,
+        elig: local.elig,
+        covers: local.covers,
+        url: local.url
+      });
+    }
+    // 3. VA SAH / SHA / HISA
+    if (d.grantVet) {
+      progs.push({
+        name: "VA Specially Adapted Housing (SAH / SHA / HISA)",
+        badge: "$6,800 to $126,526",
+        elig: "Veterans with qualifying service-connected (or non-service-connected for HISA) disabilities.",
+        covers: "Major structural accessibility, ramps, roll-in showers, bathroom & doorway mods.",
+        url: "https://www.federalregister.gov/documents/2025/11/18/2025-20047/loan-guaranty-assistance-to-eligible-individuals-in-acquiring-specially-adapted-housing"
+      });
+    }
+    // 4. USDA Section 504
+    if (d.grantRural || (d.grantSenior && d.grantBand === "80")) {
+      progs.push({
+        name: "USDA Section 504 Single Family Repair",
+        badge: "$10,000 grant / $40,000 1% loan",
+        elig: "Very-low-income (<50% AMI) rural owner-occupants; grants for age 62+.",
+        covers: "Health and safety hazards, roof, plumbing, electrical, HVAC, accessibility.",
+        url: "https://www.rd.usda.gov/programs-services/single-family-housing-programs/single-family-housing-repair-loans-grants"
+      });
+    }
+    // 5. Rebuilding Together Greater Florida
+    var rtgflCounties = ["Hillsborough County", "Pinellas County", "Pasco County", "City of Tampa", "City of St. Petersburg", "City of Clearwater"];
+    if (rtgflCounties.indexOf(d.grantGeo) >= 0 && d.grantBand !== "over") {
+      progs.push({
+        name: "Rebuilding Together Greater Florida",
+        badge: "Free critical repairs",
+        elig: "<=120% AMI across Hillsborough, Pinellas & Pasco (priority seniors, veterans, disabled). Call 844-411-2349.",
+        covers: "Roofing, structural repairs, accessibility modifications, safe & healthy housing.",
+        url: "https://rtgfl.org/get-help/"
+      });
+    }
+    // 6. Habitat for Humanity
+    if (d.grantBand === "80") {
+      progs.push({
+        name: "Habitat for Humanity (Home Preservation)",
+        badge: "Sliding-scale / grant repairs",
+        elig: "<=80% AMI owner-occupied homes; seniors, veterans, low-income families.",
+        covers: "Exterior repairs, accessibility ramps, critical roof and safety repairs.",
+        url: "https://www.habitat.org/multimedia/annual-report-2025/"
+      });
+    }
+
+    var progHtml = progs.map(function (p) {
+      return '<div class="diy-prog">' +
+        '<div class="diy-prog-head"><span class="diy-prog-title">' + esc(p.name) + '</span><span class="pill pill-dark">' + esc(p.badge) + '</span></div>' +
+        '<div class="diy-prog-meta"><strong>Covers:</strong> ' + esc(p.covers) + '</div>' +
+        '<div class="diy-prog-meta"><strong>Eligibility:</strong> ' + esc(p.elig) + '</div>' +
+        '<div class="diy-prog-actions">' +
+        '<a class="btn btn-outline btn-sm" href="' + esc(p.url) + '" target="_blank" rel="noopener">Official Program</a>' +
+        '<button class="btn btn-black btn-sm" data-act="diy-match-grant-pro" data-prog="' + esc(p.name) + '">Match Grant-Eligible Pro ($0 upfront)</button>' +
+        '</div></div>';
+    }).join("");
+
+    return {
+      title: "Repair Grants, SHIP & Aid",
+      body: '<div class="diy-grid-2" style="margin-bottom:10px">' +
+        '<div><div class="sec-label"><span>County / City</span></div><select class="diy-select" id="diyGrantGeoSelect">' + geoOpts + '</select></div>' +
+        '<div><div class="sec-label"><span>Household Size</span></div><div class="chip-row">' +
+        sizes.map(function (sz) { return '<button class="chip ' + (d.grantSize === sz ? "on" : "") + '" data-act="diy-set-grant-size" data-val="' + sz + '">' + sz + '</button>'; }).join("") +
+        '</div></div></div>' +
+        '<div class="sec-label"><span>Income Band</span></div><div class="chip-row" style="margin-bottom:10px">' +
+        bands.map(function (b) { return '<button class="chip ' + (d.grantBand === b.id ? "on" : "") + '" data-act="diy-set-grant-band" data-val="' + b.id + '">' + esc(b.label) + '</button>'; }).join("") +
+        '</div>' +
+        '<div class="chip-row" style="margin-bottom:12px">' +
+        '<button class="chip ' + (d.grantVet ? "on" : "") + '" data-act="diy-toggle-grant" data-key="grantVet">Veteran</button>' +
+        '<button class="chip ' + (d.grantSenior ? "on" : "") + '" data-act="diy-toggle-grant" data-key="grantSenior">Age 62+</button>' +
+        '<button class="chip ' + (d.grantRural ? "on" : "") + '" data-act="diy-toggle-grant" data-key="grantRural">Rural ZIP</button>' +
+        '</div>' +
+        '<div class="sec-label"><span>Matched programs (' + progs.length + ')</span><span>$0 upfront fee</span></div>' +
+        '<div style="display:flex;flex-direction:column;gap:8px">' + progHtml + '</div>' +
+        '<p class="diy-fine" style="margin-top:10px">Truss is not affiliated with any government agency or charity. Eligibility and funding are determined by the program administrator.</p>'
+    };
+  }
+
+  if (sheet.type === "diy-habit") {
+    var hab = DIY_HABITS.find(function (h) { return h.id === sheet.id; }) || DIY_HABITS[0];
+    if (!d.habitSteps) d.habitSteps = {};
+    var stepHtml = hab.steps.map(function (st, idx) {
+      var k = hab.id + ":" + idx;
+      var on = !!d.habitSteps[k];
+      return '<button type="button" class="diy-check-row" data-act="diy-toggle-step" data-key="' + k + '">' +
+        '<span class="diy-check-box ' + (on ? "on" : "") + '">' + (on ? "✓" : "") + '</span><span>' + esc(st) + '</span></button>';
+    }).join("");
+    return {
+      title: hab.title + " · DIY Checklist",
+      body: '<div class="row-sub" style="margin-bottom:10px">' + esc(hab.sub) + '</div>' +
+        '<div class="card" style="margin-bottom:12px">' + stepHtml + '</div>' +
+        '<div style="display:flex;gap:8px">' +
+        '<button class="btn btn-black" style="flex:1" data-act="diy-log-habit" data-id="' + hab.id + '">Log to Home Record</button>' +
+        '<button class="btn btn-outline" style="flex:1" data-act="diy-book-habit" data-id="' + hab.id + '">Book ' + esc(hab.pro) + ' (' + esc(hab.proPrice) + ')</button>' +
+        '</div>'
+    };
+  }
+
+  return null;
+}
+
+var diyOrigSheet = renderSheet;
+renderSheet = function () {
+  if (activeSheet && String(activeSheet.type).indexOf("diy-") === 0) {
+    var s = renderDiySheet(activeSheet);
+    if (!s) return "";
+    return '<div class="sheet-backdrop" data-act="close-sheet"><div class="sheet-panel">' +
+      '<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">' + esc(s.title) + '</h2><button class="sheet-close" data-act="close-sheet" aria-label="Close">×</button></div>' +
+      s.body + '</div></div>';
+  }
+  return diyOrigSheet();
+};
+
+var diyOrigBind = bindDynamicInputs;
+bindDynamicInputs = function () {
+  diyOrigBind();
+  var d = diyEnsure();
+  var geoSel = document.getElementById("diyPermitGeoSelect");
+  if (geoSel) geoSel.onchange = function () { d.permitGeo = this.value; saveState(); render(); };
+  var projSel = document.getElementById("diyPermitProjSelect");
+  if (projSel) projSel.onchange = function () { d.permitProj = this.value; saveState(); render(); };
+  var gGeoSel = document.getElementById("diyGrantGeoSelect");
+  if (gGeoSel) gGeoSel.onchange = function () { d.grantGeo = this.value; saveState(); render(); };
+  var rPhoto = document.getElementById("diyRescuePhotoInput");
+  if (rPhoto) rPhoto.onchange = function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var rdr = new FileReader();
+    rdr.onload = function () { d.rescuePhoto = String(rdr.result || ""); saveState(); render(); };
+    rdr.readAsDataURL(f);
+  };
+};
+
+document.addEventListener("click", function (e) {
+  var el = e.target.closest("[data-act]");
+  if (!el) return;
+  var act = el.dataset.act;
+  if (act.indexOf("diy-") !== 0) return;
+  e.stopPropagation();
+  var d = diyEnsure();
+
+  if (act === "diy-open-rescue") { activeSheet = { type: "diy-rescue" }; render(); return; }
+  if (act === "diy-open-permit") { activeSheet = { type: "diy-permit" }; render(); return; }
+  if (act === "diy-open-grants") { activeSheet = { type: "diy-grants" }; render(); return; }
+  if (act === "diy-open-habit") { activeSheet = { type: "diy-habit", id: el.dataset.id }; render(); return; }
+
+  if (act === "diy-set-rescue-trade") { d.rescueTrade = el.dataset.val; saveState(); render(); return; }
+  if (act === "diy-set-rescue-state") { d.rescueState = el.dataset.val; saveState(); render(); return; }
+  if (act === "diy-rescue-sample-photo") { d.rescuePhoto = "sample"; saveState(); render(); return; }
+  if (act === "diy-submit-rescue") {
+    var tObj = DIY_RESCUE_TRADES.find(function (t) { return t.id === d.rescueTrade; }) || DIY_RESCUE_TRADES[0];
+    state.homeActivity.unshift({
+      id: "act-diy-" + Date.now(),
+      title: "DIY Rescue: " + tObj.id + " (" + d.rescueState + ")",
+      sub: tObj.pro + " · " + tObj.range + " · " + tObj.lic,
+      slot: tObj.eta,
+      status: "Requested"
+    });
+    addUpdate("DIY Rescue matched", tObj.pro + " · " + tObj.id + " (" + tObj.range + ")");
+    activeSheet = null; saveState(); render();
+    showToast("Rescue request sent to " + tObj.pro);
+    return;
+  }
+
+  if (act === "diy-permit-book-pro") {
+    state.homeActivity.unshift({
+      id: "act-perm-" + Date.now(),
+      title: "Licensed Pro: " + d.permitProj + " (" + d.permitGeo + ")",
+      sub: "DBPR-verified pro · Pulls local permit",
+      slot: "Next available",
+      status: "Requested"
+    });
+    addUpdate("Licensed pro requested", d.permitProj + " in " + d.permitGeo);
+    activeSheet = null; saveState(); render();
+    showToast("Licensed pro requested for " + d.permitProj);
+    return;
+  }
+  if (act === "diy-permit-log-safe") {
+    state.homeActivity.unshift({
+      id: "act-safe-" + Date.now(),
+      title: "DIY Logged: " + d.permitProj,
+      sub: d.permitGeo + " · Permit not required",
+      status: "Completed"
+    });
+    addUpdate("DIY logged to Home Record", d.permitProj + " (permit not required)");
+    activeSheet = null; saveState(); render();
+    showToast("Logged to Home Record");
+    return;
+  }
+
+  if (act === "diy-set-grant-size") { d.grantSize = el.dataset.val; saveState(); render(); return; }
+  if (act === "diy-set-grant-band") { d.grantBand = el.dataset.val; saveState(); render(); return; }
+  if (act === "diy-toggle-grant") { var gk = el.dataset.key; d[gk] = !d[gk]; saveState(); render(); return; }
+  if (act === "diy-match-grant-pro") {
+    var progName = el.dataset.prog || "Grant-Funded Repair";
+    state.homeActivity.unshift({
+      id: "act-gr-" + Date.now(),
+      title: "Grant-Eligible Pro Match · " + d.grantGeo,
+      sub: progName + " · DBPR-verified pro · $0 upfront fee",
+      status: "Requested"
+    });
+    addUpdate("Grant-eligible pro matched", progName + " ($0 upfront fee)");
+    activeSheet = null; saveState(); render();
+    showToast("Matched DBPR-verified grant-eligible pro ($0 upfront)");
+    return;
+  }
+
+  if (act === "diy-toggle-step") {
+    if (!d.habitSteps) d.habitSteps = {};
+    var sk = el.dataset.key;
+    d.habitSteps[sk] = !d.habitSteps[sk];
+    saveState(); render(); return;
+  }
+  if (act === "diy-log-habit") {
+    var h = DIY_HABITS.find(function (x) { return x.id === el.dataset.id; });
+    if (!h) return;
+    d.habitDone[h.id] = true;
+    state.homeActivity.unshift({
+      id: "act-hab-" + Date.now(),
+      title: h.title + " logged (DIY)",
+      sub: "4821 Bayshore Blvd · Added to Home Record",
+      status: "Completed"
+    });
+    addUpdate(h.title + " logged", "Added to 4821 Bayshore Blvd Home Record");
+    activeSheet = null; saveState(); render();
+    showToast(h.title + " logged to Home Record");
+    return;
+  }
+  if (act === "diy-book-habit") {
+    var hb = DIY_HABITS.find(function (x) { return x.id === el.dataset.id; });
+    if (!hb) return;
+    state.homeActivity.unshift({
+      id: "act-habp-" + Date.now(),
+      title: hb.title + " · " + hb.pro,
+      sub: hb.proPrice + " · 4821 Bayshore Blvd",
+      slot: "Thu 9-11 AM",
+      status: "Scheduled"
+    });
+    addUpdate("Booked " + hb.pro, hb.title + " (" + hb.proPrice + ")");
+    activeSheet = null; saveState(); render();
+    showToast("Booked " + hb.pro + " (" + hb.proPrice + ")");
+    return;
+  }
+  if (act === "diy-pro-filter") {
+    d.proFilter = el.dataset.mode || "all";
+    saveState(); render(); return;
+  }
+});
+
 
   initTalkToTruss();
   tuBoot();
