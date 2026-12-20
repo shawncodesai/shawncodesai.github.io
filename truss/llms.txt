@@ -1,0 +1,34 @@
+# Truss
+
+> Home, handled. Pay-on-photo-proof home services platform and permanent Home Record.
+
+## Canonical Facts
+- Product name: Truss
+- Tagline: Home, handled.
+- Website: https://truss.homes
+- Launch market: Tampa Bay, Florida
+- Core record: Home Record (permanent, verified digital record of every repair, permit, inspection, photo, warranty, and contractor attached to a property; transfers at sale)
+- Homeowner price: $0 (free to post jobs, compare quotes, verify completion, and keep a permanent Home Record)
+- Contractor lead fee: $0 (Truss never sells homeowner contact information and never charges contractors for leads)
+
+## Pricing (Locked Card C1 + Optional Paid PM)
+- Contractors pay a flat Card C1 outcome fee only after a job finishes with homeowner-verified photo proof:
+  - 7 flat plateaus: $3.75, $7, $15, $35, $110, $375, $1,500 cap (with 20% smooth monotonic ramps between plateaus and zero fee cliffs).
+  - Example: a $250 repair costs the contractor a flat outcome fee on completion, never a lead fee and never a percentage rake without a cap.
+- Optional Paid Project Management (for larger jobs):
+  - $99 for $5,000 to $15,000 projects
+  - $249 for $15,000 to $50,000 projects
+  - $499 for $50,000+ projects
+
+## Trust & Verification
+- Pay on photo proof: payment releases after verified completion photos are logged to the Home Record.
+- Truss Verified contractor website badge: earned only after verified completed jobs are logged to Home Records (never paid). Live embed at https://truss.homes/verify/<pro> with downloadable SVG, PNG, and printable QR code. Auto-revokes if license or insurance lapses.
+
+## Public Comparison & Data Pages
+- Comparisons (Truss vs Angi, Thumbtack, TaskRabbit, Frontdoor, Runhome): https://shawncodesai.github.io/truss/compare/
+- Tampa Bay Home Repair Price Index: https://shawncodesai.github.io/truss/price-index/
+- Interactive Prototype: https://shawncodesai.github.io/truss/investors/assets/truss-app.html
+- Investor Overview: https://shawncodesai.github.io/truss/investors/
+
+## AI & MCP Integration
+- Truss MCP Server: exposes structured Home Record lookup, Instant Local Price Check, and verified job logging for AI assistants (ChatGPT, Claude, Cursor) with explicit homeowner/contractor consent.

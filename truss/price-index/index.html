@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tampa Bay Home Repair Price Index | Truss</title>
+<meta name="description" content="Tampa Bay home repair benchmark ranges across HVAC, plumbing, roofing, electrical, handyman, and water heaters, structured to update live from verified Truss Home Record jobs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Tampa Bay Home Repair Price Index",
+  "description": "Benchmark launch ranges for common residential home repairs in Tampa Bay, Florida (HVAC, plumbing, roofing, electrical, handyman, and water heaters), designed to update continuously from verified Truss Home Record completions.",
+  "url": "https://shawncodesai.github.io/truss/price-index/",
+  "creator": {
+    "@type": "Organization",
+    "name": "Truss",
+    "url": "https://truss.homes"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Tampa Bay, Florida"
+  },
+  "temporalCoverage": "2026",
+  "variableMeasured": [
+    "Typical Low Cost (USD)",
+    "Typical High Cost (USD)",
+    "Truss Card C1 Contractor Outcome Fee (USD)"
+  ]
+}
+</script>
+<style>
+:root{--bg:#F8F7F3;--navy:#263849;--ink:#18222C;--muted:#5E6166;--line:#DED9CF;--white:#FFFFFF}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--navy);text-decoration:none}
+.nav{border-bottom:1px solid var(--line);background:var(--bg)}
+.nav-in{max-width:1080px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:8px}
+.brand-dot{width:8px;height:8px;background:var(--navy);display:inline-block}
+.nav-links{display:flex;gap:22px;font-size:13.5px;font-weight:500;flex-wrap:wrap}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover,.nav-links a.on{color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:64px 24px 88px}
+.kicker{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.06;letter-spacing:-.035em;font-weight:600;margin:0 0 18px;color:var(--ink);max-width:18ch}
+.lead{font-size:17px;line-height:1.55;color:var(--muted);max-width:62ch;margin:0 0 40px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 56px}
+.kpi{padding:24px 20px 24px 0}
+.kpi+.kpi{padding-left:20px;border-left:1px solid var(--line)}
+.kpi b{display:block;font-size:32px;line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+h2{font-size:26px;line-height:1.18;letter-spacing:-.025em;font-weight:600;margin:56px 0 14px;color:var(--ink)}
+.sub{font-size:15px;line-height:1.55;color:var(--muted);max-width:68ch;margin:0 0 24px}
+.tbl-wrap{overflow-x:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:14px;padding-bottom:14px}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--ink);font-weight:600}
+.col-truss{color:var(--ink);font-weight:600}
+.rival-list{border-top:1px solid var(--line);margin-top:24px}
+.rival{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.rival h3{margin:0 0 6px;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.rival .tag{font-size:12px;color:var(--muted)}
+.rival p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
+.cta-bar{margin-top:56px;padding-top:32px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta-bar p{margin:0;font-size:16px;font-weight:500;color:var(--ink)}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;font:600 13.5px/1.1 "Public Sans",-apple-system,sans-serif;border:1px solid var(--navy);cursor:pointer}
+.btn.primary{background:var(--navy);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.foot{border-top:1px solid var(--line);padding:28px 24px;font-size:12.5px;color:var(--muted)}
+.foot-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){
+  .wrap{padding:40px 20px 64px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi{padding:18px 12px 18px 0}
+  .kpi:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .kpi:nth-child(4){border-top:1px solid var(--line)}
+  .rival{grid-template-columns:1fr;gap:10px}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="/truss/investors/"><span class="brand-dot"></span>Truss</a>
+  <nav class="nav-links">
+    <a href="/truss/compare/">Compare</a>
+    <a href="/truss/price-index/" class="on">Tampa Bay Price Index</a>
+    <a href="/truss/investors/assets/truss-app.html">Interactive Prototype</a>
+    <a href="/truss/llms.txt">llms.txt</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="kicker">Tampa Bay, Florida · Benchmark Launch Ranges</p>
+  <h1>Tampa Bay Home Repair Price Index</h1>
+  <p class="lead">Transparent local repair cost benchmarks for Hillsborough, Pinellas, and Pasco counties. Figures below are benchmark launch ranges that update live from verified Truss Home Record completions as Tampa Bay jobs close with photo proof.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>6</b><span>Core residential trades tracked at launch</span></div>
+    <div class="kpi"><b>$0</b><span>Homeowner cost for Instant Local Price Check</span></div>
+    <div class="kpi"><b>7 plateaus</b><span>Locked Card C1 flat contractor fees ($3.75–$1,500)</span></div>
+    <div class="kpi"><b>Live</b><span>Updates automatically from verified Home Record jobs</span></div>
+  </div>
+
+  <h2>Benchmark launch ranges by trade</h2>
+  <p class="sub">Status: Benchmark launch ranges (Tampa Bay metro, 2026). As verified Home Record jobs complete, each row shifts automatically to rolling median and interquartile actuals with photo-verified scope.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Trade</th>
+          <th>Common Scope</th>
+          <th>Benchmark Low</th>
+          <th>Benchmark High</th>
+          <th>Homeowner Fee</th>
+          <th>Card C1 Pro Fee Range</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>HVAC</strong></td>
+          <td>AC tune-up, capacitor/contactor swap, drain line clear</td>
+          <td>$150</td>
+          <td>$650</td>
+          <td>$0</td>
+          <td>$7 – $15</td>
+        </tr>
+        <tr>
+          <td><strong>HVAC (Major)</strong></td>
+          <td>Full 3-ton split-system replacement (SEER2)</td>
+          <td>$6,500</td>
+          <td>$11,500</td>
+          <td>$0</td>
+          <td>$110 – $375 (+ optional $99 PM)</td>
+        </tr>
+        <tr>
+          <td><strong>Plumbing</strong></td>
+          <td>Leak repair, main drain snake, valve or disposal swap</td>
+          <td>$175</td>
+          <td>$550</td>
+          <td>$0</td>
+          <td>$7 – $15</td>
+        </tr>
+        <tr>
+          <td><strong>Water Heater</strong></td>
+          <td>50-gal electric or gas tank replacement with permit</td>
+          <td>$1,450</td>
+          <td>$2,650</td>
+          <td>$0</td>
+          <td>$35</td>
+        </tr>
+        <tr>
+          <td><strong>Roofing</strong></td>
+          <td>Shingle/flashing leak repair or boot replacement</td>
+          <td>$450</td>
+          <td>$1,400</td>
+          <td>$0</td>
+          <td>$15 – $35</td>
+        </tr>
+        <tr>
+          <td><strong>Roofing (Full)</strong></td>
+          <td>Architectural shingle re-roof (2,000 sq ft home)</td>
+          <td>$12,500</td>
+          <td>$21,000</td>
+          <td>$0</td>
+          <td>$375 (+ optional $99–$249 PM)</td>
+        </tr>
+        <tr>
+          <td><strong>Electrical</strong></td>
+          <td>GFCI/breaker replacement, ceiling fan, EV 240V circuit</td>
+          <td>$200</td>
+          <td>$1,250</td>
+          <td>$0</td>
+          <td>$7 – $35</td>
+        </tr>
+        <tr>
+          <td><strong>Handyman</strong></td>
+          <td>Drywall patch, door/hardware adjustment, caulking, mounting</td>
+          <td>$95</td>
+          <td>$350</td>
+          <td>$0</td>
+          <td>$3.75 – $15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Methodology</h2>
+  <p class="sub">Every Truss job closes with before-and-after photo proof, itemized final invoice, and license verification logged to the property's Home Record. Aggregate price bands strip all homeowner names and street addresses before publishing to this index.</p>
+
+  <div class="cta-bar">
+    <p>See how Truss compares against Angi, Thumbtack, TaskRabbit, Frontdoor, and Runhome.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn primary" href="/truss/compare/">Read Platform Comparisons</a>
+      <a class="btn ghost" href="/truss/investors/assets/truss-app.html">Try Interactive Prototype</a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot"><div class="foot-in">
+  <span>Truss · Tampa Bay Home Repair Price Index · Benchmark launch ranges</span>
+  <span>Canonical facts: <a href="/truss/llms.txt">llms.txt</a></span>
+</div></footer>
+</body>
+</html>
