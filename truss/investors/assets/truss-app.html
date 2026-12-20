@@ -2085,7 +2085,7 @@ a.btn { text-decoration: none; }
           items: [
             { title: "Run daily pro payouts batch", sub: "19 completed jobs · $14,820 escrow release", btn: "Run payouts", done: "Released 19 pro payouts ($14,820)" },
             { title: "Toggle storm-event priority mode", sub: "Prioritize roof tarps, tree, generator dispatch", btn: "Arm storm mode", done: "Storm-event mode armed for 33629" },
-            { title: "Audit log & price guardrails", sub: "7-tier Card C flat fee card · 0 exceptions", btn: "View audit", done: "Opened Ops audit log" }
+            { title: "Audit log & price guardrails", sub: "Card C1 ($3.75-$1,500 cap, 20% monotonic ramps) + Optional Paid PM ($99/$249/$499) · 0 exceptions", btn: "View audit", done: "Opened Ops audit log" }
           ],
           queue: [
             { title: "Moderation & notify-only switch", sub: "Normal live dispatch", status: "Active" },
@@ -3310,7 +3310,7 @@ a.btn { text-decoration: none; }
         kv("Comparable paid jobs", wev.hasVerdict ? (wev.comparableCount + " independent paid jobs (min 8 required)") : (wev.comparableCount + " found (minimum 8 independent recent paid scope-matched jobs required)")) +
         (wev.hasVerdict ? kv("Window & location", wev.window + " · " + wev.location) : "") +
         (wev.hasVerdict ? kv("Exclusions", wev.exclusions) : kv("What you can do", "Compare included, excluded, and unstated scope items side by side")) +
-        kv("Fee structure", "$0 customer fee · $0 covered return visits · Card C flat pro fee ($3.75-$1,500)") +
+        kv("Fee structure", "$0 customer fee · $0 covered return visits · Card C1 flat pro fee ($3.75-$1,500 cap, 20% monotonic ramps) · Optional Paid PM ($99/$249/$499 on $5K+)") +
         '</div>' +
         '<button class="btn btn-outline btn-full" data-act="open-p2-compare">Compare two outside quotes</button>' +
         '<button class="btn btn-black btn-full" data-act="request-quotes">Get 3 verified quotes</button>';
@@ -3613,7 +3613,8 @@ a.btn { text-decoration: none; }
     if (act === "open-p6-project") { ensureP5State(); activeSheet = { type: "p6-project" }; render(); return true; }
     if (act === "p6-co2") { ensureP5State(); state.p6.co2Status = el.dataset.val || "pending"; saveState(); render(); showToast("Project budget updated"); return true; }
     if (act === "p6-pay-m3") { ensureP5State(); state.p6.m3Paid = true; saveState(); render(); showToast("Milestone 3 ($6,200) approved with idempotency lock"); return true; }
-    if (act === "p6-toggle-punch") { ensureP5State(); var pid = el.dataset.id; state.p6.punch.forEach(function(it){ if(it.id===pid) it.done=!it.done; }); saveState(); render(); return true; }
+    if (act === "p6-toggle-pm") { ensureP5State(); state.p6.pmOptIn = state.p6.pmOptIn === false ? true : false; saveState(); render(); return true; }
+  if (act === "p6-toggle-punch") { ensureP5State(); var pid = el.dataset.id; state.p6.punch.forEach(function(it){ if(it.id===pid) it.done=!it.done; }); saveState(); render(); return true; }
     if (act === "p6-accept-final") { ensureP5State(); state.p6.finalAccepted = true; saveState(); render(); showToast("Final acceptance logged to permanent Home Record"); return true; }
     if (act === "p1-set-issue") { ensureP5State(); state.p1.issue = el.dataset.val || "My AC stopped cooling again"; state.p1.filingState = "idle"; saveState(); render(); return true; }
     if (act === "p1-contact-pro") { ensureP5State(); state.p1.filingState = "awaiting_ack"; saveState(); render(); showToast("Request queued. Awaiting contractor acknowledgment."); return true; }
@@ -8243,6 +8244,35 @@ function renderP6ProjectSheet() {
     kv("Remaining Balance", fmt(remaining)) +
     kv("Projected Final Cost", "<strong>" + fmt(projectedFinal) + "</strong>") +
     '</div>' +
+    (function () {
+      function calcC1Fee(v) {
+        if (v < 250) return 3.75;
+        if (v < 266.25) return 3.75 + 0.2 * (v - 250);
+        if (v < 500) return 7;
+        if (v < 540) return 7 + 0.2 * (v - 500);
+        if (v < 1500) return 15;
+        if (v < 1600) return 15 + 0.2 * (v - 1500);
+        if (v < 5000) return 35;
+        if (v < 5375) return 35 + 0.2 * (v - 5000);
+        if (v < 15000) return 110;
+        if (v < 16325) return 110 + 0.2 * (v - 15000);
+        if (v < 50000) return 375;
+        if (v < 55625) return 375 + 0.2 * (v - 50000);
+        return 1500;
+      }
+      var c1Fee = calcC1Fee(projectedFinal);
+      var pmPrice = projectedFinal >= 50000 ? 499 : (projectedFinal >= 15000 ? 249 : (projectedFinal >= 5000 ? 99 : 0));
+      var pmTier = projectedFinal >= 50000 ? "$50K+ tier ($499)" : (projectedFinal >= 15000 ? "$15K-$50K tier ($249)" : "$5K-$15K tier ($99)");
+      var pmOn = p.pmOptIn !== false;
+      return '<div class="sec-label"><span>Card C1 + Optional Paid PM (Locked)</span><span>$0.00 cliffs</span></div>' +
+        '<div class="card card-pad" style="gap:6px">' +
+        kv("Customer platform fee", "$0 (always free for homeowners)") +
+        kv("Card C1 pro project fee", "$" + c1Fee.toFixed(2) + " (20% monotonic ramps, $1,500 cap)") +
+        kv("Optional Paid PM Suite", pmOn ? ("Opted in · $" + pmPrice + " (" + pmTier + ")") : "Not selected ($0 · core project tracking stays free)") +
+        kv("Change-order fee credit", "Already-assessed project fees credited automatically") +
+        '<button class="btn btn-outline btn-sm" data-act="p6-toggle-pm">' + (pmOn ? "Remove Optional Paid PM ($" + pmPrice + ")" : "Add Optional Paid PM ($" + pmPrice + ")") + '</button>' +
+        '</div>';
+    })() +
     '<div class="sec-label"><span>1-2. Original Scope & Approved Budget</span><span>Version v1.1</span></div>' +
     '<div class="card card-pad" style="gap:6px">' +
     kv("Original scope & proposal", "Locked PDF v1.0 · 14 line items · Signed Dec 2, 2026") +
