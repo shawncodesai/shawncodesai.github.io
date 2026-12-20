@@ -1468,6 +1468,46 @@ a.btn { text-decoration: none; }
 .rep-btn.alt{background:#FFFFFF;color:#18222C;border-color:#D9D3C8}
 .rep-btn.alt:hover{background:#EEEAE2;border-color:#263849}
 .rep-preview{background:#FFFFFF;border:1px solid #D9D3C8;border-radius:14px;padding:16px;font-size:12.5px;color:#2B2B29;line-height:1.5}
+/* KURL-126: Instant Address Reveal, Per-Home Forwarding Inbox, 60-sec Walk-Through */
+.pb-add-btn{position:absolute;top:12px;left:12px;background:rgba(24,34,44,.78);color:#F8F7F3;border:1px solid rgba(248,247,243,.28);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.pb-add-btn:hover{background:#18222C}
+.hr-action-bar.three{grid-template-columns:1fr 1fr 1fr;gap:8px}
+.hr-action-bar.three .hr-action-btn{padding:10px 8px;font-size:12.5px}
+.inbox-card{background:#FFFFFF;border:1px solid #E4DED4;border-radius:14px;padding:14px;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+.inbox-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.inbox-kicker{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#66645E}
+.inbox-addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;font-weight:600;color:#18222C;background:#F8F7F3;border:1px solid #E4DED4;border-radius:10px;padding:9px 12px;word-break:break-all}
+.inbox-btns{display:flex;gap:8px;flex-wrap:wrap}
+.inbox-btn{flex:1;min-width:120px;min-height:40px;padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;border:1.5px solid #263849;background:#263849;color:#F8F7F3}
+.inbox-btn.alt{background:#FFFFFF;color:#18222C;border-color:#D9D3C8}
+.inbox-btn.alt:hover{background:#EEEAE2;border-color:#263849}
+.inbox-parsed{background:#F8F7F3;border:1px solid #E4DED4;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.inbox-parsed-t{font-size:13px;font-weight:600;color:#18222C}
+.inbox-parsed-s{font-size:12px;color:#66645E}
+.sys-dual-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sys-dual-btns .btn{margin-top:0 !important}
+.rev-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.rev-chip{background:#FFFFFF;border:1px solid #D9D3C8;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:500;color:#18222C;cursor:pointer}
+.rev-chip:hover,.rev-chip.on{background:#263849;color:#F8F7F3;border-color:#263849}
+.rev-hero{position:relative;border-radius:14px;overflow:hidden;min-height:150px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#FFFFFF;margin-bottom:12px}
+.rev-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,34,44,.15) 0%,rgba(24,34,44,.82) 100%)}
+.rev-hero > *{position:relative;z-index:1}
+.rev-hero-addr{font-size:18px;font-weight:600;line-height:1.2}
+.rev-hero-sub{font-size:12px;opacity:.9;margin-top:3px}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.rev-stat{background:#FFFFFF;border:1px solid #E4DED4;border-radius:12px;padding:10px 12px}
+.rev-stat span{display:block;font-size:11px;color:#66645E;text-transform:uppercase;letter-spacing:.04em}
+.rev-stat strong{display:block;font-size:14.5px;color:#18222C;margin-top:2px}
+.wt-stage{background:#18222C;color:#F8F7F3;border-radius:16px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden}
+.wt-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}
+.wt-timer{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;font-weight:600;letter-spacing:.04em}
+.wt-audio-btn{background:rgba(248,247,243,.12);color:#F8F7F3;border:1px solid rgba(248,247,243,.28);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.wt-frame{border:1.5px dashed rgba(248,247,243,.35);border-radius:12px;padding:24px 16px;text-align:center;margin-bottom:14px}
+.wt-frame-t{font-size:16px;font-weight:600;color:#F8F7F3}
+.wt-frame-s{font-size:12.5px;color:#D9D3C8;margin-top:4px}
+.wt-res-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EEEAE2}
+.wt-res-item:last-child{border-bottom:0}
+.wt-tot-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#EEEAE2;border:1px solid #D9D3C8;font-size:13.5px;font-weight:600;color:#18222C;margin:10px 0}
 .rep-preview h3{font-size:16px;font-weight:600;color:#18222C;margin:0 0 4px}
 .rep-preview .rep-meta{font-size:11.5px;color:#66645E;margin:0 0 12px}
 .rep-tbl{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12px}
@@ -2272,7 +2312,22 @@ a.btn { text-decoration: none; }
     if (WS_PRO_IDS.indexOf(state.role) !== -1) state.wsOptIn.proBuild = true;
     if (WS_PORT_IDS.indexOf(state.role) !== -1) state.wsOptIn.portfolio = true;
     if (WS_TX_IDS.indexOf(state.role) !== -1) state.wsOptIn.transaction = true;
-    if (WS_INTERNAL_INFO.some(function (x) { return x.id === state.role; })) state.wsStaffOpen = true;
+    if (isStaffMode()) {
+      if (WS_INTERNAL_INFO.some(function (x) { return x.id === state.role; })) state.wsStaffOpen = true;
+    } else {
+      state.wsStaffOpen = false;
+      if (WS_INTERNAL_INFO.some(function (x) { return x.id === state.role; })) state.role = "HOME";
+    }
+  }
+
+  function isStaffMode() {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var q = sp.get("staff");
+      if (q === "1") { try { localStorage.setItem("truss_staff_access", "1"); } catch (e) {} return true; }
+      if (q === "0") { try { localStorage.removeItem("truss_staff_access"); } catch (e) {} return false; }
+      return localStorage.getItem("truss_staff_access") === "1";
+    } catch (e) { return false; }
   }
 
   function wsActiveLabel() {
@@ -2385,25 +2440,26 @@ a.btn { text-decoration: none; }
     }
     html += '</div>';
 
-    // Section 3: Platform & Internal (Staff Review Gate - collapsed by default, all 6 intact)
-    var staffOpen = !!state.wsStaffOpen;
-    html += '<div class="ws-staff-gate">' +
-      '<button class="ws-staff-btn" type="button" data-act="ws-staff-toggle" aria-expanded="' + (staffOpen ? 'true' : 'false') + '">' +
-        '<div><span>Platform &amp; Internal (Staff Review)</span><span class="ws-st-sub">6 retained staff, API, and sandbox views</span></div>' +
-        '<span class="pill">' + (staffOpen ? 'Hide' : 'Open (6)') + '</span>' +
-      '</button>';
-    if (staffOpen) {
-      html += '<div class="ws-staff-body">' + WS_INTERNAL_INFO.map(function (it) {
-        var active = state.role === it.id;
-        return '<button class="row row-click" data-act="switch-role" data-role="' + it.id + '">' +
-          '<div class="row-main"><span class="row-title">' + esc(it.name) + '</span>' +
-          '<span class="ws-note">' + esc(it.sub) + '</span></div>' +
-          '<div class="row-right">' + (active ? '<span class="pill pill-dark">Active</span>' : ICONS.chevRight) + '</div></button>';
-      }).join("") + '</div>';
+    // Section 3: Platform & Internal (Staff-gated via ?staff=1 only; hidden from consumer navigation)
+    if (isStaffMode()) {
+      var staffOpen = state.wsStaffOpen !== false;
+      html += '<div class="ws-staff-gate">' +
+        '<button class="ws-staff-btn" type="button" data-act="ws-staff-toggle" aria-expanded="' + (staffOpen ? 'true' : 'false') + '">' +
+          '<div><span>Platform &amp; Internal (Staff Access)</span><span class="ws-st-sub">6 internal staff, API, and sandbox views (?staff=1)</span></div>' +
+          '<span class="pill">' + (staffOpen ? 'Hide' : 'Open (6)') + '</span>' +
+        '</button>';
+      if (staffOpen) {
+        html += '<div class="ws-staff-body">' + WS_INTERNAL_INFO.map(function (it) {
+          var active = state.role === it.id;
+          return '<button class="row row-click" data-act="switch-role" data-role="' + it.id + '">' +
+            '<div class="row-main"><span class="row-title">' + esc(it.name) + '</span>' +
+            '<span class="ws-note">' + esc(it.sub) + '</span></div>' +
+            '<div class="row-right">' + (active ? '<span class="pill pill-dark">Active</span>' : ICONS.chevRight) + '</div></button>';
+        }).join("") + '</div>';
+      }
+      html += '</div>';
+      html += '<button class="btn btn-outline btn-full" style="margin-top:10px" data-act="tu-open">Test Users (36)</button>';
     }
-    html += '</div>';
-
-    html += '<button class="btn btn-outline btn-full" style="margin-top:10px" data-act="tu-open">Test Users (36)</button>';
     return '<div class="ws-wrap">' + html + '</div>';
   }
 
@@ -2437,6 +2493,9 @@ a.btn { text-decoration: none; }
       { room: "Whole Home", item: "PGT WinGuard Impact Windows & Doors", model: "WG-7700", serial: "PGT-2019-1182", year: "2019", replacementValue: 28000, receipt: "Wind Mit Verified Feb 2026" },
       { room: "Laundry", item: "LG Front-Load Washer & Dryer Pair", model: "WM4000HWA", serial: "LG-308192A", year: "2023", replacementValue: 2100, receipt: "Order #77291" }
     ];
+    (state.walkthroughItems || []).forEach(function (w) {
+      inventory.push({ room: w.room, item: w.name, model: w.model, serial: w.serial, year: w.installed, replacementValue: w.replacementValue, receipt: "60-sec Walk-Through Capture" });
+    });
 
     var ledger = [
       { date: "2026-02-14", category: "Repair / Inspection (Schedule E Line 14)", description: "4-Point & Wind Mitigation Inspection", pro: "Licensed Inspector", classification: "Deductible Expense", amount: 325 },
@@ -2446,6 +2505,11 @@ a.btn { text-decoration: none; }
       { date: "2021-03-22", category: "Capital Improvement (Cost Basis)", description: "Trane XR16 3.5 Ton HVAC replacement", pro: "Dana HVAC", classification: "CapEx / Basis", amount: 9400 },
       { date: "2019-06-15", category: "Capital Improvement (Cost Basis)", description: "GAF Timberline roof replacement", pro: "Gulf Coast Roofing", classification: "CapEx / Basis", amount: 24800 }
     ];
+    (state.forwardedEmails || []).forEach(function (em) {
+      if (em.amountNum > 0) {
+        ledger.unshift({ date: em.isoDate, category: em.category, description: em.title, pro: em.pro, classification: "Deductible Expense", amount: em.amountNum });
+      }
+    });
 
     return {
       exportedAt: new Date().toISOString(),
@@ -2665,6 +2729,164 @@ a.btn { text-decoration: none; }
         '<button class="rep-btn alt" type="button" data-act="rep-run" data-kind="' + esc(sheet.kind) + '" data-fmt="html">Download File</button>' +
         '<button class="rep-btn alt" type="button" data-act="open-reports">All Reports</button>' +
       '</div></div>';
+  }
+
+  // ---------- KURL-126: Instant Address Reveal, Per-Home Forwarding Inbox, 60-sec Walk-Through ----------
+  var INSTANT_REVEAL_SAMPLES = {
+    "1840 s bayshore blvd, tampa, fl 33629": {
+      address: "1840 S Bayshore Blvd", cityStateZip: "Tampa, FL 33629", photo: "p-oak",
+      yearBuilt: "2008", sqft: "3,420 sq ft", roof: "2020 Tile Roof · Permit #BLD-2020-31804",
+      hvac: "2022 Carrier 4-Ton · Permit #MEC-2022-11290",
+      utilities: "TECO Electric · City of Tampa Water · Frontier Fiber 5G",
+      value: "$1,490,000", tax: "$15,840/yr", bedsBaths: "4 bd · 3.5 ba"
+    },
+    "2914 w azeele st, tampa, fl 33609": {
+      address: "2914 W Azeele St", cityStateZip: "Tampa, FL 33609", photo: "p-ext",
+      yearBuilt: "1996", sqft: "2,680 sq ft", roof: "2018 Architectural Shingle · Permit #BLD-2018-09412",
+      hvac: "2021 Trane 3.5-Ton · Permit #MEC-2021-44102",
+      utilities: "TECO Electric · City of Tampa Water · Spectrum 1G",
+      value: "$1,085,000", tax: "$11,920/yr", bedsBaths: "4 bd · 3 ba"
+    },
+    "712 s davis blvd, tampa, fl 33606": {
+      address: "712 S Davis Blvd", cityStateZip: "Tampa, FL 33606", photo: "p-living",
+      yearBuilt: "2015", sqft: "3,110 sq ft", roof: "2015 Standing Seam Metal · Permit #BLD-2015-22190",
+      hvac: "2023 Lennox 4-Ton · Permit #MEC-2023-08415",
+      utilities: "TECO Electric · City of Tampa Water · Frontier Fiber 5G",
+      value: "$1,360,000", tax: "$14,410/yr", bedsBaths: "4 bd · 3.5 ba"
+    }
+  };
+
+  var FORWARD_EMAIL_SAMPLES = [
+    {
+      id: "fwd-hvac-9482", date: "Dec 19, 2026", isoDate: "2026-12-19",
+      from: "billing@danahvac-tampa.com", subject: "Invoice #INV-9482 · Trane XR16 Coil & Capacitor Service",
+      title: "HVAC Coil & Capacitor Service (Forwarded PDF)", pro: "Dana HVAC", cost: "$385", amountNum: 385,
+      category: "Maintenance (Schedule E Line 14)", systemAdded: { id: "appl-fwd-hvac", name: "Trane XR16 Capacitor Kit", brand: "Trane", model: "CPT02165", category: "HVAC", installed: "2026", warranty: "5-yr parts", shared: true },
+      docName: "Dana HVAC Invoice #INV-9482.pdf", docMeta: "Auto-parsed from 4821bayshore@truss.home · Dec 19, 2026"
+    },
+    {
+      id: "fwd-insp-4410", date: "Dec 19, 2026", isoDate: "2026-12-19",
+      from: "reports@bayshoreinspections.com", subject: "Updated Wind Mitigation & Roof Cert PDF",
+      title: "Wind Mitigation & Roof Certification (Forwarded PDF)", pro: "Bayshore Inspections", cost: "$175", amountNum: 175,
+      category: "Repair / Inspection (Schedule E Line 14)", systemAdded: null,
+      docName: "Wind Mitigation Cert #WM-4410.pdf", docMeta: "Auto-parsed from 4821bayshore@truss.home · Dec 19, 2026"
+    }
+  ];
+
+  var WALKTHROUGH_DEMO_ITEMS = [
+    { id: "wt-wolf", name: "Wolf 36 in Dual Fuel Range", brand: "Wolf", model: "DF36650/S/P", serial: "WF-2021-88310", room: "Kitchen", category: "Kitchen", installed: "2021", warranty: "Manual linked · 2-yr parts", replacementValue: 9800, shared: true },
+    { id: "wt-miele", name: "Miele Built-In Coffee System", brand: "Miele", model: "CVA 7845", serial: "ML-2022-40912", room: "Kitchen", category: "Kitchen", installed: "2022", warranty: "Manual linked · Active", replacementValue: 4650, shared: true },
+    { id: "wt-generac", name: "Generac 24kW Standby Generator", brand: "Generac", model: "7210", serial: "GN-2023-19044", room: "Exterior Utility", category: "Power", installed: "2023", warranty: "Manual linked · 5-yr limited", replacementValue: 6800, shared: true },
+    { id: "wt-pentair", name: "Pentair IntelliFlo3 VSF Pool Pump", brand: "Pentair", model: "011075", serial: "PN-2024-55210", room: "Pool Equipment", category: "Pool", installed: "2024", warranty: "Manual linked · 3-yr", replacementValue: 2150, shared: true }
+  ];
+
+  function findRevealRecord(rawAddr) {
+    var norm = String(rawAddr || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (!norm) return null;
+    if (INSTANT_REVEAL_SAMPLES[norm]) return INSTANT_REVEAL_SAMPLES[norm];
+    var keys = Object.keys(INSTANT_REVEAL_SAMPLES);
+    for (var i = 0; i < keys.length; i++) {
+      if (norm.indexOf(keys[i].split(",")[0]) !== -1 || keys[i].indexOf(norm) !== -1) return INSTANT_REVEAL_SAMPLES[keys[i]];
+    }
+    return null;
+  }
+
+  function renderInstantRevealSheet() {
+    var q = (activeSheet && activeSheet.query) || "";
+    var rec = activeSheet && activeSheet.record;
+    var notFound = !!(activeSheet && activeSheet.notFound);
+    var saved = state.savedHomes || [];
+    var chips = [
+      "1840 S Bayshore Blvd, Tampa, FL 33629",
+      "2914 W Azeele St, Tampa, FL 33609",
+      "712 S Davis Blvd, Tampa, FL 33606"
+    ];
+    var out = '<div class="rep-wrap">';
+    out += '<div class="field-row"><input class="input" id="revealAddrInput" type="text" value="' + esc(q) + '" placeholder="Enter street address, city, ZIP" aria-label="Property address">' +
+      '<button class="btn btn-black" type="button" data-act="run-instant-reveal">Reveal</button></div>';
+    out += '<div class="rev-chips">' + chips.map(function (c) {
+      return '<button class="rev-chip' + (q.toLowerCase() === c.toLowerCase() ? ' on' : '') + '" type="button" data-act="pick-reveal-sample" data-addr="' + esc(c) + '">' + esc(c.split(",")[0]) + '</button>';
+    }).join("") + '</div>';
+    if (rec) {
+      out += '<div class="rev-hero" style="' + photoBg(rec.photo || "p-oak") + '">' +
+        '<div class="rev-hero-addr">' + esc(rec.address) + '</div>' +
+        '<div class="rev-hero-sub">' + esc(rec.cityStateZip) + ' · ' + esc(rec.bedsBaths) + ' · Public record pre-filled</div>' +
+      '</div>';
+      out += '<div class="rev-grid">' +
+        '<div class="rev-stat"><span>Year Built</span><strong>' + esc(rec.yearBuilt) + '</strong></div>' +
+        '<div class="rev-stat"><span>Living Area</span><strong>' + esc(rec.sqft) + '</strong></div>' +
+        '<div class="rev-stat"><span>Estimated Value</span><strong>' + esc(rec.value) + '</strong></div>' +
+        '<div class="rev-stat"><span>Annual Property Tax</span><strong>' + esc(rec.tax) + '</strong></div>' +
+      '</div>';
+      out += '<div class="card card-pad">' +
+        kv("Roof Permit", rec.roof) +
+        kv("HVAC Permit", rec.hvac) +
+        kv("Local Utilities", rec.utilities) +
+      '</div>';
+      var alreadySaved = saved.some(function (h) { return h.address === rec.address; });
+      out += '<button class="btn btn-black btn-full" type="button" data-act="save-revealed-home">' + (alreadySaved ? 'Saved to My Homes' : 'Add to My Homes') + '</button>';
+    } else if (notFound) {
+      out += '<div class="card card-pad">' +
+        '<div class="row-title" style="margin-bottom:6px">No public record match for "' + esc(q) + '"</div>' +
+        '<div class="row-sub" style="margin-bottom:10px">Enter core details to start this Home Record.</div>' +
+        '<div class="field-row" style="margin-bottom:8px"><input class="input" id="manYear" type="text" placeholder="Year built (e.g. 2012)" aria-label="Year built"><input class="input" id="manSqft" type="text" placeholder="Sq ft (e.g. 2,400)" aria-label="Square feet"></div>' +
+        '<input class="input" id="manRoof" type="text" placeholder="Roof install year (e.g. 2020)" aria-label="Roof year" style="margin-bottom:10px">' +
+        '<button class="btn btn-black btn-full" type="button" data-act="save-manual-home">Create Home Record</button>' +
+      '</div>';
+    }
+    if (saved.length) {
+      out += '<div class="sec-label"><span>Added Homes (' + saved.length + ')</span></div><div class="card">' + saved.map(function (h) {
+        return '<div class="row"><div class="row-main"><span class="row-title">' + esc(h.address) + '</span><span class="row-sub">' + esc(h.cityStateZip || "Custom Record") + ' · Built ' + esc(h.yearBuilt) + ' · ' + esc(h.sqft) + '</span></div><span class="pill">Ready</span></div>';
+      }).join("") + '</div>';
+    }
+    out += '</div>';
+    return out;
+  }
+
+  function renderWalkthroughSheet() {
+    var audioOn = !!state.wtAudioOn;
+    var items = state.walkthroughItems || [];
+    var d = buildHomeExportData();
+    var invTotal = d.inventory.reduce(function (s, x) { return s + (x.replacementValue || 0); }, 0);
+    var addedTotal = items.reduce(function (s, x) { return s + (x.replacementValue || 0); }, 0);
+    var out = '<div class="rep-wrap">';
+    out += '<div class="wt-stage">' +
+      '<div class="wt-top"><span class="wt-timer">' + (items.length ? '0:60 · DONE' : '0:60') + '</span>' +
+        '<button class="wt-audio-btn" type="button" data-act="wt-toggle-audio">Audio: ' + (audioOn ? 'On' : 'Off') + '</button></div>' +
+      '<div class="wt-frame">' +
+        '<div class="wt-frame-t">' + (items.length ? items.length + ' appliances captured' : 'Walk kitchen, utility &amp; exterior') + '</div>' +
+        '<div class="wt-frame-s">' + (items.length ? 'Models, manuals, and replacement values added to Home Record' : 'Single continuous sweep · auto-detects brand, model &amp; replacement value') + '</div>' +
+      '</div>' +
+      '<button class="btn btn-full" style="background:#F8F7F3;color:#18222C;border:0;font-weight:600" type="button" data-act="run-walkthrough-demo">' + (items.length ? 'Re-run 60-sec Walk-Through Demo' : 'Run 60-sec Walk-Through Demo') + '</button>' +
+    '</div>';
+    if (items.length) {
+      out += '<div class="card">' + items.map(function (it) {
+        return '<div class="wt-res-item"><div><div class="row-title">' + esc(it.name) + '</div><div class="row-sub">' + esc(it.room) + ' · Model ' + esc(it.model) + ' · ' + esc(it.warranty) + '</div></div><strong>$' + it.replacementValue.toLocaleString() + '</strong></div>';
+      }).join("") + '</div>';
+      out += '<div class="wt-tot-bar"><span>Added to Insurance Inventory</span><span>+$' + addedTotal.toLocaleString() + ' (Total $' + invTotal.toLocaleString() + ')</span></div>';
+      out += '<button class="btn btn-black btn-full" type="button" data-act="open-reports">Open Insurance Inventory Export</button>';
+    }
+    out += '</div>';
+    return out;
+  }
+
+  function renderForwardingInboxCard() {
+    var fwds = state.forwardedEmails || [];
+    var out = '<div class="inbox-card">' +
+      '<div class="inbox-hd"><span class="inbox-kicker">Per-Home Forwarding Inbox</span><span class="pill">' + (fwds.length ? fwds.length + ' parsed' : 'Auto-file active') + '</span></div>' +
+      '<div class="inbox-addr">4821bayshore@truss.home</div>' +
+      '<div class="inbox-btns">' +
+        '<button class="inbox-btn alt" type="button" data-act="copy-inbox-addr">Copy address</button>' +
+        '<button class="inbox-btn" type="button" data-act="simulate-forward-email">Simulate forwarded email</button>' +
+      '</div>';
+    if (fwds.length) {
+      out += fwds.map(function (em) {
+        return '<div class="inbox-parsed"><span class="inbox-parsed-t">' + esc(em.title) + ' · ' + esc(em.cost) + '</span>' +
+          '<span class="inbox-parsed-s">From ' + esc(em.from) + ' · Filed to Timeline, Documents &amp; Exports</span></div>';
+      }).join("");
+    }
+    out += '</div>';
+    return out;
   }
 
   function renderPermissionsSheet() {
@@ -3303,6 +3525,89 @@ a.btn { text-decoration: none; }
     }
     if (act === "open-perms") { activeSheet = { type: "perms" }; render(); return true; }
     if (act === "open-reports") { activeSheet = { type: "reports" }; render(); return true; }
+    if (act === "open-instant-reveal") {
+      var defSample = "1840 S Bayshore Blvd, Tampa, FL 33629";
+      activeSheet = { type: "instant-reveal", query: defSample, record: findRevealRecord(defSample), notFound: false };
+      render(); return true;
+    }
+    if (act === "pick-reveal-sample") {
+      var addrS = el.dataset.addr || "";
+      activeSheet = { type: "instant-reveal", query: addrS, record: findRevealRecord(addrS), notFound: false };
+      render(); return true;
+    }
+    if (act === "run-instant-reveal") {
+      var inp = document.getElementById("revealAddrInput");
+      var qVal = inp ? inp.value.trim() : "";
+      var found = findRevealRecord(qVal);
+      activeSheet = { type: "instant-reveal", query: qVal, record: found, notFound: !found && qVal.length > 0 };
+      render(); return true;
+    }
+    if (act === "save-revealed-home") {
+      if (activeSheet && activeSheet.record) {
+        state.savedHomes = state.savedHomes || [];
+        if (!state.savedHomes.some(function (h) { return h.address === activeSheet.record.address; })) {
+          state.savedHomes.unshift(activeSheet.record);
+        }
+        saveState(); render(); showToast("Added " + activeSheet.record.address);
+      }
+      return true;
+    }
+    if (act === "save-manual-home") {
+      var mAddr = (activeSheet && activeSheet.query) || "New Property";
+      var mYr = (document.getElementById("manYear") && document.getElementById("manYear").value.trim()) || "2012";
+      var mSq = (document.getElementById("manSqft") && document.getElementById("manSqft").value.trim()) || "2,400 sq ft";
+      var mRf = (document.getElementById("manRoof") && document.getElementById("manRoof").value.trim()) || "2020";
+      state.savedHomes = state.savedHomes || [];
+      state.savedHomes.unshift({ address: mAddr, cityStateZip: "Manual Entry", yearBuilt: mYr, sqft: mSq, roof: mRf + " Roof" });
+      activeSheet = { type: "instant-reveal", query: "", record: null, notFound: false };
+      saveState(); render(); showToast("Created Home Record for " + mAddr);
+      return true;
+    }
+    if (act === "copy-inbox-addr") {
+      var addrTxt = "4821bayshore@truss.home";
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addrTxt); } catch (e) {}
+      window.__lastCopied = addrTxt;
+      showToast("Copied 4821bayshore@truss.home");
+      return true;
+    }
+    if (act === "simulate-forward-email") {
+      state.forwardedEmails = state.forwardedEmails || [];
+      var nextEm = FORWARD_EMAIL_SAMPLES[state.forwardedEmails.length % FORWARD_EMAIL_SAMPLES.length];
+      var already = state.forwardedEmails.some(function (x) { return x.id === nextEm.id; });
+      if (!already) {
+        state.forwardedEmails.unshift(nextEm);
+        state.pastRecords = state.pastRecords || [];
+        state.pastRecords.unshift({ date: nextEm.date, title: nextEm.title, pro: nextEm.pro, cost: nextEm.cost });
+        if (nextEm.systemAdded) {
+          var qx = qxEnsure();
+          if (!qx.appliances.some(function (a) { return a.id === nextEm.systemAdded.id; })) {
+            qx.appliances.push(nextEm.systemAdded);
+          }
+        }
+        saveState(); render();
+        showToast("Auto-parsed: " + nextEm.docName);
+      } else {
+        showToast("All sample forwarded emails already parsed");
+      }
+      return true;
+    }
+    if (act === "open-walkthrough") { activeSheet = { type: "walkthrough" }; render(); return true; }
+    if (act === "wt-toggle-audio") { state.wtAudioOn = !state.wtAudioOn; saveState(); render(); return true; }
+    if (act === "run-walkthrough-demo") {
+      state.walkthroughItems = WALKTHROUGH_DEMO_ITEMS.slice();
+      var qx2 = qxEnsure();
+      WALKTHROUGH_DEMO_ITEMS.forEach(function (item) {
+        if (!qx2.appliances.some(function (a) { return a.id === item.id; })) {
+          qx2.appliances.push({
+            id: item.id, name: item.name, brand: item.brand, model: item.model,
+            category: item.category, installed: item.installed, warranty: item.warranty, shared: true
+          });
+        }
+      });
+      saveState(); render();
+      showToast("4 appliances added (+$23,400 replacement value)");
+      return true;
+    }
     if (act === "ws-staff-toggle") { ensureWorkspaceState(); state.wsStaffOpen = !state.wsStaffOpen; saveState(); render(); return true; }
     if (act === "rep-redact-toggle") { ensureWorkspaceState(); state.repRedact = !(state.repRedact !== false); saveState(); render(); return true; }
     if (act === "rep-run") { runReportExport(el.dataset.kind, el.dataset.fmt); return true; }
@@ -3530,27 +3835,32 @@ a.btn { text-decoration: none; }
     var docRows = PROP_DOCS.map(function (d) {
       return '<div class="row"><div class="row-main"><span class="row-title">' + esc(d.name) + '</span><span class="row-sub">' + esc(d.meta) + '</span></div><div class="row-right"><button class="btn btn-outline btn-sm" data-act="view-doc" data-id="' + d.id + '">View</button><button class="btn btn-outline btn-sm" data-act="share-doc" data-id="' + d.id + '">Share</button></div></div>';
     }).join("");
-    var docBody = '<div class="card">' + docRows + '</div>' + renderVaultExtras() + qxBlueprintBlock("docs") + '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="open-share">Share Home Record</button>';
+    var fwdDocRows = (state.forwardedEmails || []).map(function (em) {
+      return '<div class="row"><div class="row-main"><span class="row-title">' + esc(em.docName) + '</span><span class="row-sub">' + esc(em.docMeta) + '</span></div><div class="row-right"><span class="pill pill-dark">Auto-parsed</span></div></div>';
+    }).join("");
+    var docBody = renderForwardingInboxCard() + '<div class="card">' + fwdDocRows + docRows + '</div>' + renderVaultExtras() + qxBlueprintBlock("docs") + '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="open-share">Share Home Record</button>';
     var verifiedCount = tl.length;
     return '<div class="page">' +
-      '<div class="photo-banner" style="' + photoBg(getHomePhoto()) + '"><button class="pb-photo-btn" data-act="open-home-photo">Update photo</button><h1 class="pb-title">4821 Bayshore Blvd</h1><p class="pb-sub">Tampa, FL 33629 · Verified Home Record</p></div>' +
-      '<div class="hr-action-bar">' +
+      '<div class="photo-banner" style="' + photoBg(getHomePhoto()) + '"><button class="pb-add-btn" type="button" data-act="open-instant-reveal">+ Add home</button><button class="pb-photo-btn" data-act="open-home-photo">Update photo</button><h1 class="pb-title">4821 Bayshore Blvd</h1><p class="pb-sub">Tampa, FL 33629 · Verified Home Record</p></div>' +
+      '<div class="hr-action-bar three">' +
         '<button class="hr-action-btn primary" type="button" data-act="open-perms">Share &amp; Access</button>' +
         '<button class="hr-action-btn secondary" type="button" data-act="open-reports">Reports &amp; Export</button>' +
+        '<button class="hr-action-btn secondary" type="button" data-act="open-walkthrough">60-sec Walk-Through</button>' +
       '</div>' +
+      renderForwardingInboxCard() +
       '<div class="metrics">' +
       '<div class="metric"><span class="metric-val">' + qxSystemsCount() + '</span><span class="metric-lbl">Systems</span></div>' +
       '<div class="metric"><span class="metric-val">' + verifiedCount + '</span><span class="metric-lbl">Verified records</span></div>' +
       '<div class="metric"><span class="metric-val">100%</span><span class="metric-lbl">Record ready</span></div></div>' +
       '<div class="section"><div class="psec-list">' +
-      propSection("systems", "Systems & Appliances", qxSystemsCount() + " systems · install year, warranty, next service", '<div class="card">' + sysRows + '</div>' + qxAddApplianceBtn() + visToggle("warranties"), visTag("systems")) +
+      propSection("systems", "Systems & Appliances", qxSystemsCount() + " systems · install year, warranty, next service", '<div class="card">' + sysRows + '</div><div class="sys-dual-btns">' + qxAddApplianceBtn() + '<button class="btn btn-black btn-full" type="button" data-act="open-walkthrough">60-sec Walk-Through</button></div>' + visToggle("warranties"), visTag("systems")) +
       propSection("permits", "Permits & Inspections", "4 verified · City of Tampa", '<div class="card">' + permRows + '</div>', visTag("permits")) +
       propSection("timeline", "Service Timeline & Verified Receipts", verifiedCount + " completed jobs with receipts", tlBody + visToggle("timeline"), visTag("timeline")) +
       propSection("providers", "Current Service Providers", "3 pros tied to this home", provBody + visToggle("providers"), visTag("providers")) +
       propSection("utilities", "Utilities & Services", "Electric · Water · Trash · Recycling · Fiber", renderUtilitiesBlock({ electric: "TECO Tampa Electric · avg $195/mo", water: "City of Tampa Water Dept", gas: "TECO Peoples Gas (Natural Gas)", trash: "City of Tampa Solid Waste · Mon & Thu", recycling: "City of Tampa Curbside · Thu (Blue cart)", internet: "Frontier Fiber (up to 5 Gbps · Active), Spectrum (1 Gbps), T-Mobile 5G" }), "Public record") +
       propSection("neighborhood", "Neighborhood Insights", "ZIP 33629 · anonymized", nbBody, visTag("neighborhood")) +
       propSection("value", "Valuation, Tax & Equity", "Estimated $1,240,000", valBody, visTag("value")) +
-      propSection("docs", "Documents", (6 + (qxEnsure().blueprint ? 1 : 0)) + " documents · share Home Record", docBody + visToggle("docs"), visTag("docs")) +
+      propSection("docs", "Documents", (6 + (qxEnsure().blueprint ? 1 : 0) + (state.forwardedEmails || []).length) + " documents · 4821bayshore@truss.home", docBody + visToggle("docs"), visTag("docs")) +
       renderExtraPropertySections() +
       '</div></div></div>';
   }
@@ -4537,6 +4847,12 @@ a.btn { text-decoration: none; }
     } else if (activeSheet.type === "reports") {
       title = "Reports & Export";
       body = renderReportsSheet();
+    } else if (activeSheet.type === "instant-reveal") {
+      title = "Instant Address Lookup";
+      body = renderInstantRevealSheet();
+    } else if (activeSheet.type === "walkthrough") {
+      title = "60-sec Walk-Through";
+      body = renderWalkthroughSheet();
     } else if (activeSheet.type === "report-preview") {
       title = activeSheet.title || "Report Preview";
       body = renderReportPreviewSheet(activeSheet);
