@@ -1518,47 +1518,62 @@ a.btn { text-decoration: none; }
 </style>
 
 <style id="tvb-css">
-.tvb-wrap{display:flex;flex-direction:column;gap:14px}
-.tvb-stage{border-radius:14px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid #E4DED4}
+.tvb-sheet-hd{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:#F8F7F3;border-bottom:1px solid #DED9CF;font-family:"Public Sans",-apple-system,sans-serif}.tvb-sheet-ey{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#66645E;margin-bottom:4px}.tvb-sheet-tt{font-size:18px;font-weight:600;letter-spacing:-.02em;color:#18222C}.tvb-sheet-x{width:32px;height:32px;border:1px solid #DED9CF;border-radius:6px;background:#FFFFFF;color:#18222C;font-size:18px;line-height:1;cursor:pointer}.tvb-sheet-bd{background:#F8F7F3;padding:24px;color:#18222C}.tvb-wrap{display:flex;flex-direction:column;gap:18px;background:#F8F7F3;color:#18222C;max-width:760px;margin:0 auto;font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.tvb-stage{padding:26px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;border-top:1px solid #DED9CF;border-bottom:1px solid #DED9CF}
 .tvb-stage.light{background:#F8F7F3}
-.tvb-stage.dark{background:#18222C;border-color:#18222C}
-.tvb-stage-lbl{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#66645E}
-.tvb-stage.dark .tvb-stage-lbl{color:#EEEAE2}
-.tvb-badge{display:inline-flex;align-items:stretch;border-radius:10px;overflow:hidden;text-decoration:none;cursor:pointer;border:1px solid #263849;background:#FFFFFF;font-family:inherit;padding:0;max-width:100%}
-.tvb-badge .tvb-mark{background:#263849;color:#F8F7F3;display:flex;align-items:center;gap:7px;padding:10px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.tvb-stage.dark{background:#18222C;border-color:#263849}
+.tvb-stage-lbl{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#66645E}
+.tvb-stage.dark .tvb-stage-lbl{color:#D9D4C9}
+.tvb-badge{display:inline-flex;align-items:stretch;border-radius:6px;overflow:hidden;text-decoration:none;cursor:pointer;border:1px solid #263849;background:#FFFFFF;font-family:"Public Sans",-apple-system,sans-serif;padding:0;max-width:100%}
+.tvb-badge .tvb-mark{background:#263849;color:#F8F7F3;display:flex;align-items:center;gap:7px;padding:10px 13px;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .tvb-badge .tvb-mark svg{display:block}
-.tvb-badge .tvb-txt{display:flex;flex-direction:column;justify-content:center;padding:7px 12px;text-align:left;background:#FFFFFF;color:#2B2B29;min-width:0}
+.tvb-badge .tvb-txt{display:flex;flex-direction:column;justify-content:center;padding:8px 13px;text-align:left;background:#FFFFFF;color:#18222C;min-width:0}
 .tvb-badge .tvb-t1{font-size:12.5px;font-weight:600;line-height:1.25}
 .tvb-badge .tvb-t2{font-size:11.5px;color:#66645E;line-height:1.25}
 .tvb-badge.dark{border-color:#EEEAE2}
 .tvb-badge.dark .tvb-mark{background:#F8F7F3;color:#18222C}
 .tvb-badge.dark .tvb-txt{background:#263849;color:#F8F7F3}
-.tvb-badge.dark .tvb-t2{color:#EEEAE2}
-.tvb-seg{display:inline-flex;border:1px solid #E4DED4;border-radius:999px;padding:2px;background:#FFFFFF;align-self:flex-start}
-.tvb-seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font:600 12.5px inherit;color:#66645E;cursor:pointer}
+.tvb-badge.dark .tvb-t2{color:#D9D4C9}
+.tvb-seg{display:inline-flex;border:1px solid #D9D4C9;border-radius:6px;overflow:hidden;background:#F8F7F3;align-self:flex-start}
+.tvb-seg button{border:0;border-right:1px solid #D9D4C9;background:transparent;padding:7px 14px;border-radius:0;font:600 12px/1 "Public Sans",-apple-system,sans-serif;color:#66645E;cursor:pointer}
+.tvb-seg button:last-child{border-right:0}
 .tvb-seg button.on{background:#263849;color:#F8F7F3}
-.tvb-code{display:block;background:#18222C;color:#F8F7F3;border-radius:10px;padding:11px 12px;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all;margin:0}
-.tvb-lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#66645E;margin:2px 0 -6px}
+.tvb-lbl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#66645E;margin:4px 0 -10px}
+.tvb-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #DED9CF}
+.tvb-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:8px 12px;font:600 12px/1 "Public Sans",-apple-system,sans-serif;color:#66645E;cursor:pointer;margin-bottom:-1px}
+.tvb-tabs button.on{color:#18222C;border-bottom-color:#263849}
+.tvb-step{font-size:13px;color:#2B2B29;line-height:1.45;margin:0}
+.tvb-code{display:block;background:#18222C;color:#F8F7F3;border-radius:6px;padding:12px 14px;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all;margin:0}
 .tvb-actions{display:flex;gap:8px;flex-wrap:wrap}
-.tvb-actions .btn{flex:1 1 140px}
-.tvb-url{display:flex;align-items:center;gap:8px;background:#EEEAE2;border-radius:10px;padding:8px 12px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:#263849;word-break:break-all}
-.tvb-prof{background:#F8F7F3;border:1px solid #E4DED4;border-radius:16px;padding:20px 18px;margin-bottom:12px}
-.tvb-prof-top{display:flex;justify-content:center;margin-bottom:16px}
-.tvb-name{font:400 28px/1.1 "Playfair Display",Georgia,serif;color:#18222C;margin:0 0 4px;text-align:center}
-.tvb-trade{font-size:13px;color:#66645E;text-align:center;margin:0 0 16px}
-.tvb-rows{background:#FFFFFF;border:1px solid #E4DED4;border-radius:12px;overflow:hidden}
-.tvb-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #EEEAE2;font-size:13.5px;color:#2B2B29}
+.tvb-btn{appearance:none;border:1px solid #263849;border-radius:6px;padding:10px 14px;font:600 12.5px/1.1 "Public Sans",-apple-system,sans-serif;cursor:pointer;text-align:center;flex:1 1 130px}
+.tvb-btn.primary{background:#263849;color:#F8F7F3}
+.tvb-btn.ghost{background:#F8F7F3;color:#263849}
+.tvb-dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tvb-qr-row{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #DED9CF;border-bottom:1px solid #DED9CF}
+.tvb-qr-box{flex:0 0 88px;width:88px;height:88px;background:#FFFFFF;border:1px solid #DED9CF;padding:6px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.tvb-qr-box svg{width:100%;height:100%;display:block}
+.tvb-qr-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.tvb-qr-title{font-size:13.5px;font-weight:600;color:#18222C;margin:0}
+.tvb-qr-sub{font-size:12px;color:#66645E;line-height:1.4;margin:0}
+.tvb-url{padding:10px 0;border-bottom:1px solid #DED9CF;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:#263849;word-break:break-all}
+.tvb-prof{background:#F8F7F3;color:#18222C;max-width:760px;margin:0 auto 20px;font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.tvb-prof-top{display:flex;justify-content:flex-start;margin-bottom:20px}
+.tvb-name{font:600 28px/1.12 "Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.025em;color:#18222C;margin:0 0 6px;text-align:left}
+.tvb-trade{font-size:13.5px;color:#66645E;text-align:left;margin:0 0 22px}
+.tvb-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #D9D4C9;border-bottom:1px solid #D9D4C9;margin-bottom:18px}
+.tvb-stat{padding:18px 16px 18px 0}
+.tvb-stat:last-child{padding:18px 0 18px 16px;border-left:1px solid #D9D4C9}
+.tvb-stat b{display:block;font:600 36px/1 "Public Sans",-apple-system,sans-serif;letter-spacing:-.035em;color:#18222C;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.tvb-stat span{font-size:12px;color:#66645E;line-height:1.35;display:block}
+.tvb-rows{border-bottom:1px solid #D9D4C9}
+.tvb-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #E4DED4;font-size:13.5px;color:#18222C}
 .tvb-row:first-child{border-top:0}
 .tvb-row .k{color:#66645E}
 .tvb-row .v{font-weight:600;color:#18222C;text-align:right}
-.tvb-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.tvb-stat{background:#FFFFFF;border:1px solid #E4DED4;border-radius:12px;padding:14px}
-.tvb-stat b{display:block;font:400 30px/1 "Playfair Display",Georgia,serif;color:#263849;margin-bottom:6px}
-.tvb-stat span{font-size:12px;color:#66645E;line-height:1.35;display:block}
-.tvb-scope{font-size:12px;color:#66645E;line-height:1.45;margin:12px 2px 0;text-align:center}
-.tvb-revoked .tvb-mark{background:#66645E}
-@media (max-width:420px){.tvb-badge{width:100%}.tvb-badge .tvb-mark{padding:9px 9px;font-size:12px}.tvb-badge .tvb-txt{padding:6px 9px}.tvb-badge .tvb-t1{font-size:11.5px}.tvb-badge .tvb-t2{font-size:10.5px}}
+.tvb-scope{font-size:12px;color:#66645E;line-height:1.45;margin:14px 0 0;text-align:left}
+@media (max-width:420px){.tvb-badge{width:100%}.tvb-badge .tvb-mark{padding:9px;font-size:12px}.tvb-badge .tvb-txt{padding:6px 9px}.tvb-badge .tvb-t1{font-size:11.5px}.tvb-badge .tvb-t2{font-size:10.5px}.tvb-dl-grid{grid-template-columns:1fr}.tvb-qr-row{flex-direction:column;align-items:flex-start}}
 </style>
+
 </head>
 <body>
 <div id="app"></div>
@@ -3231,7 +3246,7 @@ a.btn { text-decoration: none; }
 
   function renderRealtorExtras() {
     var openBody = '<div class="card">' +
-      '<div class="row"><div class="row-main"><span class="row-title">3120 W Jetton · Open to offers</span><span class="row-sub">Reach $1.35M · Roof 2021 · HVAC 2022</span></div><button class="btn btn-black btn-sm" data-act="realtor-offer">Send inquiry</button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">3120 W Jetton · Open to offers</span><span class="row-sub">Reach $1.42M · Roof 2021 · HVAC 2022</span></div><button class="btn btn-black btn-sm" data-act="realtor-offer">Send inquiry</button></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">714 S Boulevard · Pre-listing</span><span class="row-sub">Seller requested verified prep scope</span></div><button class="btn btn-outline btn-sm" data-act="realtor-offer">Connect</button></div>' +
       '</div>';
     var credBody = '<div class="card card-pad">' + kv("Verified buyer credits", "8 active") + kv("Request templates", "Ask seller to share record · Post-close check-in") + '</div>';
@@ -9245,55 +9260,184 @@ document.addEventListener("click", function (e) {
     window.TrussTalk.open = function () { d2RenderTalkTools(); return origOpen.apply(this, arguments); };
   })();
 
-  // ---------- Truss Verified contractor website badge + public verification page (Dec 20, 2026) ----------
-  var TVB = { slug: "suncoast-hvac", name: "Suncoast HVAC", jobs: 126 };
+  // ---------- Truss Verified contractor website badge + Download & Embed Kit + Verification Page (Dec 20, 2026) ----------
+  var TVB = { slug: "suncoast-hvac", name: "Suncoast HVAC", jobs: 126, url: "https://truss.homes/verify/suncoast-hvac" };
+  var TVB_GUIDE = {
+    html: { step: "Paste into your website footer, header, or about page HTML.", code: function(dark){ return '<script src="https://truss.homes/badge/' + TVB.slug + '.js"' + (dark ? ' data-theme="dark"' : '') + ' async><' + '/script>'; } },
+    wordpress: { step: "Appearance > Widgets (or Block Editor) > Custom HTML block > paste snippet > Update.", code: function(dark){ return '<script src="https://truss.homes/badge/' + TVB.slug + '.js"' + (dark ? ' data-theme="dark"' : '') + ' async><' + '/script>'; } },
+    wix: { step: "Add Elements > Embed Code > Embed HTML > paste snippet > Apply.", code: function(dark){ return '<script src="https://truss.homes/badge/' + TVB.slug + '.js"' + (dark ? ' data-theme="dark"' : '') + ' async><' + '/script>'; } },
+    squarespace: { step: "Edit section > Add Block > Code > paste snippet > Save.", code: function(dark){ return '<script src="https://truss.homes/badge/' + TVB.slug + '.js"' + (dark ? ' data-theme="dark"' : '') + ' async><' + '/script>'; } },
+    email: { step: "Download the PNG below or paste this linked HTML block into Gmail or Outlook signature settings.", code: function(){ return '<a href="' + TVB.url + '" style="display:inline-block;padding:8px 12px;border:1px solid #263849;border-radius:6px;background:#263849;color:#F8F7F3;font:600 12px/1.3 sans-serif;text-decoration:none">Truss Verified · 126 verified jobs · FL #CAC1821044</a>'; } }
+  };
   function tvbMark(dark) {
     var c = dark ? "#18222C" : "#F8F7F3";
     return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linejoin="round"/><path d="m9 15 2.2 2.2L15.5 13" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
   function tvbBadge(dark, act) {
-    return '<button type="button" class="tvb-badge' + (dark ? ' dark' : '') + '"' + (act ? ' data-act="' + act + '"' : '') + ' aria-label="Truss Verified, Logged to Home Records, ' + TVB.jobs + ' Verified Jobs. Opens the public verification page.">' +
+    return '<button type="button" class="tvb-badge' + (dark ? ' dark' : '') + '"' + (act ? ' data-act="' + act + '"' : '') + ' aria-label="Truss Verified, Logged to Home Records, ' + TVB.jobs + ' Verified Jobs.">' +
       '<span class="tvb-mark">' + tvbMark(dark) + 'TRUSS</span>' +
-      '<span class="tvb-txt"><span class="tvb-t1">Truss Verified &middot; Logged to Home Records</span><span class="tvb-t2">' + TVB.jobs + ' Verified Jobs &middot; View verification</span></span></button>';
+      '<span class="tvb-txt"><span class="tvb-t1">Truss Verified · Logged to Home Records</span><span class="tvb-t2">' + TVB.jobs + ' Verified Jobs · View verification</span></span></button>';
   }
-  function tvbSnippet() {
-    return '<script src="https://truss.homes/badge/' + TVB.slug + '.js" async><\/script>';
+  function tvbBadgeSvg(theme) {
+    var dark = theme === "dark";
+    var border = dark ? "#EEEAE2" : "#263849", markBg = dark ? "#F8F7F3" : "#263849", markFg = dark ? "#18222C" : "#F8F7F3";
+    var txtBg = dark ? "#263849" : "#FFFFFF", t1 = dark ? "#F8F7F3" : "#18222C", t2 = dark ? "#D9D4C9" : "#66645E";
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="54" viewBox="0 0 320 54">'
+      + '<rect x="0.5" y="0.5" width="319" height="53" rx="6" fill="' + txtBg + '" stroke="' + border + '"/>'
+      + '<path d="M6,1 H96 V53 H6 Q1,53 1,48 V6 Q1,1 6,1 Z" fill="' + markBg + '"/>'
+      + '<text x="20" y="32" fill="' + markFg + '" font-family="Public Sans,-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">TRUSS</text>'
+      + '<text x="110" y="24" fill="' + t1 + '" font-family="Public Sans,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="600">Truss Verified</text>'
+      + '<text x="110" y="40" fill="' + t2 + '" font-family="Public Sans,-apple-system,Segoe UI,sans-serif" font-size="11.5">126 verified jobs · FL #CAC1821044</text>'
+      + '</svg>';
+  }
+  function tvbQrMatrix(text) {
+    var bytes = []; for (var i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i) & 255);
+    var size = 29, ecLen = 15, dataCap = 55, bits = [];
+    function pb(v, l){ for (var b = l - 1; b >= 0; b--) bits.push((v >>> b) & 1); }
+    pb(4, 4); pb(bytes.length, 8); for (var i = 0; i < bytes.length; i++) pb(bytes[i], 8);
+    pb(0, Math.min(4, dataCap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    var pad = [236, 17], pi = 0; while (bits.length < dataCap * 8) pb(pad[pi++ % 2], 8);
+    var data = []; for (var i = 0; i < bits.length; i += 8) { var v = 0; for (var b = 0; b < 8; b++) v = (v << 1) | bits[i + b]; data.push(v); }
+    var gfExp = new Array(512), gfLog = new Array(256), x = 1;
+    for (var i = 0; i < 255; i++) { gfExp[i] = x; gfLog[x] = i; x <<= 1; if (x & 256) x ^= 285; }
+    for (var i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+    function gm(a, b){ return (a && b) ? gfExp[gfLog[a] + gfLog[b]] : 0; }
+    var gen = [1];
+    for (var i = 0; i < ecLen; i++) { var ng = new Array(gen.length + 1).fill(0); for (var j = 0; j < gen.length; j++) { ng[j] ^= gen[j]; ng[j + 1] ^= gm(gen[j], gfExp[i]); } gen = ng; }
+    var rem = data.concat(new Array(ecLen).fill(0));
+    for (var i = 0; i < data.length; i++) { var c = rem[i]; if (c) for (var j = 0; j < gen.length; j++) rem[i + j] ^= gm(gen[j], c); }
+    var cw = data.concat(rem.slice(data.length)), m = [], res = [];
+    for (var r = 0; r < size; r++) { m.push(new Array(size).fill(0)); res.push(new Array(size).fill(false)); }
+    function sm(r, c, v){ if (r >= 0 && r < size && c >= 0 && c < size) { m[r][c] = v ? 1 : 0; res[r][c] = true; } }
+    function fnd(tr, tc){ for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) { var r = tr + dr, c = tc + dc; if (r < 0 || r >= size || c < 0 || c >= size) continue; sm(r, c, (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4))); } }
+    fnd(0, 0); fnd(0, size - 7); fnd(size - 7, 0);
+    for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) sm(22 + dr, 22 + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+    for (var i = 8; i < size - 8; i++) { sm(6, i, i % 2 === 0); sm(i, 6, i % 2 === 0); }
+    sm(size - 8, 8, 1);
+    for (var i = 0; i < 9; i++) { if (!res[8][i]) res[8][i] = true; if (!res[i][8]) res[i][8] = true; }
+    for (var i = 0; i < 8; i++) { res[8][size - 1 - i] = true; res[size - 1 - i][8] = true; }
+    var bi = 0, dir = -1;
+    for (var col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (var row = (dir < 0 ? size - 1 : 0); (dir < 0 ? row >= 0 : row < size); row += dir) {
+        for (var k = 0; k < 2; k++) {
+          var c = col - k;
+          if (!res[row][c]) { var b = (bi < cw.length * 8) ? ((cw[bi >>> 3] >>> (7 - (bi & 7))) & 1) : 0; bi++; if ((row + c) % 2 === 0) b ^= 1; m[row][c] = b; }
+        }
+      }
+      dir = -dir;
+    }
+    var fmt = 0x77c4, fp1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]], fp2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+    for (var i = 0; i < 15; i++) { var b = (fmt >>> (14 - i)) & 1; m[fp1[i][0]][fp1[i][1]] = b; m[fp2[i][0]][fp2[i][1]] = b; }
+    return m;
+  }
+  function tvbQrSvg(url, px) {
+    var m = tvbQrMatrix(url), n = m.length, q = 3, tot = n + q * 2, d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (m[r][c]) d += "M" + (c + q) + "," + (r + q) + "h1v1h-1z";
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 ' + tot + ' ' + tot + '" shape-rendering="crispEdges"><rect width="' + tot + '" height="' + tot + '" fill="#FFFFFF"/><path d="' + d + '" fill="#263849"/></svg>';
+  }
+  function tvbTriggerDl(blob, filename) {
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    showToast("Downloaded " + filename);
+  }
+  function tvbDlSvg(svgStr, filename) {
+    tvbTriggerDl(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }), filename);
+  }
+  function tvbDlPng(svgStr, w, h, filename) {
+    var canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext("2d"), img = new Image();
+    var url = URL.createObjectURL(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }));
+    img.onload = function(){ ctx.drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url); canvas.toBlob(function(b){ if (b) tvbTriggerDl(b, filename); }, "image/png"); };
+    img.src = url;
   }
   function tvbBody() {
     var dark = !!state.tvbDark;
-    return '<div class="tvb-wrap">' +
-      '<div class="tvb-seg" role="group" aria-label="Badge theme"><button type="button" class="' + (dark ? '' : 'on') + '" data-act="tvb-theme" data-theme="light" aria-pressed="' + (!dark) + '">Light embed</button><button type="button" class="' + (dark ? 'on' : '') + '" data-act="tvb-theme" data-theme="dark" aria-pressed="' + dark + '">Dark embed</button></div>' +
-      '<div class="tvb-stage ' + (dark ? 'dark' : 'light') + '"><span class="tvb-stage-lbl">Live preview on ' + (dark ? 'a dark' : 'a light') + ' contractor website</span>' + tvbBadge(dark, "tvb-open") + '</div>' +
-      '<div class="tvb-lbl">One-line embed</div><code class="tvb-code" id="tvbCode">' + esc(tvbSnippet()) + '</code>' +
-      '<div class="tvb-actions"><button class="btn btn-black" type="button" data-act="tvb-copy">Copy embed code</button><button class="btn btn-outline" type="button" data-act="tvb-open">Preview verification page</button></div>' +
-      '<div class="tvb-url">truss.homes/verify/' + TVB.slug + '</div>' +
-      '</div>';
+    var tab = state.tvbTab || "html";
+    var g = TVB_GUIDE[tab] || TVB_GUIDE.html;
+    return '<div class="tvb-wrap">'
+      + '<div class="tvb-seg" role="group" aria-label="Badge theme">'
+      + '<button type="button" class="' + (dark ? '' : 'on') + '" data-act="tvb-theme" data-theme="light">Light</button>'
+      + '<button type="button" class="' + (dark ? 'on' : '') + '" data-act="tvb-theme" data-theme="dark">Dark</button>'
+      + '</div>'
+      + '<div class="tvb-stage ' + (dark ? 'dark' : 'light') + '"><span class="tvb-stage-lbl">Live badge preview</span>' + tvbBadge(dark, "tvb-open") + '</div>'
+      + '<div class="tvb-lbl">Website embed · 1-step install</div>'
+      + '<div class="tvb-tabs" id="tvb-tabs">'
+      + ['html','wordpress','wix','squarespace','email'].map(function(k){
+          var lbl = {html:'HTML',wordpress:'WordPress',wix:'Wix',squarespace:'Squarespace',email:'Email Signature'}[k];
+          return '<button type="button" data-act="tvb-tab" data-g="' + k + '" class="' + (tab === k ? 'on' : '') + '">' + lbl + '</button>';
+        }).join('')
+      + '</div>'
+      + '<p class="tvb-step">' + esc(g.step) + '</p>'
+      + '<code class="tvb-code" id="tvbCode">' + esc(g.code(dark)) + '</code>'
+      + '<div class="tvb-actions">'
+      + '<button type="button" class="tvb-btn primary" data-act="tvb-copy">Copy embed code</button>'
+      + '<button type="button" class="tvb-btn ghost" id="tvb-prev" data-act="tvb-open">Preview verification page</button>'
+      + '</div>'
+      + '<div class="tvb-lbl">Download badge files</div>'
+      + '<div class="tvb-dl-grid">'
+      + '<button type="button" class="tvb-btn ghost" id="tvb-dl-svg-l" data-act="tvb-dl" data-dl="svg-l">Download SVG (Light)</button>'
+      + '<button type="button" class="tvb-btn ghost" id="tvb-dl-svg-d" data-act="tvb-dl" data-dl="svg-d">Download SVG (Dark)</button>'
+      + '<button type="button" class="tvb-btn ghost" id="tvb-dl-png-l" data-act="tvb-dl" data-dl="png-l">Download PNG (Light)</button>'
+      + '<button type="button" class="tvb-btn ghost" id="tvb-dl-png-d" data-act="tvb-dl" data-dl="png-d">Download PNG (Dark)</button>'
+      + '</div>'
+      + '<div class="tvb-qr-row">'
+      + '<div class="tvb-qr-box">' + tvbQrSvg(TVB.url, 160) + '</div>'
+      + '<div class="tvb-qr-meta">'
+      + '<p class="tvb-qr-title">Verification QR code</p>'
+      + '<p class="tvb-qr-sub">For estimates, invoices, yard signs, and trucks. Links to truss.homes/verify/suncoast-hvac.</p>'
+      + '<div class="tvb-actions">'
+      + '<button type="button" class="tvb-btn ghost" id="tvb-dl-qr-svg" data-act="tvb-dl" data-dl="qr-svg">Download QR (SVG)</button>'
+      + '<button type="button" class="tvb-btn ghost" id="tvb-dl-qr-png" data-act="tvb-dl" data-dl="qr-png">Download QR (PNG)</button>'
+      + '</div></div></div>'
+      + '<div class="tvb-lbl">Public verification URL</div>'
+      + '<div class="tvb-url">' + TVB.url + '</div>'
+      + '</div>';
   }
   function tvbSection() {
-    return propSection("pro-badge", "Truss Verified Website Badge", "Earned by " + TVB.jobs + " verified jobs logged to Home Records", tvbBody());
+    var open = !!(state.propOpen && state.propOpen["pro-badge"]);
+    return '<div class="d-sec">' +
+      '<button type="button" class="d-head" data-act="toggle-prop-sec" data-k="pro-badge" aria-expanded="' + open + '">' +
+        '<span>Truss Verified Website Badge &amp; Kit</span>' +
+        '<span class="d-meta">' + (open ? 'Hide' : TVB.jobs + ' verified jobs · Embed, SVG/PNG &amp; QR') + '</span>' +
+      '</button>' +
+      (open ? '<div class="d-body">' + tvbBody() + '</div>' : '') +
+    '</div>';
   }
-  function tvbSheet() {
-    var body = '<div class="tvb-url" style="margin-bottom:10px">truss.homes/verify/' + TVB.slug + '</div>' +
-      '<div class="tvb-prof"><div class="tvb-prof-top">' + tvbBadge(false, "") + '</div>' +
-      '<h3 class="tvb-name">' + TVB.name + '</h3><p class="tvb-trade">Heating &amp; Air &middot; Tampa Bay, FL</p>' +
-      '<div class="tvb-rows">' +
-      '<div class="tvb-row"><span class="k">Florida state license</span><span class="v">Active &middot; CAC1820774 &middot; checked Dec 20</span></div>' +
-      '<div class="tvb-row"><span class="k">Liability insurance</span><span class="v">Active &middot; $2M COI</span></div>' +
-      '</div>' +
-      '<div class="tvb-stats"><div class="tvb-stat"><b>' + TVB.jobs + '</b><span>Verified jobs logged to Truss Home Records</span></div><div class="tvb-stat"><b>97%</b><span>30-day homeowner verified outcome rate</span></div></div>' +
-      '<p class="tvb-scope">Truss verifies job records logged to Home Records and license status; not a workmanship warranty or endorsement.</p>' +
-      '</div>' +
-      '<div class="tvb-actions"><button class="btn btn-black" type="button" data-act="tvb-estimate">Request an estimate</button><button class="btn btn-outline" type="button" data-act="tvb-log">Log work to a Home Record</button></div>';
-    return { title: "Public verification page", body: body };
+  function tvbVerifySheet() {
+    return '<div class="tvb-sheet-hd"><div><div class="tvb-sheet-ey">Public Verification Page</div><div class="tvb-sheet-tt">Truss Verified Profile</div></div><button type="button" class="tvb-sheet-x" data-act="close-sheet" aria-label="Close">&times;</button></div>' +
+      '<div class="tvb-sheet-bd" id="tvbVerify">' +
+        '<div class="tvb-prof">' +
+          '<div class="tvb-prof-top">' + tvbBadge(false, "") + '</div>' +
+          '<h2 class="tvb-name">Suncoast HVAC</h2>' +
+          '<p class="tvb-trade">Heating &amp; Cooling · Tampa Bay, FL</p>' +
+          '<div class="tvb-stats">' +
+            '<div class="tvb-stat"><b>126</b><span>Verified jobs logged to Home Records</span></div>' +
+            '<div class="tvb-stat"><b>97%</b><span>30-day verified outcome rate</span></div>' +
+          '</div>' +
+          '<div class="tvb-rows">' +
+            '<div class="tvb-row"><span class="k">License</span><span class="v">FL #CAC1821044 · Active</span></div>' +
+            '<div class="tvb-row"><span class="k">Insurance</span><span class="v">GL $1M · Verified</span></div>' +
+            '<div class="tvb-row"><span class="k">Active on Truss</span><span class="v">Since 2024</span></div>' +
+            '<div class="tvb-row"><span class="k">Verification URL</span><span class="v">truss.homes/verify/suncoast-hvac</span></div>' +
+          '</div>' +
+          '<p class="tvb-scope">Verifies job records logged to Home Records and license status. Not a workmanship warranty or endorsement.</p>' +
+        '</div>' +
+        '<div class="tvb-actions">' +
+          '<button type="button" class="tvb-btn primary" data-act="tvb-estimate">Request an estimate</button>' +
+          '<button type="button" class="tvb-btn ghost" data-act="tvb-log">Log work to a Home Record</button>' +
+        '</div>' +
+      '</div>';
+  }
+  function tvbKitSheet() {
+    return '<div class="tvb-sheet-hd"><div><div class="tvb-sheet-ey">Pro Profile</div><div class="tvb-sheet-tt">Truss Verified Website Badge &amp; Kit</div></div><button type="button" class="tvb-sheet-x" data-act="close-sheet" aria-label="Close">&times;</button></div>' +
+      '<div class="tvb-sheet-bd">' + tvbBody() + '</div>';
   }
   var tvbPrevRenderSheet = renderSheet;
   renderSheet = function () {
-    if (activeSheet && activeSheet.type === "tvb-verify") {
-      var t = tvbSheet();
-      return '<div class="sheet-backdrop" data-act="close-sheet"><div class="sheet-panel" id="tvbVerify">' +
-        '<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">' + esc(t.title) + '</h2><button class="sheet-close" data-act="close-sheet" aria-label="Close">\x26times;</button></div>' +
-        t.body + '</div></div>';
-    }
+    if (activeSheet && activeSheet.type === "tvb-verify") return tvbVerifySheet();
+    if (activeSheet && activeSheet.type === "tvb-kit") return tvbKitSheet();
     return tvbPrevRenderSheet.apply(this, arguments);
   };
   var tvbPrevExtras = renderProBusinessExtras;
@@ -9304,6 +9448,8 @@ document.addEventListener("click", function (e) {
     if (idx < 0) return out + tvbSection();
     return out.slice(0, idx) + tvbSection() + out.slice(idx);
   };
+  window.openTrussBadgeSheet = function () { activeSheet = { type: "tvb-kit" }; render(); };
+  window.openTrussVerifyPage = function () { activeSheet = { type: "tvb-verify" }; render(); };
   document.addEventListener("click", function (e) {
     var el = e.target.closest("[data-act]");
     if (!el) return;
@@ -9311,6 +9457,13 @@ document.addEventListener("click", function (e) {
     if (act === "tvb-theme") {
       e.stopPropagation();
       state.tvbDark = el.dataset.theme === "dark";
+      if (!state.propOpen) state.propOpen = {};
+      state.propOpen["pro-badge"] = true;
+      saveState(); render(); return;
+    }
+    if (act === "tvb-tab") {
+      e.stopPropagation();
+      state.tvbTab = el.dataset.g;
       if (!state.propOpen) state.propOpen = {};
       state.propOpen["pro-badge"] = true;
       saveState(); render(); return;
@@ -9323,9 +9476,21 @@ document.addEventListener("click", function (e) {
     }
     if (act === "tvb-copy") {
       e.stopPropagation();
-      var txt = tvbSnippet();
+      var tab = state.tvbTab || "html";
+      var txt = (TVB_GUIDE[tab] || TVB_GUIDE.html).code(!!state.tvbDark);
       var ok = function () { showToast("Embed code copied"); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok); else ok();
+      return;
+    }
+    if (act === "tvb-dl") {
+      e.stopPropagation();
+      var k = el.dataset.dl;
+      if (k === "svg-l") tvbDlSvg(tvbBadgeSvg("light"), "truss-verified-badge-light.svg");
+      else if (k === "svg-d") tvbDlSvg(tvbBadgeSvg("dark"), "truss-verified-badge-dark.svg");
+      else if (k === "png-l") tvbDlPng(tvbBadgeSvg("light"), 640, 108, "truss-verified-badge-light-2x.png");
+      else if (k === "png-d") tvbDlPng(tvbBadgeSvg("dark"), 640, 108, "truss-verified-badge-dark-2x.png");
+      else if (k === "qr-svg") tvbDlSvg(tvbQrSvg(TVB.url, 512), "truss-verify-suncoast-hvac-qr.svg");
+      else if (k === "qr-png") tvbDlPng(tvbQrSvg(TVB.url, 512), 1024, 1024, "truss-verify-suncoast-hvac-qr.png");
       return;
     }
     if (act === "tvb-estimate") { e.stopPropagation(); showToast("Estimate request sent to " + TVB.name); return; }
