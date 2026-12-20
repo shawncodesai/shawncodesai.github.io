@@ -1402,6 +1402,35 @@ a.btn { text-decoration: none; }
 .d2-ctx-x{width:40px;height:40px;border:none;background:transparent;color:#66645e;font-size:20px;cursor:pointer}
 .d2-scope-design{margin-bottom:8px}
 .d2-911{text-decoration:none;display:flex;align-items:center;justify-content:center}
+
+/* Workspace & Access Switcher + Owner Permissions (SD-75) */
+.ws-sec-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#66645E}
+.ws-base-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ws-base-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:12px;border:1.5px solid #E4DED4;background:#FFFFFF;color:#2B2B29;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.ws-base-btn.on{border-color:#263849;background:#263849;color:#F8F7F3}
+.ws-base-btn .ws-bt{font-size:14px;font-weight:600}
+.ws-base-btn .ws-bs{font-size:11.5px;color:#66645E}
+.ws-base-btn.on .ws-bs{color:#D9D3C8}
+.ws-states{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.ws-state-pill{padding:7px 11px;border-radius:999px;border:1px solid #D9D3C8;background:#F8F7F3;color:#2B2B29;font-size:12px;font-weight:500;cursor:pointer}
+.ws-state-pill.on{background:#263849;border-color:#263849;color:#F8F7F3}
+.ws-card{background:#FFFFFF;border:1px solid #E4DED4;border-radius:14px;margin-bottom:10px;overflow:hidden}
+.ws-card-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#F8F7F3;border-bottom:1px solid #EEEAE2}
+.ws-card-hd.closed{border-bottom:0;background:#FFFFFF}
+.ws-card-title{font-size:14px;font-weight:600;color:#18222C;display:block}
+.ws-card-sub{font-size:12px;color:#66645E;display:block;margin-top:2px}
+.ws-group-lbl{padding:8px 14px 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#66645E;background:#FAF9F6;border-top:1px solid #EEEAE2}
+.ws-note{font-size:11.5px;color:#66645E;line-height:1.35;margin-top:2px;display:block}
+.ws-cap-row{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 12px;border-top:1px solid #EEEAE2}
+.ws-cap-btn{padding:5px 10px;border-radius:999px;border:1px solid #D9D3C8;background:#F8F7F3;color:#2B2B29;font-size:12px;font-weight:500;cursor:pointer}
+.ws-cap-btn.on{background:#263849;border-color:#263849;color:#F8F7F3}
+.ws-link-row{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-top:1px solid #EEEAE2}
+.ws-link-row:first-child{border-top:0}
+.ws-link-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ws-link-ctrls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ws-mini-btn{padding:4px 9px;border-radius:999px;border:1px solid #D9D3C8;background:#FFFFFF;color:#263849;font-size:11.5px;font-weight:500;cursor:pointer}
+.ws-mini-btn.on{background:#263849;color:#F8F7F3;border-color:#263849}
+
 </style>
 </head>
 <body>
@@ -2158,6 +2187,206 @@ a.btn { text-decoration: none; }
     return propSection("more-roles", "More roles (28)", "All 36 Truss roles across homes, deals, design, trades & ops", body);
   }
 
+  var WS_PRO_IDS = ["PRO", "DES", "ARCH", "ENG", "BLDR", "INSP", "SUPP", "CREW", "DISP"];
+  var WS_PORT_IDS = ["LORD", "PM", "HOAB", "INV", "DEV", "PME", "COM"];
+  var WS_TX_IDS = ["REA", "LEND", "TITL", "INSC", "FIN", "INSA", "UTIL"];
+  var WS_INTERNAL_INFO = [
+    { id: "OPS",  name: "Ops Console", sub: "Live support, triage, and job dispatch monitor for Truss staff." },
+    { id: "OPR",  name: "Operator", sub: "Regional market manager for pro onboarding, pricing, and zip launch." },
+    { id: "RES",  name: "Researcher", sub: "De-identified home systems and service benchmark dataset." },
+    { id: "API",  name: "Machine / API Client", sub: "Programmatic REST and webhook access for partner integrations." },
+    { id: "VIS",  name: "Visitor", sub: "Logged-out public address lookup before creating an account." },
+    { id: "DEMO", name: "Sample Account", sub: "Interactive sandbox home for testing without real data." }
+  ];
+
+  function ensureWorkspaceState() {
+    if (!state.wsOptIn) {
+      state.wsOptIn = { proBuild: false, portfolio: false, transaction: false };
+    }
+    if (!state.wsPerms) {
+      state.wsPerms = {
+        care: { viewVault: true, bookService: true, approveJobs: true, cap: "$250", carePlan: false },
+        proTeam: { scheduleDispatch: true, viewPayouts: false, acceptJobs: true, uploadPhotos: true },
+        portTeam: { approveWorkOrders: true, dispatchPros: true, viewRecords: true, residentNotices: false },
+        shareLinks: {
+          LEND: { name: "Lender / Appraiser", active: true, expiry: "30 days" },
+          TITL: { name: "Title / Closing", active: true, expiry: "Until closing" },
+          INSC: { name: "Insurance Carrier", active: true, expiry: "30 days" },
+          INSP: { name: "Inspector", active: false, expiry: "7 days" },
+          FIN:  { name: "Financing Partner", active: false, expiry: "7 days" },
+          UTIL: { name: "Utility / Gov Programs", active: true, expiry: "30 days" }
+        }
+      };
+    }
+    // Auto-unlock workspace if currently viewing a role inside it
+    if (WS_PRO_IDS.indexOf(state.role) !== -1) state.wsOptIn.proBuild = true;
+    if (WS_PORT_IDS.indexOf(state.role) !== -1) state.wsOptIn.portfolio = true;
+    if (WS_TX_IDS.indexOf(state.role) !== -1) state.wsOptIn.transaction = true;
+  }
+
+  function wsFindRoleMeta(id) {
+    var r = ROLES.find(function (x) { return x.id === id; });
+    if (r) return r;
+    return EXTRA_ROLES.find(function (x) { return x.id === id; }) || { id: id, name: id, sub: "" };
+  }
+
+  function wsRoleRow(id, labelOverride, subOverride) {
+    var r = wsFindRoleMeta(id);
+    var active = state.role === id;
+    return '<button class="row row-click" data-act="switch-role" data-role="' + id + '">' +
+      '<div class="row-main"><span class="row-title">' + esc(labelOverride || r.name) + '</span>' +
+      '<span class="row-sub">' + esc(subOverride || r.sub) + '</span></div>' +
+      '<div class="row-right">' + (active ? '<span class="pill pill-dark">Active</span>' : ICONS.chevRight) + '</div></button>';
+  }
+
+  function renderWorkspaceSwitcher() {
+    ensureWorkspaceState();
+    var p = state.wsPerms;
+    var opt = state.wsOptIn;
+    var propStates = [
+      { id: "BUY",  label: "Buying" },
+      { id: "SELL", label: "Selling (Sale Packet)" },
+      { id: "ABS",  label: "Remote Owner" },
+      { id: "HOAR", label: "HOA Resident" }
+    ];
+    var html = '';
+    // Section 1: Universal Base
+    html += '<div class="ws-sec-head"><span>1. Your Home (Everyone)</span></div>';
+    html += '<div class="ws-base-grid">' +
+      '<button class="ws-base-btn' + (state.role === "HOME" ? ' on' : '') + '" data-act="switch-role" data-role="HOME">' +
+        '<span class="ws-bt">Homeowner</span><span class="ws-bs">4821 Bayshore Blvd</span></button>' +
+      '<button class="ws-base-btn' + (state.role === "RENT" ? ' on' : '') + '" data-act="switch-role" data-role="RENT">' +
+        '<span class="ws-bt">Renter</span><span class="ws-bs">Unit 4B · Harbor View</span></button>' +
+      '</div>';
+    html += '<div class="ws-sec-head" style="margin-top:6px"><span>Property states</span></div>';
+    html += '<div class="ws-states">' + propStates.map(function (st) {
+      return '<button class="ws-state-pill' + (state.role === st.id ? ' on' : '') + '" data-act="switch-role" data-role="' + st.id + '">' + esc(st.label) + '</button>';
+    }).join("") + '</div>';
+    html += '<div class="card" style="margin-bottom:10px">' +
+      wsRoleRow("CARE", "Caregiver / Family", "Owner-invited household access · cap " + p.care.cap) +
+      '<button class="row row-click" data-act="open-perms"><div class="row-main"><span class="row-title">Manage Access &amp; Permissions</span><span class="row-sub">Household caps, team seats, and scoped Home Record links</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>' +
+      '</div>';
+
+    // Section 2: Business Workspaces (Opt-In)
+    html += '<div class="ws-sec-head"><span>2. Business Workspaces (Opt-In)</span></div>';
+
+    // Workspace A: Pro & Build
+    html += '<div class="ws-card">' +
+      '<div class="ws-card-hd' + (opt.proBuild ? '' : ' closed') + '">' +
+        '<div><span class="ws-card-title">Pro &amp; Build</span><span class="ws-card-sub">Service pros, design, engineering, build, supply, and crew seats</span></div>' +
+        '<button class="toggle" role="switch" aria-checked="' + (!!opt.proBuild) + '" data-act="ws-toggle" data-ws="proBuild" aria-label="Toggle Pro and Build workspace"></button>' +
+      '</div>';
+    if (opt.proBuild) {
+      html += wsRoleRow("PRO", "Service Pro · Reyes Air", "Tampa Bay HVAC") +
+        '<div class="ws-group-lbl">Trade &amp; specialty views</div>' +
+        wsRoleRow("DES") + wsRoleRow("ARCH") + wsRoleRow("ENG") + wsRoleRow("BLDR") + wsRoleRow("INSP") + wsRoleRow("SUPP") +
+        '<div class="ws-group-lbl">Owner-controlled team seats</div>' +
+        wsRoleRow("CREW", "Field Crew / Tech (Team Seat)", "Permissions set by Pro owner") +
+        wsRoleRow("DISP", "Dispatcher (Team Seat)", "Permissions set by Pro owner");
+    }
+    html += '</div>';
+
+    // Workspace B: Portfolio & Community
+    html += '<div class="ws-card">' +
+      '<div class="ws-card-hd' + (opt.portfolio ? '' : ' closed') + '">' +
+        '<div><span class="ws-card-title">Portfolio &amp; Community</span><span class="ws-card-sub">Landlords, property managers, HOA boards, investors, developers</span></div>' +
+        '<button class="toggle" role="switch" aria-checked="' + (!!opt.portfolio) + '" data-act="ws-toggle" data-ws="portfolio" aria-label="Toggle Portfolio and Community workspace"></button>' +
+      '</div>';
+    if (opt.portfolio) {
+      html += wsRoleRow("LORD") + wsRoleRow("PM") + wsRoleRow("HOAB") + wsRoleRow("INV") + wsRoleRow("DEV") +
+        '<div class="ws-group-lbl">Owner-controlled team seats</div>' +
+        wsRoleRow("PME", "PM Employee (Team Seat)", "Permissions set by PM owner") +
+        wsRoleRow("COM", "Community Manager (Team Seat)", "Permissions set by HOA / org owner");
+    }
+    html += '</div>';
+
+    // Workspace C: Transaction & Partner
+    html += '<div class="ws-card">' +
+      '<div class="ws-card-hd' + (opt.transaction ? '' : ' closed') + '">' +
+        '<div><span class="ws-card-title">Transaction &amp; Partner</span><span class="ws-card-sub">Realtor workspace and owner-approved Home Record share links</span></div>' +
+        '<button class="toggle" role="switch" aria-checked="' + (!!opt.transaction) + '" data-act="ws-toggle" data-ws="transaction" aria-label="Toggle Transaction and Partner workspace"></button>' +
+      '</div>';
+    if (opt.transaction) {
+      html += wsRoleRow("REA", "Realtor Workspace", "3 active listings · Home Record packets") +
+        '<div class="ws-group-lbl">Scoped Home Record share links (owner-approved)</div>' +
+        wsRoleRow("LEND", "Lender / Appraiser (Scoped Link)", "Time-limited read access to valuation & systems") +
+        wsRoleRow("TITL", "Title / Closing (Scoped Link)", "Closing handover & HOA estoppel access") +
+        wsRoleRow("INSC", "Insurance Carrier (Scoped Link)", "Verified roof, wind mit & maintenance log") +
+        wsRoleRow("FIN",  "Financing Partner (Scoped Link)", "Approved project scope & estimate view") +
+        wsRoleRow("INSA", "Insurance Agent (Retired)", "Legacy renewal file · manager add-on") +
+        wsRoleRow("UTIL", "Utility / Gov Programs (Scoped Link)", "Rebate & SHIP grant verification");
+    }
+    html += '</div>';
+
+    // Section 3: Platform & Internal (Retained)
+    html += '<div class="ws-sec-head"><span>3. Platform &amp; Internal (Retained)</span></div>';
+    html += '<div class="card">' + WS_INTERNAL_INFO.map(function (it) {
+      var active = state.role === it.id;
+      return '<button class="row row-click" data-act="switch-role" data-role="' + it.id + '">' +
+        '<div class="row-main"><span class="row-title">' + esc(it.name) + '</span>' +
+        '<span class="ws-note">' + esc(it.sub) + '</span></div>' +
+        '<div class="row-right">' + (active ? '<span class="pill pill-dark">Active</span>' : ICONS.chevRight) + '</div></button>';
+    }).join("") + '</div>';
+
+    html += '<button class="btn btn-outline btn-full" style="margin-top:10px" data-act="tu-open">Test Users (36)</button>';
+    return html;
+  }
+
+  function renderPermissionsSheet() {
+    ensureWorkspaceState();
+    var p = state.wsPerms;
+    var caps = ["$100", "$250", "$500", "$1,000"];
+    var html = '';
+
+    // 1. Household: Caregiver / Family
+    html += '<div class="ws-sec-head" style="margin-top:0"><span>Household · Caregiver / Family</span><button class="ws-mini-btn" data-act="switch-role" data-role="CARE">Open view</button></div>';
+    html += '<div class="card">' +
+      '<div class="row"><div class="row-main"><span class="row-title">View Home Record &amp; Vault</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.care.viewVault) + '" data-act="perm-toggle" data-group="care" data-key="viewVault" aria-label="View Vault"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Book Service</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.care.bookService) + '" data-act="perm-toggle" data-group="care" data-key="bookService" aria-label="Book Service"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Approve Jobs up to ' + esc(p.care.cap) + '</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.care.approveJobs) + '" data-act="perm-toggle" data-group="care" data-key="approveJobs" aria-label="Approve Jobs"></button></div>' +
+      '<div class="ws-cap-row">' + caps.map(function (c) {
+        return '<button class="ws-cap-btn' + (p.care.cap === c ? ' on' : '') + '" data-act="perm-cap" data-cap="' + c + '">' + c + '</button>';
+      }).join("") + '</div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Manage Care Plan</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.care.carePlan) + '" data-act="perm-toggle" data-group="care" data-key="carePlan" aria-label="Manage Care Plan"></button></div>' +
+      '</div>';
+
+    // 2. Pro & Build Team Seats
+    html += '<div class="ws-sec-head"><span>Pro Team Seats · Crew &amp; Dispatcher</span><button class="ws-mini-btn" data-act="switch-role" data-role="CREW">Crew</button></div>';
+    html += '<div class="card">' +
+      '<div class="row"><div class="row-main"><span class="row-title">Schedule &amp; Dispatch</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.proTeam.scheduleDispatch) + '" data-act="perm-toggle" data-group="proTeam" data-key="scheduleDispatch" aria-label="Schedule and Dispatch"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">View Payouts</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.proTeam.viewPayouts) + '" data-act="perm-toggle" data-group="proTeam" data-key="viewPayouts" aria-label="View Payouts"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Accept Jobs</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.proTeam.acceptJobs) + '" data-act="perm-toggle" data-group="proTeam" data-key="acceptJobs" aria-label="Accept Jobs"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Upload Completion Photos</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.proTeam.uploadPhotos) + '" data-act="perm-toggle" data-group="proTeam" data-key="uploadPhotos" aria-label="Upload Completion Photos"></button></div>' +
+      '</div>';
+
+    // 3. Portfolio & Community Team Seats
+    html += '<div class="ws-sec-head"><span>Portfolio &amp; HOA Seats · PM &amp; Community Mgr</span><button class="ws-mini-btn" data-act="switch-role" data-role="PME">PM Seat</button></div>';
+    html += '<div class="card">' +
+      '<div class="row"><div class="row-main"><span class="row-title">Approve Work Orders up to $500</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.portTeam.approveWorkOrders) + '" data-act="perm-toggle" data-group="portTeam" data-key="approveWorkOrders" aria-label="Approve Work Orders"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Dispatch Verified Pros</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.portTeam.dispatchPros) + '" data-act="perm-toggle" data-group="portTeam" data-key="dispatchPros" aria-label="Dispatch Verified Pros"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">View Unit &amp; HOA Records</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.portTeam.viewRecords) + '" data-act="perm-toggle" data-group="portTeam" data-key="viewRecords" aria-label="View Records"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Issue Resident Notices</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.portTeam.residentNotices) + '" data-act="perm-toggle" data-group="portTeam" data-key="residentNotices" aria-label="Issue Resident Notices"></button></div>' +
+      '</div>';
+
+    // 4. Scoped Home Record Share Links
+    html += '<div class="ws-sec-head"><span>Scoped Home Record Share Links</span></div>';
+    html += '<div class="card">' + Object.keys(p.shareLinks).map(function (id) {
+      var lk = p.shareLinks[id];
+      var exps = ["7 days", "30 days", "Until closing"];
+      return '<div class="ws-link-row">' +
+        '<div class="ws-link-top"><div><span class="row-title">' + esc(lk.name) + '</span><span class="row-sub">' + (lk.active ? 'Active · ' + esc(lk.expiry) : 'Revoked') + '</span></div>' +
+        '<button class="toggle" role="switch" aria-checked="' + (!!lk.active) + '" data-act="share-toggle" data-id="' + id + '" aria-label="Toggle ' + esc(lk.name) + ' link"></button></div>' +
+        '<div class="ws-link-ctrls">' + exps.map(function (ex) {
+          return '<button class="ws-mini-btn' + (lk.expiry === ex ? ' on' : '') + '" data-act="share-exp" data-id="' + id + '" data-exp="' + ex + '">' + ex + '</button>';
+        }).join("") + '<button class="ws-mini-btn" data-act="switch-role" data-role="' + id + '">Preview</button></div>' +
+      '</div>';
+    }).join("") + '</div>';
+
+    html += '<button class="btn btn-outline btn-full" style="margin-top:10px" data-act="back-to-roles">Back to Workspaces</button>';
+    return html;
+  }
+
+
   function renderDesignerBody() {
     ensureParityState();
     var d = state.design;
@@ -2735,6 +2964,42 @@ a.btn { text-decoration: none; }
       var jm6 = getJobMeta(el.dataset.id); jm6.dispute = el.dataset.reason;
       activeSheet = { type: "activity", id: el.dataset.id };
       saveState(); render(); showToast("Escrow paused · " + el.dataset.reason); return true;
+    }
+    if (act === "open-perms") { activeSheet = { type: "perms" }; render(); return true; }
+    if (act === "back-to-roles") { activeSheet = { type: "roles" }; render(); return true; }
+    if (act === "ws-toggle") {
+      ensureWorkspaceState();
+      var wk = el.dataset.ws;
+      state.wsOptIn[wk] = !state.wsOptIn[wk];
+      saveState(); render();
+      showToast(state.wsOptIn[wk] ? "Workspace unlocked" : "Workspace hidden");
+      return true;
+    }
+    if (act === "perm-toggle") {
+      ensureWorkspaceState();
+      var g = el.dataset.group, k = el.dataset.key;
+      state.wsPerms[g][k] = !state.wsPerms[g][k];
+      saveState(); render(); return true;
+    }
+    if (act === "perm-cap") {
+      ensureWorkspaceState();
+      state.wsPerms.care.cap = el.dataset.cap;
+      saveState(); render(); showToast("Approval cap set to " + el.dataset.cap); return true;
+    }
+    if (act === "share-toggle") {
+      ensureWorkspaceState();
+      var sid = el.dataset.id;
+      state.wsPerms.shareLinks[sid].active = !state.wsPerms.shareLinks[sid].active;
+      saveState(); render();
+      showToast(state.wsPerms.shareLinks[sid].active ? "Share link active" : "Share link revoked");
+      return true;
+    }
+    if (act === "share-exp") {
+      ensureWorkspaceState();
+      var sid2 = el.dataset.id;
+      state.wsPerms.shareLinks[sid2].expiry = el.dataset.exp;
+      state.wsPerms.shareLinks[sid2].active = true;
+      saveState(); render(); showToast("Expiry set: " + el.dataset.exp); return true;
     }
     if (act === "toggle-notif") { state.notifPrefs[el.dataset.key] = !state.notifPrefs[el.dataset.key]; saveState(); render(); return true; }
     if (act === "toggle-conn") { state.connections[el.dataset.key] = !state.connections[el.dataset.key]; saveState(); render(); showToast("Connection updated"); return true; }
@@ -3916,10 +4181,11 @@ a.btn { text-decoration: none; }
         return '<div class="row"><div class="row-main"><span class="row-title">' + esc(s.name) + '</span></div><div class="row-right">' + right + '</div></div>';
       }).join("") + '</div><div class="card card-pad">' + kv("Property email alias", "4821bayshore@truss.home") + '</div><div style="display:flex;gap:8px"><button class="btn btn-black" style="flex:1" data-act="share-home-packet">Share Home Record</button><button class="btn btn-outline" data-act="export-record">Export</button></div>';
     } else if (activeSheet.type === "roles") {
-      title = "Switch role";
-      body = '<div class="card">' + ROLES.map(function (role) {
-        return '<button class="row row-click" data-act="switch-role" data-role="' + role.id + '"><div class="row-main"><span class="row-title">' + esc(role.name) + '</span><span class="row-sub">' + esc(role.sub) + '</span></div><div class="row-right">' + (role.id === state.role ? '<span class="pill pill-dark">Active</span>' : ICONS.chevRight) + '</div></button>';
-      }).join("") + '</div><div style="margin-top:8px">' + renderMoreRolesSection() + '</div><button class="btn btn-outline btn-full" style="margin-top:10px" data-act="tu-open">Test Users (36)</button>';
+      title = "Workspace & Access";
+      body = renderWorkspaceSwitcher();
+    } else if (activeSheet.type === "perms") {
+      title = "Manage Access & Permissions";
+      body = renderPermissionsSheet();
     } else if (activeSheet.type === "updates") {
       title = "Updates";
       ensureParityState(); body = '<div class="card">' + (state.updates.length === 0 ? '<div class="row"><span class="row-sub">No updates yet.</span></div>' : state.updates.slice(0, 12).map(function (u) {
