@@ -1540,9 +1540,9 @@ a.btn { text-decoration: none; }
   ];
 
   var QUOTE_PRESETS = [
-    { id: "ac", trade: "AC Replacement", amount: 11400, low: 7800, high: 9600, pro: "Dana HVAC" },
-    { id: "wh", trade: "Water Heater", amount: 2950, low: 1750, high: 2350, pro: "Bay Plumbing Co." },
-    { id: "rf", trade: "Roof Repair", amount: 1800, low: 1400, high: 2100, pro: "Gulf Coast Roofing" }
+    { id: "ac", trade: "AC Replacement", amount: 11400, low: 7800, high: 9600, pro: "Dana HVAC", isExample: true, comparableCount: 14, window: "Last 90 days", location: "Tampa Bay (33629)", exclusions: "Excludes city permits, electrical panel upgrades, and ductwork.", scope: "3-ton 16 SEER2 split system, condenser, air handler, haul-away" },
+    { id: "wh", trade: "Water Heater", amount: 2950, low: 1750, high: 2350, pro: "Bay Plumbing Co.", isExample: true, comparableCount: 11, window: "Last 90 days", location: "Tampa Bay (33629)", exclusions: "Excludes expansion tank, pan drain rerouting, and electrical rewire.", scope: "50-gal Rheem electric tank, pan, shutoff valve, haul-away" },
+    { id: "rf", trade: "Roof Repair", amount: 1800, low: 1400, high: 2100, pro: "Gulf Coast Roofing", isExample: true, comparableCount: 9, window: "Last 90 days", location: "Tampa Bay (33629)", exclusions: "Excludes rotted decking replacement beyond 2 sheets and permits.", scope: "Architectural shingle section, flashing reseal, valley boot" }
   ];
 
   var SNAP_SAMPLES = [
@@ -3094,15 +3094,16 @@ a.btn { text-decoration: none; }
       kv("Held in escrow", "$468.00 (2 active jobs)") +
       '</div><button class="btn btn-outline btn-full" data-act="toggle-pref" data-key="proInstantPay">Switch payout speed</button>';
     var feeBody = '<div class="card card-pad">' +
+      kv("Customer platform fee", "$0") +
+      kv("Covered warranty return visits", "$0 Truss fee") +
       kv("Lead fees", "$0") +
       kv("Jobs under $250", "$3.75 flat fee on completion") +
-      kv("Jobs $250 - $500", "$7 flat fee on completion") +
-      kv("Jobs $500 - $1,500", "$15 flat fee on completion") +
-      kv("Jobs $1,500 - $5,000", "$35 flat fee on completion") +
-      kv("Jobs $5,000 - $15,000", "$110 flat fee on completion") +
-      kv("Jobs $15,000 - $50,000", "$375 flat fee on completion") +
+      kv("Jobs $250 - $499.99", "$7 flat fee on completion") +
+      kv("Jobs $500 - $1,499.99", "$15 flat fee on completion") +
+      kv("Jobs $1,500 - $4,999.99", "$35 flat fee on completion") +
+      kv("Jobs $5,000 - $14,999.99", "$110 flat fee on completion") +
+      kv("Jobs $15,000 - $49,999.99", "$375 flat fee on completion") +
       kv("Jobs $50,000 and up", "$1,500 flat fee (cap)") +
-      kv("Average per proven job", "$29.26") +
       '</div>';
     var standBody = '<div class="card card-pad">' +
       kv("Standing", "Top Rated · 4.9 / 5.0 (84 jobs)") +
@@ -3289,13 +3290,18 @@ a.btn { text-decoration: none; }
         rtLine(rtCompanyKeyForJob(svc.id)) +
         '';
     } else if (sheet.type === "why-range") {
-      title = "Why this price range";
+      var wev = evaluateQuote(sheet.trade || state.quoteDraft.trade, state.quoteDraft.amount);
+      title = wev.hasVerdict ? "Why this price range (Example)" : "Why no price verdict is shown";
       body = '<div class="card card-pad">' +
-        kv("Trade", sheet.trade || "Home service") +
-        kv("Local 33629 range", sheet.range || "$7,800 - $9,600") +
-        kv("Verified comparables", "14 completed Tampa Bay jobs in last 90 days") +
-        kv("Fee structure", "$0 lead fee · flat pro fee on completion") +
-        '</div><button class="btn btn-black btn-full" data-act="request-quotes">Get 3 verified quotes</button>';
+        kv("Trade", sheet.trade || state.quoteDraft.trade || "Custom job") +
+        kv("Status", wev.hasVerdict ? (wev.verdict + (wev.isExample ? " (Example)" : "")) : "Insufficient comparables") +
+        kv("Comparable paid jobs", wev.hasVerdict ? (wev.comparableCount + " independent paid jobs (min 8 required)") : (wev.comparableCount + " found (minimum 8 independent recent paid scope-matched jobs required)")) +
+        (wev.hasVerdict ? kv("Window & location", wev.window + " · " + wev.location) : "") +
+        (wev.hasVerdict ? kv("Exclusions", wev.exclusions) : kv("What you can do", "Compare included, excluded, and unstated scope items side by side")) +
+        kv("Fee structure", "$0 customer fee · $0 covered return visits · Card C flat pro fee ($3.75-$1,500)") +
+        '</div>' +
+        '<button class="btn btn-outline btn-full" data-act="open-p2-compare">Compare two outside quotes</button>' +
+        '<button class="btn btn-black btn-full" data-act="request-quotes">Get 3 verified quotes</button>';
     } else if (sheet.type === "care-plan") {
       var cp = state.carePlan;
       title = "Care Plan";
@@ -3588,6 +3594,35 @@ a.btn { text-decoration: none; }
       return true;
     }
     if (act === "open-walkthrough") { activeSheet = { type: "walkthrough" }; render(); return true; }
+    if (act === "open-p1-warranty") { activeSheet = { type: "p1-warranty" }; render(); return true; }
+    if (act === "p1-set-issue") { ensureP5State(); state.p1.issue = el.dataset.val || "My AC stopped cooling again"; state.p1.filingState = "idle"; saveState(); render(); return true; }
+    if (act === "p1-contact-pro") { ensureP5State(); state.p1.filingState = "awaiting_ack"; saveState(); render(); showToast("Request queued. Awaiting contractor acknowledgment."); return true; }
+    if (act === "p1-confirm-ack") { ensureP5State(); state.p1.filingState = "acknowledged"; saveState(); render(); showToast("Dana HVAC acknowledged return visit ($0 Truss fee)"); return true; }
+    if (act === "p1-decline-new") { ensureP5State(); state.p1.filingState = "declined_new"; saveState(); render(); return true; }
+    if (act === "p1-no-reply") { ensureP5State(); state.p1.filingState = "fallback"; saveState(); render(); return true; }
+    if (act === "open-p2-compare") { activeSheet = { type: "p2-compare" }; render(); return true; }
+    if (act === "p2-ask-pro") { ensureP5State(); state.p2.activePreview = el.dataset.pro; state.p2.sentPro = null; saveState(); render(); return true; }
+    if (act === "p2-send-clarify") { ensureP5State(); state.p2.sentPro = state.p2.activePreview; saveState(); render(); showToast("Clarification preview ready for " + state.p2.sentPro); return true; }
+    if (act === "open-p3-link") { activeSheet = { type: "p3-link" }; render(); return true; }
+    if (act === "p3-set-role") { ensureP5State(); state.p3.role = el.dataset.val; saveState(); render(); return true; }
+    if (act === "p3-set-status") { ensureP5State(); state.p3.linkStatus = el.dataset.val; saveState(); render(); return true; }
+    if (act === "p3-approve-pay") {
+      ensureP5State();
+      if (state.p3.linkStatus !== "active") { showToast("Blocked: link is " + state.p3.linkStatus); return true; }
+      if (state.p3.role !== "owner") { showToast("Blocked: only verified owner has spending authority"); return true; }
+      if (state.p3.paymentIdempotentKey) { showToast("Already paid (duplicate payment prevented)"); return true; }
+      state.p3.stage = "paid";
+      state.p3.paymentIdempotentKey = "PAY-4821-V21-ONCE";
+      saveState(); render(); showToast("Payment released once. Receipt saved."); return true;
+    }
+    if (act === "p3-still-problem") { ensureP5State(); state.p3.reopened = true; saveState(); render(); showToast("Reopened under Still a problem"); return true; }
+    if (act === "open-p4-outcome") { activeSheet = { type: "p4-outcome" }; render(); return true; }
+    if (act === "p4-set-answer") { ensureP5State(); state.p4.answer = el.dataset.val; saveState(); render(); return true; }
+    if (act === "open-p5-neighbor") { activeSheet = { type: "p5-neighbor" }; render(); return true; }
+    if (act === "p5-search") { ensureP5State(); state.p5.query = el.dataset.val || "Dana HVAC"; state.p5.askOpen = false; saveState(); render(); return true; }
+    if (act === "p5-open-ask") { ensureP5State(); state.p5.askOpen = true; state.p5.sendState = "confirming"; saveState(); render(); return true; }
+    if (act === "p5-confirm-send") { ensureP5State(); state.p5.sendState = "delivering"; saveState(); render(); setTimeout(function(){ state.p5.sendState = "sent"; saveState(); render(); }, 180); return true; }
+    if (act === "p5-revoke-share") { ensureP5State(); state.p5.revoked = !state.p5.revoked; saveState(); render(); return true; }
     if (act === "wt-toggle-audio") { state.wtAudioOn = !state.wtAudioOn; saveState(); render(); return true; }
     if (act === "run-walkthrough-demo") {
       state.walkthroughItems = WALKTHROUGH_DEMO_ITEMS.slice();
@@ -4411,24 +4446,61 @@ a.btn { text-decoration: none; }
     return '<div class="page"><div class="page-head"><span class="page-kicker">Activity</span><h1 class="page-h1">Your home search.</h1></div><div class="card">' + (rows.length ? rows.join("") : '<div class="row"><span class="row-sub">No activity yet.</span></div>') + '</div></div>';
   }
 
-  function evaluateQuote(trade, amount) {
-    var preset = QUOTE_PRESETS.find(function (p) { return p.trade.toLowerCase() === String(trade).toLowerCase(); });
+  var MIN_COMPARABLE_JOBS = 8;
+  function evaluateQuote(trade, amount, opts) {
+    var cleanTrade = String(trade || "").trim();
+    var preset = QUOTE_PRESETS.find(function (p) { return p.trade.toLowerCase() === cleanTrade.toLowerCase(); });
     var amt = Number(amount) || 0;
-    var low = preset ? preset.low : Math.round(amt * 0.72);
-    var high = preset ? preset.high : Math.round(amt * 0.92);
-    var verdict = "Fair market";
-    var isHigh = false;
-    var detail = "Within Tampa Bay verified range ($" + low.toLocaleString() + " - $" + high.toLocaleString() + ").";
-    if (amt > high) {
-      verdict = "High quote";
-      isHigh = true;
-      detail = "$" + (amt - high).toLocaleString() + " above Tampa Bay range ($" + low.toLocaleString() + " - $" + high.toLocaleString() + ").";
-    } else if (amt < low && amt > 0) {
-      verdict = "Below market";
-      detail = "Below typical Tampa Bay range ($" + low.toLocaleString() + " - $" + high.toLocaleString() + "). Verify scope.";
+    var compCount = (opts && typeof opts.comparableCount === "number")
+      ? opts.comparableCount
+      : (preset ? preset.comparableCount : 0);
+    var hasDupOrUnrelated = !!(opts && (opts.hasDuplicate || opts.hasUnrelatedPermit));
+    var effectiveCount = hasDupOrUnrelated ? Math.max(0, compCount - 1) : compCount;
+    if (!preset || effectiveCount < MIN_COMPARABLE_JOBS) {
+      return {
+        hasVerdict: false,
+        isExample: false,
+        comparableCount: effectiveCount,
+        low: null,
+        high: null,
+        verdict: "Not enough comparables",
+        isHigh: false,
+        window: null,
+        location: null,
+        exclusions: null,
+        scope: null,
+        detail: "We don't have enough comparable paid jobs to judge this price. You can still check what's included."
+      };
     }
-    return { low: low, high: high, verdict: verdict, isHigh: isHigh, detail: detail };
+    var low = preset.low;
+    var high = preset.high;
+    var verdict = "Fair market (Example)";
+    var isHigh = false;
+    var detail = "Example: within independent Tampa Bay range ($" + low.toLocaleString() + " - $" + high.toLocaleString() + "). " + effectiveCount + " independent paid jobs · " + preset.window + " · " + preset.location + ". " + preset.exclusions;
+    if (amt > high) {
+      verdict = "High quote (Example)";
+      isHigh = true;
+      detail = "Example: $" + (amt - high).toLocaleString() + " above independent range ($" + low.toLocaleString() + " - $" + high.toLocaleString() + "). " + effectiveCount + " independent paid jobs · " + preset.window + " · " + preset.location + ". " + preset.exclusions;
+    } else if (amt < low && amt > 0) {
+      verdict = "Below range (Example)";
+      detail = "Example: below independent range ($" + low.toLocaleString() + " - $" + high.toLocaleString() + "). Verify scope. " + effectiveCount + " independent paid jobs · " + preset.window + " · " + preset.location + ". " + preset.exclusions;
+    }
+    return {
+      hasVerdict: true,
+      isExample: true,
+      comparableCount: effectiveCount,
+      low: low,
+      high: high,
+      verdict: verdict,
+      isHigh: isHigh,
+      window: preset.window,
+      location: preset.location,
+      exclusions: preset.exclusions,
+      scope: preset.scope,
+      detail: detail
+    };
   }
+  window.evaluateQuote = evaluateQuote;
 
   function renderHomeGetItDone() {
     var q = state.quoteDraft;
@@ -4463,11 +4535,15 @@ a.btn { text-decoration: none; }
       '<button class="diy-qbtn" data-act="diy-open-permit">Pre-Project Permit Check</button>' +
       '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants & Aid</button>' +
       '</div>' + '' +
-      '<div class="section"><div class="sec-label"><span>Quote Check</span><span>Tampa Bay 33629</span></div>' +
+      '<div class="section"><div class="sec-label"><span>Check Warranty First</span><span>Stop paying twice</span></div>' +
+      '<div class="card card-pad" style="gap:8px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px">AC stopped cooling again?</strong><span class="pill pill-dark">Prior repair found</span></div>' +
+      '<span class="row-sub">Check your Home Record for active labor warranties, parts coverage, and recalls before booking a new pro.</span>' +
+      '<button class="btn btn-black btn-full" data-act="open-p1-warranty">Check warranty before paying</button></div></div>' +
+      '<div class="section"><div class="sec-label"><span>Quote Check</span><span>' + (qEval.isExample ? "Example presets · Min 8 paid jobs" : "Min 8 paid jobs required") + '</span></div>' +
       '<div class="card card-pad"><div class="chip-row">' + presetBtns + '</div>' +
       '<div class="field-row"><input class="input" id="qTrade" type="text" value="' + esc(q.trade) + '" placeholder="Trade or job" aria-label="Trade"><input class="input" id="qAmount" type="number" value="' + esc(q.amount) + '" placeholder="Quote $" aria-label="Amount" style="max-width:130px"></div>' +
-      '<div class="card card-subtle card-pad" style="gap:6px"><div style="display:flex;align-items:center;justify-content:space-between"><strong style="font-size:15px">' + esc(q.trade || "Custom job") + '</strong><span class="pill ' + (qEval.isHigh ? "pill-danger" : "pill-dark") + '">' + esc(qEval.verdict) + '</span></div><span class="row-sub">' + esc(qEval.detail) + '</span></div>' +
-      '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-scope" data-id="hvac">Scope Card</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-why-range" data-trade="' + esc(q.trade) + '" data-range="' + esc(qEval.detail) + '">Why this range</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="qx-open-quoter">Instant Local Price Check</button></div>' +
+      '<div id="quoteVerdictBox" class="card card-subtle card-pad" style="gap:6px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px">' + esc(q.trade || "Custom job") + (qEval.isExample ? ' <span class="pill" style="margin-left:4px">Example</span>' : '') + '</strong><span class="pill ' + (qEval.isHigh ? "pill-danger" : (qEval.hasVerdict ? "pill-dark" : "")) + '">' + esc(qEval.verdict) + '</span></div><span class="row-sub">' + esc(qEval.detail) + '</span>' + (qEval.scope ? '<span class="row-sub"><strong>Example scope:</strong> ' + esc(qEval.scope) + '</span>' : '') + '</div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-p2-compare">Compare 2 quotes</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="open-why-range" data-trade="' + esc(q.trade) + '" data-range="' + esc(qEval.detail) + '">Why this range</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="qx-open-quoter">Instant Price Check</button></div>' +
       '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn btn-outline btn-sm btn-full" data-act="diy-open-grants">Check if grants cover this</button></div>' +
       '<button class="btn btn-black btn-full" data-act="request-3-quotes">Get 3 verified quotes</button>' + rtLine("hvac") + '</div></div>' +
       '<div class="section"><div class="sec-label"><span>Snap a photo</span><span>Instant triage</span></div>' +
@@ -4849,6 +4925,21 @@ a.btn { text-decoration: none; }
     } else if (activeSheet.type === "walkthrough") {
       title = "60-sec Walk-Through";
       body = renderWalkthroughSheet();
+    } else if (activeSheet.type === "p1-warranty") {
+      title = "Warranty & Prior Repair Check";
+      body = renderP1WarrantySheet();
+    } else if (activeSheet.type === "p2-compare") {
+      title = "Any-Contractor Quote Comparison";
+      body = renderP2CompareSheet();
+    } else if (activeSheet.type === "p3-link") {
+      title = "No-App Secure Action Link";
+      body = renderP3LinkSheet();
+    } else if (activeSheet.type === "p4-outcome") {
+      title = "30-Day Repair Outcome Check";
+      body = renderP4OutcomeSheet();
+    } else if (activeSheet.type === "p5-neighbor") {
+      title = "Private Neighbor Recommendations";
+      body = renderP5NeighborSheet();
     } else if (activeSheet.type === "report-preview") {
       title = activeSheet.title || "Report Preview";
       body = renderReportPreviewSheet(activeSheet);
@@ -5007,9 +5098,19 @@ a.btn { text-decoration: none; }
     var qAmount = document.getElementById("qAmount");
     if (qTrade && qAmount) {
       var updateQuote = function () {
+        var prevTrade = state.quoteDraft.trade;
         state.quoteDraft.trade = qTrade.value;
         state.quoteDraft.amount = Number(qAmount.value) || 0;
+        if (prevTrade !== qTrade.value) {
+          state.quoteDraft.scope = "";
+          state.quoteDraft.presetId = null;
+        }
         saveState();
+        var box = document.getElementById("quoteVerdictBox");
+        if (box) {
+          var evNow = evaluateQuote(state.quoteDraft.trade, state.quoteDraft.amount);
+          box.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px">' + esc(state.quoteDraft.trade || "Custom job") + (evNow.isExample ? ' <span class="pill" style="margin-left:4px">Example</span>' : '') + '</strong><span class="pill ' + (evNow.isHigh ? "pill-danger" : (evNow.hasVerdict ? "pill-dark" : "")) + '">' + esc(evNow.verdict) + '</span></div><span class="row-sub">' + esc(evNow.detail) + '</span>' + (evNow.scope ? '<span class="row-sub"><strong>Example scope:</strong> ' + esc(evNow.scope) + '</span>' : '');
+        }
       };
       qTrade.oninput = updateQuote;
       qAmount.oninput = updateQuote;
@@ -5573,12 +5674,16 @@ a.btn { text-decoration: none; }
         var l0 = state.realtorListings[0];
         return l0.addr + " is " + l0.score + " with " + l0.shares + " buyer views. " + l0.notes + " You can share the verified buyer packet in one tap.";
       }
+      if (/stopped cooling|ac stopped|cooling again|warranty check|paid twice/.test(t)) {
+        return "We found a repair from 47 days ago. Your invoice includes a 90-day labor warranty. This issue may still be covered. Tap Check warranty before paying to contact Dana HVAC at $0 Truss fee.";
+      }
       if (/fair|quote|price|cost|how much/.test(t) && r === "HOME") {
         var qd = state.quoteDraft;
         var amt = Number(qd.amount) || 0;
         if (/ac|replace|quote|fair/.test(t) && amt) {
           var ev = evaluateQuote(qd.trade, amt);
-          return "For " + qd.trade + " at $" + amt.toLocaleString() + ", that's a " + ev.verdict.toLowerCase() + ". " + ev.detail + " I can pull 3 verified quotes if you want to compare.";
+          if (!ev.hasVerdict) return ev.detail;
+          return "For " + qd.trade + " at $" + amt.toLocaleString() + ", " + ev.detail + " I can pull 3 verified quotes if you want to compare.";
         }
       }
       if (/fee|lead/.test(t)) return "Owners pay nothing and pros pay $0 lead fees. A pro pays one flat fee from $3.75 to a $1,500 cap across 7 tiers, averaging $29.26 per proven job, only when a job Truss found is done.";
@@ -5634,14 +5739,18 @@ a.btn { text-decoration: none; }
     }
 
     function doQuote(t) {
-      var preset = /water heater/.test(t) ? QUOTE_PRESETS[1] : (/roof/.test(t) ? QUOTE_PRESETS[2] : QUOTE_PRESETS[0]);
+      var preset = /water heater/.test(t) ? QUOTE_PRESETS[1] : (/roof/.test(t) ? QUOTE_PRESETS[2] : (/ac|hvac|cool/.test(t) ? QUOTE_PRESETS[0] : null));
+      var tradeName = preset ? preset.trade : "Custom trade";
       var m = t.replace(/,/g, "").match(/\$\s*(\d+(?:\.\d+)?)(k)?/) || t.replace(/,/g, "").match(/\b(\d{3,6})\b/);
-      var amt = m ? Number(m[1]) * (m[2] ? 1000 : 1) : (preset.id === "ac" && state.quoteDraft.trade === preset.trade ? Number(state.quoteDraft.amount) || preset.amount : preset.amount);
-      state.quoteDraft = { trade: preset.trade, amount: amt };
+      var amt = m ? Number(m[1]) * (m[2] ? 1000 : 1) : (preset ? preset.amount : 1000);
+      state.quoteDraft = { trade: tradeName, amount: amt };
       saveState();
-      var ev = evaluateQuote(preset.trade, amt);
-      var text = preset.trade + " at " + money(amt) + " is a " + ev.verdict.toLowerCase() + ". " + ev.detail;
-      return { text: text, card: { k: ev.verdict, t: preset.trade + " \u00b7 " + money(amt), s: "Tampa Bay range " + money(preset.low) + " - " + money(preset.high), btn: { label: "Get 3 verified quotes", act: "quotes", trade: preset.trade, amount: amt } } };
+      var ev = evaluateQuote(tradeName, amt);
+      if (!ev.hasVerdict) {
+        return { text: ev.detail, card: { k: ev.verdict, t: tradeName + " \u00b7 " + money(amt), s: ev.detail, btn: { label: "Compare 2 quotes", act: "p2-compare" } } };
+      }
+      var text = preset.trade + " at " + money(amt) + " (" + ev.verdict + "). " + ev.detail;
+      return { text: text, card: { k: ev.verdict, t: preset.trade + " (Example) \u00b7 " + money(amt), s: "Example range " + money(preset.low) + " - " + money(preset.high) + " (" + ev.comparableCount + " paid jobs)", btn: { label: "Get 3 verified quotes", act: "quotes", trade: preset.trade, amount: amt } } };
     }
 
     function issueFor(t) {
@@ -7893,6 +8002,205 @@ function diyEnsure() {
   return state.diy;
 }
 
+
+function ensureP5State() {
+  if (!state.p1) state.p1 = { issue: "My AC stopped cooling again", filingState: "idle" };
+  if (!state.p2) state.p2 = { activePreview: null, sentPro: null };
+  if (!state.p3) state.p3 = { role: "owner", linkStatus: "active", stage: "submitted", paymentIdempotentKey: null, reopened: false };
+  if (!state.p4) state.p4 = { answer: "unknown", schedule90: false };
+  if (!state.p5) state.p5 = { query: "Dana HVAC", askOpen: false, sendState: "idle", revoked: false };
+}
+
+function renderP1WarrantySheet() {
+  ensureP5State();
+  var p1 = state.p1;
+  var statusBlock = "";
+  if (p1.filingState === "awaiting_ack") {
+    statusBlock = '<div class="card card-subtle card-pad" style="gap:8px;border:1px solid #263849">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Awaiting contractor acknowledgment</strong><span class="pill">Pending receipt</span></div>' +
+      '<span class="row-sub">Your return-visit request for invoice #INV-4821-AC is queued for Dana HVAC ($0 Truss fee). Filing is not marked complete until Dana HVAC acknowledges receipt.</span>' +
+      '<button class="btn btn-black btn-sm" data-act="p1-confirm-ack">Simulate contractor acknowledgment</button>' +
+      '<button class="btn btn-outline btn-sm" data-act="p1-no-reply">No reply after 4 hours? Use backup path</button>' +
+      '</div>';
+  } else if (p1.filingState === "acknowledged") {
+    statusBlock = '<div class="card card-subtle card-pad" style="gap:6px;border:1px solid #18222C">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Return visit acknowledged</strong><span class="pill pill-dark">$0 Truss fee</span></div>' +
+      '<span class="row-sub">Dana HVAC confirmed receipt under your 90-day labor warranty (invoice #INV-4821-AC). Logged to your Home Record.</span>' +
+      '</div>';
+  } else if (p1.filingState === "declined_new") {
+    statusBlock = '<div class="card card-subtle card-pad" style="gap:6px">' +
+      '<strong>Comparing new options</strong>' +
+      '<span class="row-sub">You chose to skip the original contractor. Your 90-day warranty invoice stays attached to your Home Record.</span>' +
+      '<button class="btn btn-outline btn-sm" data-act="open-p2-compare">Compare 2 outside quotes</button>' +
+      '</div>';
+  } else if (p1.filingState === "fallback") {
+    statusBlock = '<div class="card card-subtle card-pad" style="gap:6px">' +
+      '<strong>Fallback path activated</strong>' +
+      '<span class="row-sub">No contractor reply in 4 hours. You can route to a backup verified HVAC pro while preserving your #INV-4821-AC warranty documentation.</span>' +
+      '<button class="btn btn-black btn-sm" data-act="request-3-quotes">Request backup verified pro</button>' +
+      '</div>';
+  }
+  return '<div style="display:flex;flex-direction:column;gap:12px">' +
+    '<div class="card card-pad" style="gap:8px;background:#18222C;color:#F8F7F3">' +
+    '<span style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.78">Home Record Match · 4821 Bayshore Blvd</span>' +
+    '<strong style="font-size:17px;line-height:1.3">We found a repair from 47 days ago. Your invoice includes a 90-day labor warranty. This issue may still be covered.</strong>' +
+    '<span style="font-size:13px;opacity:0.88">Issue: "' + esc(p1.issue) + '" · Original pro: Dana HVAC · Covered return visit: $0 Truss fee</span>' +
+    '</div>' +
+    '<div class="sec-label"><span>Coverage Breakdown (Proof Separated)</span></div>' +
+    '<div class="card card-pad" style="gap:6px">' +
+    kv("Written labor terms", "90-day labor warranty on invoice #INV-4821-AC (43 days remaining)") +
+    kv("Parts coverage (Compressor)", "Manufacturer 5-yr compressor warranty (Carrier Infinity 24VNA6)") +
+    kv("Parts coverage (Thermostat)", "Unknown (no proof of purchase on file)") +
+    kv("Manufacturer recalls", "None found for Carrier 24VNA6 · Thermostat: Unknown") +
+    kv("Covered return visit fee", "$0 Truss fee (homeowner & contractor)") +
+    '</div>' +
+    statusBlock +
+    '<div style="display:flex;flex-direction:column;gap:8px">' +
+    '<button class="btn btn-black btn-full" data-act="p1-contact-pro">Contact original contractor ($0 Truss fee)</button>' +
+    '<div style="display:flex;gap:8px">' +
+    '<button class="btn btn-outline btn-sm" style="flex:1" data-act="p1-decline-new">Decline & get new options</button>' +
+    '<button class="btn btn-outline btn-sm" style="flex:1" data-act="p1-no-reply">No reply fallback</button>' +
+    '</div></div></div>';
+}
+
+function renderP2CompareSheet() {
+  ensureP5State();
+  var p2 = state.p2;
+  var previewHtml = "";
+  if (p2.activePreview === "Bayside Mechanical") {
+    previewHtml = '<div class="card card-subtle card-pad" style="gap:8px;border:1px solid #263849">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Clarification for Bayside Mechanical</strong><span class="pill pill-dark">Isolated preview</span></div>' +
+      '<span class="row-sub"><strong>Referenced quote:</strong> Bayside Mechanical · $8,950 (PDF p.1-2) only.</span>' +
+      '<span class="row-sub"><strong>Question:</strong> Confirm final inspection sign-off timing for the included City mechanical permit and 2-year written labor warranty terms.</span>' +
+      '<button class="btn btn-black btn-sm" data-act="p2-send-clarify">' + (p2.sentPro === "Bayside Mechanical" ? "Preview confirmed for Bayside Mechanical" : "Confirm Bayside clarification") + '</button>' +
+      '</div>';
+  } else if (p2.activePreview === "Gulf Air Systems") {
+    previewHtml = '<div class="card card-subtle card-pad" style="gap:8px;border:1px solid #263849">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Clarification for Gulf Air Systems</strong><span class="pill pill-dark">Isolated preview</span></div>' +
+      '<span class="row-sub"><strong>Referenced quote:</strong> Gulf Air Systems · $8,200 (Email quote) only.</span>' +
+      '<span class="row-sub"><strong>Questions:</strong> 1) Add itemized price for City mechanical permit (currently Excluded). 2) Confirm whether electrical disconnect & whip are included (Unstated). 3) State written labor warranty duration (Unstated).</span>' +
+      '<button class="btn btn-black btn-sm" data-act="p2-send-clarify">' + (p2.sentPro === "Gulf Air Systems" ? "Preview confirmed for Gulf Air Systems" : "Confirm Gulf Air clarification") + '</button>' +
+      '</div>';
+  }
+  return '<div style="display:flex;flex-direction:column;gap:12px">' +
+    '<div class="card card-subtle card-pad" style="gap:4px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Any-Contractor Scope Check</strong><span class="pill">No lead sent</span></div>' +
+    '<span class="row-sub">Compare off-Truss estimates side by side without initiating a lead or generating an unsupported price verdict.</span>' +
+    '</div>' +
+    '<table class="rep-tbl" style="width:100%;border-collapse:collapse;font-size:12.5px">' +
+    '<thead><tr><th>Scope item</th><th>Bayside Mechanical ($8,950)</th><th>Gulf Air Systems ($8,200)</th></tr></thead>' +
+    '<tbody>' +
+    '<tr><td><strong>City mechanical permit</strong></td><td><strong>Included</strong><br><span style="color:#66645E;font-size:11px">Source: Bayside PDF p.2</span></td><td><strong>Excluded</strong><br><span style="color:#66645E;font-size:11px">Source: Gulf Air Email L14</span></td></tr>' +
+    '<tr><td><strong>Electrical disconnect & whip</strong></td><td><strong>Included</strong><br><span style="color:#66645E;font-size:11px">Source: Bayside PDF p.1</span></td><td><strong>Unstated</strong><br><span style="color:#66645E;font-size:11px">Source: Not in email</span></td></tr>' +
+    '<tr><td><strong>Old unit haul-away</strong></td><td><strong>Included</strong><br><span style="color:#66645E;font-size:11px">Source: Bayside PDF p.2</span></td><td><strong>Included</strong><br><span style="color:#66645E;font-size:11px">Source: Gulf Air Email L9</span></td></tr>' +
+    '<tr><td><strong>Written labor warranty</strong></td><td><strong>Included (2 yr)</strong><br><span style="color:#66645E;font-size:11px">Source: Bayside PDF p.2</span></td><td><strong>Unstated</strong><br><span style="color:#66645E;font-size:11px">Source: Not in email</span></td></tr>' +
+    '</tbody></table>' +
+    '<div style="display:flex;gap:8px">' +
+    '<button class="btn btn-outline btn-sm" style="flex:1" data-act="p2-ask-pro" data-pro="Bayside Mechanical">Ask Bayside</button>' +
+    '<button class="btn btn-outline btn-sm" style="flex:1" data-act="p2-ask-pro" data-pro="Gulf Air Systems">Ask Gulf Air</button>' +
+    '</div>' +
+    previewHtml + '</div>';
+}
+
+function renderP3LinkSheet() {
+  ensureP5State();
+  var p3 = state.p3;
+  var roleCaps = {
+    owner: { label: "Away Owner", auth: "Verified via SMS 2FA · Spending cap $450 (scope v2.1)", canPay: true },
+    tenant: { label: "Tenant", auth: "Access & completion confirmation only · $0 spending authority", canPay: false },
+    contractor: { label: "Contractor", auth: "Upload proof & invoice only · $0 approval authority", canPay: false },
+    helper: { label: "Helper / Family", auth: "Assigned action only (grant entry) · $0 spending authority", canPay: false }
+  };
+  var rc = roleCaps[p3.role] || roleCaps.owner;
+  var blocked = p3.linkStatus !== "active";
+  return '<div style="display:flex;flex-direction:column;gap:12px">' +
+    '<div class="chip-row">' +
+    '<button class="chip ' + (p3.role === "owner" ? "on" : "") + '" data-act="p3-set-role" data-val="owner">Away Owner</button>' +
+    '<button class="chip ' + (p3.role === "tenant" ? "on" : "") + '" data-act="p3-set-role" data-val="tenant">Tenant</button>' +
+    '<button class="chip ' + (p3.role === "contractor" ? "on" : "") + '" data-act="p3-set-role" data-val="contractor">Contractor</button>' +
+    '<button class="chip ' + (p3.role === "helper" ? "on" : "") + '" data-act="p3-set-role" data-val="helper">Helper</button>' +
+    '</div>' +
+    '<div class="chip-row">' +
+    '<button class="chip ' + (p3.linkStatus === "active" ? "on" : "") + '" data-act="p3-set-status" data-val="active">Link: Active</button>' +
+    '<button class="chip ' + (p3.linkStatus === "expired" ? "on" : "") + '" data-act="p3-set-status" data-val="expired">Expired</button>' +
+    '<button class="chip ' + (p3.linkStatus === "revoked" ? "on" : "") + '" data-act="p3-set-status" data-val="revoked">Revoked</button>' +
+    '<button class="chip ' + (p3.linkStatus === "forwarded" ? "on" : "") + '" data-act="p3-set-status" data-val="forwarded">Forwarded</button>' +
+    '</div>' +
+    '<div class="card card-pad" style="gap:6px">' +
+    kv("Participant", rc.label + " (No app or account required)") +
+    kv("Scope version", "v2.1 · Capacitor & drain line (scope change requires fresh approval)") +
+    kv("Spending cap", "$450 max") +
+    kv("Verification", rc.auth) +
+    kv("Link state", blocked ? ("Blocked (" + p3.linkStatus + ") · fails safely") : "Active · single-use token") +
+    kv("Payment status", p3.stage === "paid" ? "Work submitted -> Owner accepted -> Payment released -> Receipt saved (idempotent)" : "Work submitted · Awaiting verified owner acceptance") +
+    '</div>' +
+    (blocked
+      ? '<div class="card card-subtle card-pad"><strong>Action blocked (' + esc(p3.linkStatus) + ')</strong><span class="row-sub">Expired, revoked, or forwarded links cannot approve scope or release funds. Request a fresh link from the account owner.</span></div>'
+      : '<button class="btn btn-black btn-full" data-act="p3-approve-pay">' + (rc.canPay ? (p3.stage === "paid" ? "Payment released (retry safe)" : "Approve scope v2.1 & release $385") : "Action restricted to verified owner") + '</button>') +
+    '<button class="btn btn-outline btn-full" data-act="p3-still-problem">' + (p3.reopened ? "Issue reopened · Still a problem logged" : "Still a problem") + '</button>' +
+    '</div>';
+}
+
+function renderP4OutcomeSheet() {
+  ensureP5State();
+  var p4 = state.p4;
+  var respText = p4.answer === "yes"
+    ? "Verified durable repair logged. Optional 90-day and 180-day seasonal check-ins enabled."
+    : (p4.answer === "no"
+      ? "Reopened immediately under 90-day labor warranty ($0 Truss fee). Dana HVAC return visit queued."
+      : "No response recorded. Preserved as Unknown (never counted as satisfied).");
+  return '<div style="display:flex;flex-direction:column;gap:12px">' +
+    '<div class="card card-pad" style="gap:6px">' +
+    '<span class="row-sub">30-Day Post-Repair Check-In · Dana HVAC</span>' +
+    '<strong style="font-size:17px">Is your AC still cooling?</strong>' +
+    kv("Current status", p4.answer === "yes" ? "Verified working (30d)" : (p4.answer === "no" ? "Reopened (failed)" : "Unknown (no response)")) +
+    kv("Follow-up cadence", "30-day check · Optional 90-day / 180-day when relevant") +
+    '</div>' +
+    '<div class="card card-subtle card-pad"><span class="row-sub">' + esc(respText) + '</span></div>' +
+    '<div style="display:flex;flex-direction:column;gap:8px">' +
+    '<button class="btn btn-black btn-full" data-act="p4-set-answer" data-val="yes">Yes, still cooling</button>' +
+    '<button class="btn btn-outline btn-full" data-act="p4-set-answer" data-val="no">No, reopen immediately ($0 fee)</button>' +
+    '<button class="btn btn-outline btn-full" data-act="p4-set-answer" data-val="unknown">Reset to Unknown (nonresponse)</button>' +
+    '</div></div>';
+}
+
+function renderP5NeighborSheet() {
+  ensureP5State();
+  var p5 = state.p5;
+  var askBox = "";
+  if (p5.askOpen) {
+    askBox = '<div class="card card-subtle card-pad" style="gap:8px;border:1px solid #263849">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Explicit-consent request</strong><span class="pill pill-dark">' + (p5.sendState === "sent" ? "Sent" : (p5.sendState === "delivering" ? "Delivering..." : "Ready to send")) + '</span></div>' +
+      '<span class="row-sub"><strong>Consenting recipient:</strong> 1 opted-in Bayshore homeowner who hired ' + esc(p5.query) + ' (verified job #JOB-33629-41).</span>' +
+      (p5.sendState === "sent"
+        ? '<span class="row-sub">Delivery confirmed by service. Status updated to Sent.</span>'
+        : '<button class="btn btn-black btn-sm" data-act="p5-confirm-send">Send private question</button>') +
+      '</div>';
+  }
+  return '<div style="display:flex;flex-direction:column;gap:12px">' +
+    '<div class="card card-subtle card-pad" style="gap:4px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Search is private</strong><span class="pill pill-dark">0 neighbors contacted</span></div>' +
+    '<span class="row-sub">Searching never sends a ping. Messages go out only when you tap Ask someone who hired them and confirm send.</span>' +
+    '</div>' +
+    '<div class="chip-row">' +
+    '<button class="chip ' + (p5.query === "Dana HVAC" ? "on" : "") + '" data-act="p5-search" data-val="Dana HVAC">Dana HVAC</button>' +
+    '<button class="chip ' + (p5.query === "Bay Plumbing Co." ? "on" : "") + '" data-act="p5-search" data-val="Bay Plumbing Co.">Bay Plumbing Co.</button>' +
+    '</div>' +
+    '<div class="sec-label"><span>Verified outcomes for ' + esc(p5.query) + ' (all outcomes shown)</span></div>' +
+    '<div class="card">' +
+    '<div class="row"><div class="row-main"><span class="row-title">Positive · Verified job #33629-41</span><span class="row-sub">Fixed capacitor and cleared drain line in one visit. Still cooling at 30-day check.</span></div><span class="pill pill-dark">Positive</span></div>' +
+    '<div class="row"><div class="row-main"><span class="row-title">Mixed · Verified job #33629-29</span><span class="row-sub">Repair held up well, arrived 45 minutes after window.</span></div><span class="pill">Mixed</span></div>' +
+    '<div class="row"><div class="row-main"><span class="row-title">Negative · Verified job #33629-18</span><span class="row-sub">Thermostat add-on billed $180 above verbal estimate.</span></div><span class="pill pill-danger">Negative</span></div>' +
+    '</div>' +
+    '<button class="btn btn-black btn-full" data-act="p5-open-ask">Ask someone who hired them</button>' +
+    askBox +
+    '<div class="card card-pad" style="gap:6px">' +
+    kv("Share consent", p5.revoked ? "Revoked (future access & exports blocked)" : "Active for selected job only") +
+    '<span class="row-sub">Revoking consent blocks future access and new exports. Already-downloaded copies remain outside Truss.</span>' +
+    '<button class="btn btn-outline btn-sm" data-act="p5-revoke-share">' + (p5.revoked ? "Re-enable sharing" : "Revoke sharing consent") + '</button>' +
+    '</div></div>';
+}
+
 function renderDiyHomeStrip() {
   var d = diyEnsure();
   var cards = DIY_HABITS.map(function (h) {
@@ -7907,7 +8215,19 @@ function renderDiyHomeStrip() {
       '</div></div>';
   }).join("");
 
-  return '<div class="diy-quick-strip">' +
+  return '<div class="section" style="padding:14px 16px 0">' +
+    '<div class="sec-label"><span>Before you pay twice</span><span>Home Record first</span></div>' +
+    '<div class="card card-pad" style="gap:10px;border:1px solid #263849">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px;color:#18222C">My AC stopped cooling again</strong><span class="pill pill-dark">Warranty Check</span></div>' +
+    '<span class="row-sub">Truss checks your prior invoices, written labor warranties, parts coverage, and recalls before recommending a new contractor.</span>' +
+    '<button class="btn btn-black btn-full" data-act="open-p1-warranty">Check Home Record first</button>' +
+    '<div class="chip-row" style="margin-top:2px">' +
+    '<button class="chip" data-act="open-p2-compare">Compare 2 outside quotes</button>' +
+    '<button class="chip" data-act="open-p3-link">No-app action link</button>' +
+    '<button class="chip" data-act="open-p4-outcome">30-day repair check-in</button>' +
+    '<button class="chip" data-act="open-p5-neighbor">Private neighbor check</button>' +
+    '</div></div></div>' +
+    '<div class="diy-quick-strip">' +
     '<button class="diy-qbtn primary" data-act="diy-open-rescue">Finish or Fix My DIY</button>' +
     '<button class="diy-qbtn" data-act="diy-open-permit">Pre-Project Permit Check</button>' +
     '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants & Aid</button>' +
