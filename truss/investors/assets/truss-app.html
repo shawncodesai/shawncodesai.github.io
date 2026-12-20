@@ -2306,7 +2306,7 @@ a.btn { text-decoration: none; }
         }
       };
     }
-    if (typeof state.wsStaffOpen !== "boolean") state.wsStaffOpen = false;
+    if (typeof state.wsStaffOpen !== "boolean") state.wsStaffOpen = isStaffMode();
     if (typeof state.repRedact !== "boolean") state.repRedact = true;
     // Auto-unlock workspace if currently viewing a role inside it
     if (WS_PRO_IDS.indexOf(state.role) !== -1) state.wsOptIn.proBuild = true;
