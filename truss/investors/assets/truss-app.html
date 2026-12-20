@@ -1516,6 +1516,49 @@ a.btn { text-decoration: none; }
 }
 
 </style>
+
+<style id="tvb-css">
+.tvb-wrap{display:flex;flex-direction:column;gap:14px}
+.tvb-stage{border-radius:14px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid #E4DED4}
+.tvb-stage.light{background:#F8F7F3}
+.tvb-stage.dark{background:#18222C;border-color:#18222C}
+.tvb-stage-lbl{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#66645E}
+.tvb-stage.dark .tvb-stage-lbl{color:#EEEAE2}
+.tvb-badge{display:inline-flex;align-items:stretch;border-radius:10px;overflow:hidden;text-decoration:none;cursor:pointer;border:1px solid #263849;background:#FFFFFF;font-family:inherit;padding:0;max-width:100%}
+.tvb-badge .tvb-mark{background:#263849;color:#F8F7F3;display:flex;align-items:center;gap:7px;padding:10px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.tvb-badge .tvb-mark svg{display:block}
+.tvb-badge .tvb-txt{display:flex;flex-direction:column;justify-content:center;padding:7px 12px;text-align:left;background:#FFFFFF;color:#2B2B29;min-width:0}
+.tvb-badge .tvb-t1{font-size:12.5px;font-weight:600;line-height:1.25}
+.tvb-badge .tvb-t2{font-size:11.5px;color:#66645E;line-height:1.25}
+.tvb-badge.dark{border-color:#EEEAE2}
+.tvb-badge.dark .tvb-mark{background:#F8F7F3;color:#18222C}
+.tvb-badge.dark .tvb-txt{background:#263849;color:#F8F7F3}
+.tvb-badge.dark .tvb-t2{color:#EEEAE2}
+.tvb-seg{display:inline-flex;border:1px solid #E4DED4;border-radius:999px;padding:2px;background:#FFFFFF;align-self:flex-start}
+.tvb-seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font:600 12.5px inherit;color:#66645E;cursor:pointer}
+.tvb-seg button.on{background:#263849;color:#F8F7F3}
+.tvb-code{display:block;background:#18222C;color:#F8F7F3;border-radius:10px;padding:11px 12px;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all;margin:0}
+.tvb-lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#66645E;margin:2px 0 -6px}
+.tvb-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tvb-actions .btn{flex:1 1 140px}
+.tvb-url{display:flex;align-items:center;gap:8px;background:#EEEAE2;border-radius:10px;padding:8px 12px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:#263849;word-break:break-all}
+.tvb-prof{background:#F8F7F3;border:1px solid #E4DED4;border-radius:16px;padding:20px 18px;margin-bottom:12px}
+.tvb-prof-top{display:flex;justify-content:center;margin-bottom:16px}
+.tvb-name{font:400 28px/1.1 "Playfair Display",Georgia,serif;color:#18222C;margin:0 0 4px;text-align:center}
+.tvb-trade{font-size:13px;color:#66645E;text-align:center;margin:0 0 16px}
+.tvb-rows{background:#FFFFFF;border:1px solid #E4DED4;border-radius:12px;overflow:hidden}
+.tvb-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #EEEAE2;font-size:13.5px;color:#2B2B29}
+.tvb-row:first-child{border-top:0}
+.tvb-row .k{color:#66645E}
+.tvb-row .v{font-weight:600;color:#18222C;text-align:right}
+.tvb-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tvb-stat{background:#FFFFFF;border:1px solid #E4DED4;border-radius:12px;padding:14px}
+.tvb-stat b{display:block;font:400 30px/1 "Playfair Display",Georgia,serif;color:#263849;margin-bottom:6px}
+.tvb-stat span{font-size:12px;color:#66645E;line-height:1.35;display:block}
+.tvb-scope{font-size:12px;color:#66645E;line-height:1.45;margin:12px 2px 0;text-align:center}
+.tvb-revoked .tvb-mark{background:#66645E}
+@media (max-width:420px){.tvb-badge{width:100%}.tvb-badge .tvb-mark{padding:9px 9px;font-size:12px}.tvb-badge .tvb-txt{padding:6px 9px}.tvb-badge .tvb-t1{font-size:11.5px}.tvb-badge .tvb-t2{font-size:10.5px}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -9201,6 +9244,94 @@ document.addEventListener("click", function (e) {
     var origOpen = window.TrussTalk.open;
     window.TrussTalk.open = function () { d2RenderTalkTools(); return origOpen.apply(this, arguments); };
   })();
+
+  // ---------- Truss Verified contractor website badge + public verification page (Dec 20, 2026) ----------
+  var TVB = { slug: "suncoast-hvac", name: "Suncoast HVAC", jobs: 126 };
+  function tvbMark(dark) {
+    var c = dark ? "#18222C" : "#F8F7F3";
+    return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h12v-9.5" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linejoin="round"/><path d="m9 15 2.2 2.2L15.5 13" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function tvbBadge(dark, act) {
+    return '<button type="button" class="tvb-badge' + (dark ? ' dark' : '') + '"' + (act ? ' data-act="' + act + '"' : '') + ' aria-label="Truss Verified, Logged to Home Records, ' + TVB.jobs + ' Verified Jobs. Opens the public verification page.">' +
+      '<span class="tvb-mark">' + tvbMark(dark) + 'TRUSS</span>' +
+      '<span class="tvb-txt"><span class="tvb-t1">Truss Verified &middot; Logged to Home Records</span><span class="tvb-t2">' + TVB.jobs + ' Verified Jobs &middot; View verification</span></span></button>';
+  }
+  function tvbSnippet() {
+    return '<script src="https://truss.homes/badge/' + TVB.slug + '.js" async><\/script>';
+  }
+  function tvbBody() {
+    var dark = !!state.tvbDark;
+    return '<div class="tvb-wrap">' +
+      '<div class="tvb-seg" role="group" aria-label="Badge theme"><button type="button" class="' + (dark ? '' : 'on') + '" data-act="tvb-theme" data-theme="light" aria-pressed="' + (!dark) + '">Light embed</button><button type="button" class="' + (dark ? 'on' : '') + '" data-act="tvb-theme" data-theme="dark" aria-pressed="' + dark + '">Dark embed</button></div>' +
+      '<div class="tvb-stage ' + (dark ? 'dark' : 'light') + '"><span class="tvb-stage-lbl">Live preview on ' + (dark ? 'a dark' : 'a light') + ' contractor website</span>' + tvbBadge(dark, "tvb-open") + '</div>' +
+      '<div class="tvb-lbl">One-line embed</div><code class="tvb-code" id="tvbCode">' + esc(tvbSnippet()) + '</code>' +
+      '<div class="tvb-actions"><button class="btn btn-black" type="button" data-act="tvb-copy">Copy embed code</button><button class="btn btn-outline" type="button" data-act="tvb-open">Preview verification page</button></div>' +
+      '<div class="tvb-url">truss.homes/verify/' + TVB.slug + '</div>' +
+      '</div>';
+  }
+  function tvbSection() {
+    return propSection("pro-badge", "Truss Verified Website Badge", "Earned by " + TVB.jobs + " verified jobs logged to Home Records", tvbBody());
+  }
+  function tvbSheet() {
+    var body = '<div class="tvb-url" style="margin-bottom:10px">truss.homes/verify/' + TVB.slug + '</div>' +
+      '<div class="tvb-prof"><div class="tvb-prof-top">' + tvbBadge(false, "") + '</div>' +
+      '<h3 class="tvb-name">' + TVB.name + '</h3><p class="tvb-trade">Heating &amp; Air &middot; Tampa Bay, FL</p>' +
+      '<div class="tvb-rows">' +
+      '<div class="tvb-row"><span class="k">Florida state license</span><span class="v">Active &middot; CAC1820774 &middot; checked Dec 20</span></div>' +
+      '<div class="tvb-row"><span class="k">Liability insurance</span><span class="v">Active &middot; $2M COI</span></div>' +
+      '</div>' +
+      '<div class="tvb-stats"><div class="tvb-stat"><b>' + TVB.jobs + '</b><span>Verified jobs logged to Truss Home Records</span></div><div class="tvb-stat"><b>97%</b><span>30-day homeowner verified outcome rate</span></div></div>' +
+      '<p class="tvb-scope">Truss verifies job records logged to Home Records and license status; not a workmanship warranty or endorsement.</p>' +
+      '</div>' +
+      '<div class="tvb-actions"><button class="btn btn-black" type="button" data-act="tvb-estimate">Request an estimate</button><button class="btn btn-outline" type="button" data-act="tvb-log">Log work to a Home Record</button></div>';
+    return { title: "Public verification page", body: body };
+  }
+  var tvbPrevRenderSheet = renderSheet;
+  renderSheet = function () {
+    if (activeSheet && activeSheet.type === "tvb-verify") {
+      var t = tvbSheet();
+      return '<div class="sheet-backdrop" data-act="close-sheet"><div class="sheet-panel" id="tvbVerify">' +
+        '<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">' + esc(t.title) + '</h2><button class="sheet-close" data-act="close-sheet" aria-label="Close">\x26times;</button></div>' +
+        t.body + '</div></div>';
+    }
+    return tvbPrevRenderSheet.apply(this, arguments);
+  };
+  var tvbPrevExtras = renderProBusinessExtras;
+  renderProBusinessExtras = function () {
+    var out = tvbPrevExtras.apply(this, arguments);
+    var anchor = '</div></div>';
+    var idx = out.lastIndexOf(anchor);
+    if (idx < 0) return out + tvbSection();
+    return out.slice(0, idx) + tvbSection() + out.slice(idx);
+  };
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.dataset.act;
+    if (act === "tvb-theme") {
+      e.stopPropagation();
+      state.tvbDark = el.dataset.theme === "dark";
+      if (!state.propOpen) state.propOpen = {};
+      state.propOpen["pro-badge"] = true;
+      saveState(); render(); return;
+    }
+    if (act === "tvb-open") {
+      e.stopPropagation();
+      activeSheet = { type: "tvb-verify" }; render();
+      var pnl = document.getElementById("tvbVerify"); if (pnl) pnl.scrollTop = 0;
+      return;
+    }
+    if (act === "tvb-copy") {
+      e.stopPropagation();
+      var txt = tvbSnippet();
+      var ok = function () { showToast("Embed code copied"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok); else ok();
+      return;
+    }
+    if (act === "tvb-estimate") { e.stopPropagation(); showToast("Estimate request sent to " + TVB.name); return; }
+    if (act === "tvb-log") { e.stopPropagation(); showToast("Home Record job log started"); return; }
+  }, true);
+
   window.TrussD2 = { open: d2OpenTool, top6: d2Top6, state: function () { return { tool: d2Tool, from: d2From, all: d2All }; } };
   render();
 })();
