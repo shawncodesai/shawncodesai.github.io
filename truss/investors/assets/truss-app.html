@@ -2986,6 +2986,18 @@ a.btn { text-decoration: none; }
 
   function renderExtraPropertySections() {
     ensureParityState();
+    ensureP5State();
+    var p6 = state.p6;
+    var p6Chg = p6.co1Approved + (p6.co2Status === "approved" ? p6.co2Amount : 0);
+    var p6Proj = p6.originalEstimate + p6Chg;
+    var p6Paid = p6.basePaid + (p6.m3Paid ? p6.m3Amount : 0);
+    var largeProjSection = '<div class="section"><div class="sec-label"><span>Active Large Project</span><span>P1 Project Manager</span></div>' +
+      '<div class="card card-pad" style="gap:8px;border:1px solid #263849">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:15px">Whole-Home HVAC & Electrical Upgrade</strong><span class="pill pill-dark">$' + p6Proj.toLocaleString() + '</span></div>' +
+      kv("Budget tracker", "Paid $" + p6Paid.toLocaleString() + " · Remaining $" + Math.max(0, p6Proj - p6Paid).toLocaleString()) +
+      kv("Milestones & waivers", "M1 & M2 paid · Permit #TMP-2026-44182 · Conditional waiver uploaded") +
+      '<button class="btn btn-black btn-full" data-act="open-p6-project">Open Large-Project Manager</button>' +
+      '</div></div>';
     var careBody = '<div class="card card-pad">' +
       kv("Home Care Score", "92 / 100") +
       kv("Care Plan cap", "$" + state.carePlan.autopilotCap + " preventive") +
@@ -3022,7 +3034,7 @@ a.btn { text-decoration: none; }
       '<div class="row"><div class="row-main"><span class="row-title">Group gutter service day</span><span class="row-sub">$115/home · 14 neighbors joined</span></div><button class="btn btn-black btn-sm" data-act="join-service-day">' + (state.hoaServiceDayJoined ? "Joined" : "Join") + '</button></div>' +
       '</div>';
 
-    return propSection("design", "Design & walk-through", "AI Space Designer, 360 tour, colors & budget", renderDesignerBody(), visTag("design")) +
+    return largeProjSection + propSection("design", "Design & walk-through", "AI Space Designer, 360 tour, colors & budget", renderDesignerBody(), visTag("design")) +
       propSection("care", "Care & equipment", "Care score 92/100, label scan, care plan", careBody, visTag("care")) +
       propSection("area", "Area & risk", "Schools, flood zone, utilities, weather", areaBody, "Public record") +
       propSection("money", "Money for this home", "Equity, grants & rebates, open to offers, moving", moneyBody, visTag("money")) +
@@ -3595,6 +3607,14 @@ a.btn { text-decoration: none; }
     }
     if (act === "open-walkthrough") { activeSheet = { type: "walkthrough" }; render(); return true; }
     if (act === "open-p1-warranty") { activeSheet = { type: "p1-warranty" }; render(); return true; }
+    if (act === "open-before-you-spend") { activeSheet = { type: "p1-warranty" }; render(); return true; }
+    if (act === "p1-set-scenario") { ensureP5State(); state.p1.scenario = el.dataset.val || "hvac_replace"; state.p1.filingState = "idle"; saveState(); render(); return true; }
+    if (act === "p1-toggle-record") { ensureP5State(); state.p1.recordComplete = (el.dataset.val === "complete"); saveState(); render(); return true; }
+    if (act === "open-p6-project") { ensureP5State(); activeSheet = { type: "p6-project" }; render(); return true; }
+    if (act === "p6-co2") { ensureP5State(); state.p6.co2Status = el.dataset.val || "pending"; saveState(); render(); showToast("Project budget updated"); return true; }
+    if (act === "p6-pay-m3") { ensureP5State(); state.p6.m3Paid = true; saveState(); render(); showToast("Milestone 3 ($6,200) approved with idempotency lock"); return true; }
+    if (act === "p6-toggle-punch") { ensureP5State(); var pid = el.dataset.id; state.p6.punch.forEach(function(it){ if(it.id===pid) it.done=!it.done; }); saveState(); render(); return true; }
+    if (act === "p6-accept-final") { ensureP5State(); state.p6.finalAccepted = true; saveState(); render(); showToast("Final acceptance logged to permanent Home Record"); return true; }
     if (act === "p1-set-issue") { ensureP5State(); state.p1.issue = el.dataset.val || "My AC stopped cooling again"; state.p1.filingState = "idle"; saveState(); render(); return true; }
     if (act === "p1-contact-pro") { ensureP5State(); state.p1.filingState = "awaiting_ack"; saveState(); render(); showToast("Request queued. Awaiting contractor acknowledgment."); return true; }
     if (act === "p1-confirm-ack") { ensureP5State(); state.p1.filingState = "acknowledged"; saveState(); render(); showToast("Dana HVAC acknowledged return visit ($0 Truss fee)"); return true; }
@@ -4535,10 +4555,13 @@ a.btn { text-decoration: none; }
       '<button class="diy-qbtn" data-act="diy-open-permit">Pre-Project Permit Check</button>' +
       '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants & Aid</button>' +
       '</div>' + '' +
-      '<div class="section"><div class="sec-label"><span>Check Warranty First</span><span>Stop paying twice</span></div>' +
-      '<div class="card card-pad" style="gap:8px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px">AC stopped cooling again?</strong><span class="pill pill-dark">Prior repair found</span></div>' +
-      '<span class="row-sub">Check your Home Record for active labor warranties, parts coverage, and recalls before booking a new pro.</span>' +
-      '<button class="btn btn-black btn-full" data-act="open-p1-warranty">Check warranty before paying</button></div></div>' +
+      '<div class="section"><div class="sec-label"><span>Before you spend</span><span>4-question check</span></div>' +
+      '<div class="card card-pad" style="gap:8px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px">Before you spend $8,400 on AC or plumbing?</strong><span class="pill pill-dark">HVAC + Plumbing</span></div>' +
+      '<span class="row-sub">Checks prior repairs, warranties, recalls, HOA/lease rules, rebates, local price comps, and missing exclusions before you pay.</span>' +
+      '<div style="display:flex;gap:8px">' +
+      '<button class="btn btn-black btn-sm" style="flex:1" data-act="open-p1-warranty">Before you spend</button>' +
+      '<button class="btn btn-outline btn-sm" style="flex:1" data-act="open-p6-project">Large-project tracker</button>' +
+      '</div></div></div>' +
       '<div class="section"><div class="sec-label"><span>Quote Check</span><span>' + (qEval.isExample ? "Example presets · Min 8 paid jobs" : "Min 8 paid jobs required") + '</span></div>' +
       '<div class="card card-pad"><div class="chip-row">' + presetBtns + '</div>' +
       '<div class="field-row"><input class="input" id="qTrade" type="text" value="' + esc(q.trade) + '" placeholder="Trade or job" aria-label="Trade"><input class="input" id="qAmount" type="number" value="' + esc(q.amount) + '" placeholder="Quote $" aria-label="Amount" style="max-width:130px"></div>' +
@@ -4926,8 +4949,11 @@ a.btn { text-decoration: none; }
       title = "60-sec Walk-Through";
       body = renderWalkthroughSheet();
     } else if (activeSheet.type === "p1-warranty") {
-      title = "Warranty & Prior Repair Check";
+      title = "Before you spend";
       body = renderP1WarrantySheet();
+    } else if (activeSheet.type === "p6-project") {
+      title = "Large-Project Manager";
+      body = renderP6ProjectSheet();
     } else if (activeSheet.type === "p2-compare") {
       title = "Any-Contractor Quote Comparison";
       body = renderP2CompareSheet();
@@ -8004,21 +8030,120 @@ function diyEnsure() {
 
 
 function ensureP5State() {
-  if (!state.p1) state.p1 = { issue: "My AC stopped cooling again", filingState: "idle" };
+  if (!state.p1) state.p1 = { scenario: "hvac_replace", recordComplete: true, issue: "Before you spend $8,400 replacing your AC", filingState: "idle" };
+  if (!state.p1.scenario) state.p1.scenario = "hvac_replace";
+  if (typeof state.p1.recordComplete !== "boolean") state.p1.recordComplete = true;
   if (!state.p2) state.p2 = { activePreview: null, sentPro: null };
   if (!state.p3) state.p3 = { role: "owner", linkStatus: "active", stage: "submitted", paymentIdempotentKey: null, reopened: false };
   if (!state.p4) state.p4 = { answer: "unknown", schedule90: false };
   if (!state.p5) state.p5 = { query: "Dana HVAC", askOpen: false, sendState: "idle", revoked: false };
+  if (!state.p6) {
+    state.p6 = {
+      originalEstimate: 18500,
+      co1Approved: 1200,
+      co2Status: "pending",
+      co2Amount: 950,
+      m3Paid: false,
+      m3Amount: 6200,
+      basePaid: 7400,
+      punch: [
+        { id: "pu1", text: "Seal attic return plenum joints", done: true },
+        { id: "pu2", text: "Label breaker panel circuit 14", done: false },
+        { id: "pu3", text: "Patch drywall around smart thermostat", done: false }
+      ],
+      finalAccepted: false,
+      recordSynced: true
+    };
+  }
 }
 
 function renderP1WarrantySheet() {
   ensureP5State();
   var p1 = state.p1;
+  var isHvac = p1.scenario !== "plumbing_leak";
+  var complete = !!p1.recordComplete;
+  var tradeLabel = isHvac ? "HVAC" : "Plumbing";
+  var qEval = isHvac ? evaluateQuote("HVAC", 8400) : evaluateQuote("Plumbing Shutoff", 680);
+
+  var switcher = '<div style="display:flex;flex-direction:column;gap:8px">' +
+    '<div style="display:flex;gap:6px">' +
+    '<button class="btn ' + (isHvac ? "btn-black" : "btn-outline") + ' btn-sm" style="flex:1" data-act="p1-set-scenario" data-val="hvac_replace">HVAC · $8,400 AC</button>' +
+    '<button class="btn ' + (!isHvac ? "btn-black" : "btn-outline") + ' btn-sm" style="flex:1" data-act="p1-set-scenario" data-val="plumbing_leak">Plumbing · Shutoff Leak</button>' +
+    '</div><div style="display:flex;gap:6px">' +
+    '<button class="btn ' + (complete ? "btn-black" : "btn-outline") + ' btn-sm" style="flex:1" data-act="p1-toggle-record" data-val="complete">Complete Home Record</button>' +
+    '<button class="btn ' + (!complete ? "btn-black" : "btn-outline") + ' btn-sm" style="flex:1" data-act="p1-toggle-record" data-val="incomplete">Incomplete Home Record</button>' +
+    '</div></div>';
+
+  var bannerTitle = isHvac
+    ? (complete ? "Before you spend $8,400 replacing your AC" : "Before you spend $8,400 replacing your AC (Partial Record)")
+    : (complete ? "Under-sink shutoff valve leaking (Cross-Trade Repeat)" : "Under-sink shutoff valve leaking (Partial Record)");
+
+  var bannerSub = isHvac
+    ? (complete
+      ? "Prior AC repair found 47 days ago (#INV-4821-AC) with a 90-day written labor warranty, active Carrier parts coverage, and a potential TECO rebate."
+      : "Your Home Record is missing the original install invoice. Upload it or snap the outdoor unit serial plate to check coverage. Scope and exclusions are ready now.")
+    : (complete
+      ? "Multi-trade Home Record active. Second trade after your resolved HVAC record. No prior plumbing repair on file; scope and warranty checks ready."
+      : "Missing under-sink valve photo and lease or HOA rules. Add either to verify responsibility. Scope and missing-item checks are ready now.");
+
+  var q1Rows = "";
+  if (isHvac && complete) {
+    q1Rows =
+      kv("Previous repair", "47 days ago · Dana HVAC (#INV-4821-AC) · Evidence: Uploaded invoice") +
+      kv("Written labor warranty", "90-day labor warranty (43 days remaining) · Evidence: #INV-4821-AC p.1") +
+      kv("Manufacturer parts", "Carrier Infinity 24VNA6 5-yr compressor warranty · Thermostat: Unknown") +
+      kv("Product recalls", "None found for Carrier 24VNA6 (CPSC check) · Thermostat: Unknown") +
+      kv("Landlord / HOA", "Owner-occupied SFH (property record) · Owner responsible") +
+      kv("Maintenance agreement", "Active quarterly tune-up plan on file (Thu 9-11 AM slot)") +
+      kv("Insurance", "Gradual mechanical wear typically excluded · Verify policy") +
+      kv("Utility rebates", "TECO high-efficiency HVAC rebate up to $450 potentially applicable (verify pre-install)");
+  } else if (isHvac && !complete) {
+    q1Rows =
+      kv("Previous repair", "Unknown · Upload prior HVAC repair invoice to check 90-day labor coverage") +
+      kv("Manufacturer parts", "Unknown · Snap outdoor unit serial plate to check 5-yr or 10-yr parts coverage") +
+      kv("Product recalls", "Unknown · Serial number needed for CPSC recall lookup") +
+      kv("Landlord / HOA", "Unknown · Confirm ownership or upload HOA CC&Rs / lease") +
+      kv("Utility rebates", "TECO high-efficiency rebate up to $450 may apply by ZIP 33629 (verify model SEER2)");
+  } else if (!isHvac && complete) {
+    q1Rows =
+      kv("Previous repair", "None found for kitchen plumbing · Multi-trade Home Record checked") +
+      kv("Written labor warranty", "Unknown · No prior plumbing invoice on file") +
+      kv("Manufacturer parts", "Moen kitchen faucet cartridge lifetime warranty on file · Shutoff valve: Unknown") +
+      kv("Product recalls", "None found for Moen 7594SRS · Supply line: Unknown") +
+      kv("Landlord / HOA", "Owner-occupied SFH (interior branch line) · Owner responsible") +
+      kv("Insurance", "Sudden water discharge may be covered; slow drip typically excluded · Check deductible") +
+      kv("Cross-trade pilot", "2nd trade after resolved HVAC record (multi-trade trust metric)");
+  } else {
+    q1Rows =
+      kv("Previous repair", "Unknown · Forward any past plumber invoice to check labor coverage") +
+      kv("Manufacturer parts", "Unknown · Snap faucet brand stamp or shutoff valve photo to check warranty") +
+      kv("Landlord / HOA", "Unknown · Upload lease or HOA CC&Rs to verify unit vs. common-line boundary") +
+      kv("Insurance", "Unknown · Check deductible before reporting minor water damage");
+  }
+
+  var q2Html = "";
+  if (qEval.hasVerdict) {
+    q2Html = kv("Local price check", esc(qEval.verdict) + " (" + esc(qEval.rangeText) + ")") +
+      kv("Evidence", esc(qEval.basis || (qEval.compCount + " independent recent paid scope-matched jobs")) + (qEval.isExample ? " · Example preset" : ""));
+  } else {
+    q2Html = kv("Local price check", "Not enough local comps (" + qEval.compCount + " of 8 required)") +
+      kv("Why", "We do not have enough comparable paid jobs to judge this price. You can still review scope, exclusions, and missing items below.");
+  }
+
+  var q3Rows = isHvac
+    ? kv("Electrical work", "Missing · Estimate does not specify whip, disconnect, or breaker upgrade") +
+      kv("Permit & inspection", "Unstated · City mechanical permit and final inspection sign-off not listed") +
+      kv("Disposal & pan", "Excluded · Old unit haul-away and secondary condensate pan not included") +
+      kv("Written labor warranty", "Missing · Contractor labor term length not stated in quote")
+    : kv("Supply lines", "Missing · Braided stainless steel supply line replacement not itemized") +
+      kv("Moisture check", "Unstated · Cabinet base drying and post-install pressure test not listed") +
+      kv("Written labor warranty", "Missing · No written workmanship warranty period stated");
+
   var statusBlock = "";
   if (p1.filingState === "awaiting_ack") {
     statusBlock = '<div class="card card-subtle card-pad" style="gap:8px;border:1px solid #263849">' +
       '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Awaiting contractor acknowledgment</strong><span class="pill">Pending receipt</span></div>' +
-      '<span class="row-sub">Your return-visit request for invoice #INV-4821-AC is queued for Dana HVAC ($0 Truss fee). Filing is not marked complete until Dana HVAC acknowledges receipt.</span>' +
+      '<span class="row-sub">Return-visit request for invoice #INV-4821-AC queued for Dana HVAC ($0 Truss fee). Status stays pending until Dana HVAC confirms receipt.</span>' +
       '<button class="btn btn-black btn-sm" data-act="p1-confirm-ack">Simulate contractor acknowledgment</button>' +
       '<button class="btn btn-outline btn-sm" data-act="p1-no-reply">No reply after 4 hours? Use backup path</button>' +
       '</div>';
@@ -8030,37 +8155,131 @@ function renderP1WarrantySheet() {
   } else if (p1.filingState === "declined_new") {
     statusBlock = '<div class="card card-subtle card-pad" style="gap:6px">' +
       '<strong>Comparing new options</strong>' +
-      '<span class="row-sub">You chose to skip the original contractor. Your 90-day warranty invoice stays attached to your Home Record.</span>' +
+      '<span class="row-sub">Your 90-day warranty invoice stays attached to your Home Record while you compare outside quotes.</span>' +
       '<button class="btn btn-outline btn-sm" data-act="open-p2-compare">Compare 2 outside quotes</button>' +
       '</div>';
   } else if (p1.filingState === "fallback") {
     statusBlock = '<div class="card card-subtle card-pad" style="gap:6px">' +
       '<strong>Fallback path activated</strong>' +
-      '<span class="row-sub">No contractor reply in 4 hours. You can route to a backup verified HVAC pro while preserving your #INV-4821-AC warranty documentation.</span>' +
+      '<span class="row-sub">No contractor reply in 4 hours. Route to a backup verified HVAC pro while keeping #INV-4821-AC warranty documentation.</span>' +
       '<button class="btn btn-black btn-sm" data-act="request-3-quotes">Request backup verified pro</button>' +
       '</div>';
   }
+
+  var q4Actions = "";
+  if (isHvac && complete) {
+    q4Actions =
+      '<button class="btn btn-black btn-full" data-act="p1-contact-pro">Contact original contractor ($0 Truss fee)</button>' +
+      '<div style="display:flex;gap:8px">' +
+      '<button class="btn btn-outline btn-sm" style="flex:1" data-act="open-p2-compare">Review rebate & missing electrical</button>' +
+      '<button class="btn btn-outline btn-sm" style="flex:1" data-act="p1-decline-new">Decline & get new options</button>' +
+      '</div>';
+  } else if (!complete) {
+    q4Actions =
+      '<button class="btn btn-black btn-full" data-act="p1-toggle-record" data-val="complete">' + (isHvac ? "Upload install invoice or snap serial plate" : "Snap valve photo or upload HOA/lease rules") + '</button>' +
+      '<button class="btn btn-outline btn-full" data-act="open-p2-compare">Ask contractor about missing scope items</button>';
+  } else {
+    q4Actions =
+      '<button class="btn btn-black btn-full" data-act="open-p2-compare">Compare verified plumbers (cross-trade repeat)</button>' +
+      '<button class="btn btn-outline btn-full" data-act="open-p6-project">Track larger plumbing / HVAC project</button>';
+  }
+
+  return '<div style="display:flex;flex-direction:column;gap:12px">' +
+    switcher +
+    '<div class="card card-pad" style="gap:8px;background:#18222C;color:#F8F7F3">' +
+    '<span style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.78">Before you spend · ' + esc(tradeLabel) + ' · 4821 Bayshore Blvd</span>' +
+    '<strong style="font-size:17px;line-height:1.3">' + esc(bannerTitle) + '</strong>' +
+    '<span style="font-size:13px;opacity:0.88">' + esc(bannerSub) + '</span>' +
+    '</div>' +
+    '<div class="sec-label"><span>1. Do I need to pay for this?</span><span>Evidence & uncertainty</span></div>' +
+    '<div class="card card-pad" style="gap:6px">' + q1Rows + '</div>' +
+    '<div class="sec-label"><span>2. Am I paying a reasonable amount?</span><span>Min 8 paid comps</span></div>' +
+    '<div class="card card-pad" style="gap:6px">' + q2Html + '</div>' +
+    '<div class="sec-label"><span>3. Is anything missing?</span><span>Scope & exclusions</span></div>' +
+    '<div class="card card-pad" style="gap:6px">' + q3Rows + '</div>' +
+    '<div class="sec-label"><span>4. What should I do next?</span><span>Recommended action</span></div>' +
+    statusBlock +
+    '<div style="display:flex;flex-direction:column;gap:8px">' + q4Actions + '</div>' +
+    '</div>';
+}
+
+function renderP6ProjectSheet() {
+  ensureP5State();
+  var p = state.p6;
+  var approvedChanges = p.co1Approved + (p.co2Status === "approved" ? p.co2Amount : 0);
+  var projectedFinal = p.originalEstimate + approvedChanges;
+  var amountPaid = p.basePaid + (p.m3Paid ? p.m3Amount : 0);
+  var remaining = Math.max(0, projectedFinal - amountPaid);
+  var openPunch = p.punch.filter(function (x) { return !x.done; }).length;
+  var fmt = function (n) { return "$" + Number(n).toLocaleString(); };
+
+  var punchHtml = p.punch.map(function (it) {
+    return '<button class="row row-click" style="padding:8px 0" data-act="p6-toggle-punch" data-id="' + esc(it.id) + '">' +
+      '<div class="row-main"><span class="row-title" style="' + (it.done ? "text-decoration:line-through;opacity:0.6" : "") + '">' + esc(it.text) + '</span></div>' +
+      '<div class="row-right"><span class="pill ' + (it.done ? "pill-dark" : "") + '">' + (it.done ? "Done" : "Open") + '</span></div></button>';
+  }).join("");
+
+  var co2Btns = p.co2Status === "pending"
+    ? '<div style="display:flex;gap:8px;margin-top:4px">' +
+      '<button class="btn btn-black btn-sm" style="flex:1" data-act="p6-co2" data-val="approved">Approve CO #2 (+$950)</button>' +
+      '<button class="btn btn-outline btn-sm" style="flex:1" data-act="p6-co2" data-val="declined">Decline CO #2</button>' +
+      '</div>'
+    : '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">' +
+      '<span class="pill pill-dark">CO #2 ' + (p.co2Status === "approved" ? "Approved (+$950)" : "Declined ($0)") + '</span>' +
+      '<button class="btn btn-outline btn-sm" data-act="p6-co2" data-val="pending">Reset CO #2</button>' +
+      '</div>';
+
   return '<div style="display:flex;flex-direction:column;gap:12px">' +
     '<div class="card card-pad" style="gap:8px;background:#18222C;color:#F8F7F3">' +
-    '<span style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.78">Home Record Match · 4821 Bayshore Blvd</span>' +
-    '<strong style="font-size:17px;line-height:1.3">We found a repair from 47 days ago. Your invoice includes a 90-day labor warranty. This issue may still be covered.</strong>' +
-    '<span style="font-size:13px;opacity:0.88">Issue: "' + esc(p1.issue) + '" · Original pro: Dana HVAC · Covered return visit: $0 Truss fee</span>' +
+    '<span style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.78">Large-Project Tracker · 4821 Bayshore Blvd</span>' +
+    '<strong style="font-size:17px;line-height:1.3">Whole-Home HVAC & Electrical Panel Upgrade</strong>' +
+    '<span style="font-size:13px;opacity:0.88">Bayside Mechanical & General · Project-level fee credits already-assessed fees on change orders</span>' +
     '</div>' +
-    '<div class="sec-label"><span>Coverage Breakdown (Proof Separated)</span></div>' +
+    '<div class="sec-label"><span>Project Budget Tracker</span><span>Live totals</span></div>' +
+    '<div class="card card-pad" style="gap:6px;border:1px solid #263849">' +
+    kv("Original Estimate", fmt(p.originalEstimate)) +
+    kv("Approved Changes", "+" + fmt(approvedChanges) + " (" + (p.co2Status === "approved" ? "2" : "1") + " approved CO)") +
+    kv("Amount Paid", fmt(amountPaid) + " (" + (p.m3Paid ? "M1, M2 & M3 released" : "M1 & M2 released") + ")") +
+    kv("Remaining Balance", fmt(remaining)) +
+    kv("Projected Final Cost", "<strong>" + fmt(projectedFinal) + "</strong>") +
+    '</div>' +
+    '<div class="sec-label"><span>1-2. Original Scope & Approved Budget</span><span>Version v1.1</span></div>' +
     '<div class="card card-pad" style="gap:6px">' +
-    kv("Written labor terms", "90-day labor warranty on invoice #INV-4821-AC (43 days remaining)") +
-    kv("Parts coverage (Compressor)", "Manufacturer 5-yr compressor warranty (Carrier Infinity 24VNA6)") +
-    kv("Parts coverage (Thermostat)", "Unknown (no proof of purchase on file)") +
-    kv("Manufacturer recalls", "None found for Carrier 24VNA6 · Thermostat: Unknown") +
-    kv("Covered return visit fee", "$0 Truss fee (homeowner & contractor)") +
+    kv("Original scope & proposal", "Locked PDF v1.0 · 14 line items · Signed Dec 2, 2026") +
+    kv("Approved project budget", fmt(projectedFinal) + " spending cap (explicit owner approval required)") +
     '</div>' +
-    statusBlock +
-    '<div style="display:flex;flex-direction:column;gap:8px">' +
-    '<button class="btn btn-black btn-full" data-act="p1-contact-pro">Contact original contractor ($0 Truss fee)</button>' +
-    '<div style="display:flex;gap:8px">' +
-    '<button class="btn btn-outline btn-sm" style="flex:1" data-act="p1-decline-new">Decline & get new options</button>' +
-    '<button class="btn btn-outline btn-sm" style="flex:1" data-act="p1-no-reply">No reply fallback</button>' +
-    '</div></div></div>';
+    '<div class="sec-label"><span>3-4. Milestone Schedule & Payment Approvals</span><span>Idempotent release</span></div>' +
+    '<div class="card card-pad" style="gap:8px">' +
+    kv("M1 · Deposit & materials", "$3,700 · Paid (Dec 3)") +
+    kv("M2 · Rough-in & ductwork", "$3,700 · Paid (Dec 12)") +
+    kv("M3 · Equipment set & trim", "$6,200 · " + (p.m3Paid ? "Paid (Released)" : "Ready for Approval")) +
+    kv("M4 · Final inspection & punch", fmt(Math.max(0, projectedFinal - p.basePaid - p.m3Amount)) + " · Upcoming") +
+    (!p.m3Paid
+      ? '<button class="btn btn-black btn-sm" data-act="p6-pay-m3">Approve Milestone 3 Payment ($6,200)</button>'
+      : '<span class="row-sub">Milestone 3 released under scope v1.1 with duplicate-payment idempotency key.</span>') +
+    '</div>' +
+    '<div class="sec-label"><span>5. Change Orders</span><span>Project-level fee credit</span></div>' +
+    '<div class="card card-pad" style="gap:6px">' +
+    kv("CO #1 · Sub-panel upgrade", "+$1,200 · Approved Dec 9") +
+    kv("CO #2 · Dedicated 240V circuit & permit rev", "+$950 · " + (p.co2Status === "pending" ? "Awaiting approval" : p.co2Status)) +
+    co2Btns +
+    '</div>' +
+    '<div class="sec-label"><span>6-8. Permits, Photos & Lien Waivers</span><span>Compliance log</span></div>' +
+    '<div class="card card-pad" style="gap:6px">' +
+    kv("Permit & inspection tracking", "City of Tampa #TMP-2026-44182 · Rough-in Passed · Final Dec 23") +
+    kv("Progress photos & videos", "12 timestamped photos · 2 walkthrough videos (M1-M3)") +
+    kv("Lien-waiver documentation", "M1 & M2 Unconditional Signed · M3 Conditional Uploaded (FL Stat. 713.20)") +
+    '</div>' +
+    '<div class="sec-label"><span>9. Outstanding Work & Punch List</span><span>' + openPunch + ' open</span></div>' +
+    '<div class="card card-pad" style="gap:2px">' + punchHtml + '</div>' +
+    '<div class="sec-label"><span>10-12. Final Acceptance, Warranty & Home Record</span><span>Transferable</span></div>' +
+    '<div class="card card-pad" style="gap:8px">' +
+    kv("Final acceptance", p.finalAccepted ? "Signed by owner (Final close logged)" : "Awaiting final inspection & " + openPunch + " punch items") +
+    kv("Warranty registration", "Carrier 24VNA6 Serial C2612-90411 + 2-yr written labor warranty") +
+    kv("Permanent Home Record", "Permits, invoices, lien waivers, photos & warranties auto-filed to 4821 Bayshore Blvd") +
+    '<button class="btn ' + (p.finalAccepted ? "btn-outline" : "btn-black") + ' btn-sm" data-act="p6-accept-final">' +
+    (p.finalAccepted ? "Final acceptance recorded" : "Sign final acceptance") + '</button>' +
+    '</div></div>';
 }
 
 function renderP2CompareSheet() {
@@ -8216,12 +8435,13 @@ function renderDiyHomeStrip() {
   }).join("");
 
   return '<div class="section" style="padding:14px 16px 0">' +
-    '<div class="sec-label"><span>Before you pay twice</span><span>Home Record first</span></div>' +
+    '<div class="sec-label"><span>Before you spend</span><span>HVAC & Plumbing pilot</span></div>' +
     '<div class="card card-pad" style="gap:10px;border:1px solid #263849">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px;color:#18222C">My AC stopped cooling again</strong><span class="pill pill-dark">Warranty Check</span></div>' +
-    '<span class="row-sub">Truss checks your prior invoices, written labor warranties, parts coverage, and recalls before recommending a new contractor.</span>' +
-    '<button class="btn btn-black btn-full" data-act="open-p1-warranty">Check Home Record first</button>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px;color:#18222C">Before you spend $8,400 replacing your AC</strong><span class="pill pill-dark">Before you spend</span></div>' +
+    '<span class="row-sub">4-question check: Do I need to pay? Reasonable price? Anything missing? What next? Works even with an incomplete Home Record.</span>' +
+    '<button class="btn btn-black btn-full" data-act="open-p1-warranty">Run Before you spend check</button>' +
     '<div class="chip-row" style="margin-top:2px">' +
+    '<button class="chip" data-act="open-p6-project">Large-project tracker ($19,700)</button>' +
     '<button class="chip" data-act="open-p2-compare">Compare 2 outside quotes</button>' +
     '<button class="chip" data-act="open-p3-link">No-app action link</button>' +
     '<button class="chip" data-act="open-p4-outcome">30-day repair check-in</button>' +
