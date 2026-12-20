@@ -1432,6 +1432,53 @@ a.btn { text-decoration: none; }
 .ws-mini-btn{padding:4px 9px;border-radius:999px;border:1px solid #D9D3C8;background:#FFFFFF;color:#263849;font-size:11.5px;font-weight:500;cursor:pointer}
 .ws-mini-btn.on{background:#263849;color:#F8F7F3;border-color:#263849}
 
+
+/* KURL-125: Direct Share & Access, Active Workspace Pill, Staff Review Gate, Reports & Export */
+.hr-action-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
+.hr-action-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.hr-action-btn.primary{background:#263849;color:#F8F7F3;border:1.5px solid #263849}
+.hr-action-btn.primary:hover{background:#18222C;border-color:#18222C}
+.hr-action-btn.secondary{background:#FFFFFF;color:#18222C;border:1.5px solid #D9D3C8}
+.hr-action-btn.secondary:hover{background:#EEEAE2;border-color:#263849}
+.ws-quick-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ws-quick-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;border:1.5px solid #263849;background:#263849;color:#F8F7F3}
+.ws-quick-btn.alt{background:#FFFFFF;color:#18222C;border-color:#D9D3C8}
+.ws-active-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#EEEAE2;border:1px solid #D9D3C8;color:#263849;font-size:11px;font-weight:600;letter-spacing:.01em;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.ws-active-pill:hover{background:#E4DED4}
+.ws-active-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:#EEEAE2;border:1px solid #D9D3C8;margin:0 0 10px;font-size:12.5px;color:#18222C;font-weight:600}
+.ws-active-banner span.ws-ab-sub{font-weight:400;color:#66645E;font-size:11.5px}
+.ws-staff-gate{flex-shrink:0;margin-top:14px;border:1px solid #E4DED4;border-radius:14px;background:#FAF9F6;overflow:hidden}
+.ws-staff-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:transparent;border:0;color:#2B2B29;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left}
+.ws-staff-btn span.ws-st-sub{display:block;font-size:11.5px;font-weight:400;color:#66645E;margin-top:2px}
+.ws-staff-body{border-top:1px solid #EEEAE2;background:#FFFFFF}
+/* Reports & Export Sheet */
+.rep-wrap{display:flex;flex-direction:column;gap:12px}
+.rep-prop{padding:12px 14px;border-radius:14px;background:#EEEAE2;border:1px solid #E4DED4;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rep-prop-t{font-size:14px;font-weight:600;color:#18222C;display:block}
+.rep-prop-s{font-size:12px;color:#66645E;display:block;margin-top:2px}
+.rep-card{background:#FFFFFF;border:1px solid #E4DED4;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.rep-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rep-title{font-size:14.5px;font-weight:600;color:#18222C;display:block}
+.rep-sub{font-size:12.5px;color:#66645E;line-height:1.4;display:block;margin-top:3px}
+.rep-badge{flex-shrink:0;padding:3px 8px;border-radius:999px;background:#F8F7F3;border:1px solid #D9D3C8;font-size:11px;font-weight:600;color:#263849}
+.rep-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:#F8F7F3;border:1px solid #EEEAE2}
+.rep-opt-lbl{font-size:12.5px;font-weight:500;color:#18222C}
+.rep-btns{display:flex;gap:8px;flex-wrap:wrap}
+.rep-btn{flex:1;min-width:120px;min-height:40px;padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;text-align:center;border:1.5px solid #263849;background:#263849;color:#F8F7F3}
+.rep-btn.alt{background:#FFFFFF;color:#18222C;border-color:#D9D3C8}
+.rep-btn.alt:hover{background:#EEEAE2;border-color:#263849}
+.rep-preview{background:#FFFFFF;border:1px solid #D9D3C8;border-radius:14px;padding:16px;font-size:12.5px;color:#2B2B29;line-height:1.5}
+.rep-preview h3{font-size:16px;font-weight:600;color:#18222C;margin:0 0 4px}
+.rep-preview .rep-meta{font-size:11.5px;color:#66645E;margin:0 0 12px}
+.rep-tbl{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12px}
+.rep-tbl th{text-align:left;padding:6px 8px;background:#EEEAE2;color:#18222C;font-weight:600;border-bottom:1px solid #D9D3C8}
+.rep-tbl td{padding:6px 8px;border-bottom:1px solid #EEEAE2;color:#2B2B29;vertical-align:top}
+.rep-tot{display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#F8F7F3;border:1px solid #E4DED4;font-weight:600;color:#18222C;margin-top:8px}
+@media (max-width:480px){
+  .ws-active-pill{font-size:10.5px;padding:3px 8px}
+  .hr-action-bar{gap:8px}
+}
+
 </style>
 </head>
 <body>
@@ -2219,10 +2266,25 @@ a.btn { text-decoration: none; }
         }
       };
     }
+    if (typeof state.wsStaffOpen !== "boolean") state.wsStaffOpen = false;
+    if (typeof state.repRedact !== "boolean") state.repRedact = true;
     // Auto-unlock workspace if currently viewing a role inside it
     if (WS_PRO_IDS.indexOf(state.role) !== -1) state.wsOptIn.proBuild = true;
     if (WS_PORT_IDS.indexOf(state.role) !== -1) state.wsOptIn.portfolio = true;
     if (WS_TX_IDS.indexOf(state.role) !== -1) state.wsOptIn.transaction = true;
+    if (WS_INTERNAL_INFO.some(function (x) { return x.id === state.role; })) state.wsStaffOpen = true;
+  }
+
+  function wsActiveLabel() {
+    ensureWorkspaceState();
+    var opt = state.wsOptIn;
+    var active = [];
+    if (opt.proBuild) active.push("Pro");
+    if (opt.portfolio) active.push("Portfolio");
+    if (opt.transaction) active.push("Partner");
+    if (active.length === 0) return "";
+    if (active.length === 1) return "Home + " + active[0] + " active";
+    return "Home + " + active.length + " active";
   }
 
   function wsFindRoleMeta(id) {
@@ -2269,7 +2331,11 @@ a.btn { text-decoration: none; }
       '</div>';
 
     // Section 2: Business Workspaces (Opt-In)
-    html += '<div class="ws-sec-head"><span>2. Business Workspaces (Opt-In)</span></div>';
+    var actLbl = wsActiveLabel();
+    html += '<div class="ws-sec-head"><span>2. Business Workspaces (Opt-In)</span>' + (actLbl ? '<span class="ws-active-pill">' + esc(actLbl) + '</span>' : '') + '</div>';
+    if (actLbl) {
+      html += '<div class="ws-active-banner"><span>' + esc(actLbl) + '</span><span class="ws-ab-sub">Your personal Home stays active</span></div>';
+    }
 
     // Workspace A: Pro & Build
     html += '<div class="ws-card">' +
@@ -2319,18 +2385,286 @@ a.btn { text-decoration: none; }
     }
     html += '</div>';
 
-    // Section 3: Platform & Internal (Retained)
-    html += '<div class="ws-sec-head"><span>3. Platform &amp; Internal (Retained)</span></div>';
-    html += '<div class="card">' + WS_INTERNAL_INFO.map(function (it) {
-      var active = state.role === it.id;
-      return '<button class="row row-click" data-act="switch-role" data-role="' + it.id + '">' +
-        '<div class="row-main"><span class="row-title">' + esc(it.name) + '</span>' +
-        '<span class="ws-note">' + esc(it.sub) + '</span></div>' +
-        '<div class="row-right">' + (active ? '<span class="pill pill-dark">Active</span>' : ICONS.chevRight) + '</div></button>';
-    }).join("") + '</div>';
+    // Section 3: Platform & Internal (Staff Review Gate - collapsed by default, all 6 intact)
+    var staffOpen = !!state.wsStaffOpen;
+    html += '<div class="ws-staff-gate">' +
+      '<button class="ws-staff-btn" type="button" data-act="ws-staff-toggle" aria-expanded="' + (staffOpen ? 'true' : 'false') + '">' +
+        '<div><span>Platform &amp; Internal (Staff Review)</span><span class="ws-st-sub">6 retained staff, API, and sandbox views</span></div>' +
+        '<span class="pill">' + (staffOpen ? 'Hide' : 'Open (6)') + '</span>' +
+      '</button>';
+    if (staffOpen) {
+      html += '<div class="ws-staff-body">' + WS_INTERNAL_INFO.map(function (it) {
+        var active = state.role === it.id;
+        return '<button class="row row-click" data-act="switch-role" data-role="' + it.id + '">' +
+          '<div class="row-main"><span class="row-title">' + esc(it.name) + '</span>' +
+          '<span class="ws-note">' + esc(it.sub) + '</span></div>' +
+          '<div class="row-right">' + (active ? '<span class="pill pill-dark">Active</span>' : ICONS.chevRight) + '</div></button>';
+      }).join("") + '</div>';
+    }
+    html += '</div>';
 
     html += '<button class="btn btn-outline btn-full" style="margin-top:10px" data-act="tu-open">Test Users (36)</button>';
     return '<div class="ws-wrap">' + html + '</div>';
+  }
+
+  
+  function buildHomeExportData() {
+    var redact = state.repRedact !== false;
+    var permits = (typeof PROP_PERMITS !== "undefined" ? PROP_PERMITS : []);
+    var providers = (typeof PROP_PROVIDERS !== "undefined" ? PROP_PROVIDERS : []);
+    var history = [];
+    (state.systems || []).forEach(function (sys) {
+      if (sys.id === "sys-permits" || sys.id === "sys-packet") return;
+      (sys.history || []).forEach(function (h) {
+        history.push({ date: h.date, system: sys.name, service: h.title, provider: h.pro, amount: h.cost || "$0", verified: "Yes" });
+      });
+    });
+    (state.homeActivity || []).forEach(function (a) {
+      if (a.status === "Done" && !history.some(function (x) { return x.service === a.title; })) {
+        history.push({ date: a.slot || "Dec 2026", system: "Home Service", service: a.title, provider: a.sub || "Verified Pro", amount: a.price || "$0", verified: "Yes" });
+      }
+    });
+    (state.pastRecords || []).forEach(function (p) {
+      history.unshift({ date: p.date || "2026", system: "Logged Record", service: p.title, provider: p.pro || "Owner logged", amount: p.cost || "$0", verified: "Owner" });
+    });
+
+    var inventory = [
+      { room: "Exterior / Roof", item: "Architectural Shingle Roof (GAF Timberline)", model: "Timberline HDZ", serial: "GAF-2019-44182", year: "2019", replacementValue: 24800, receipt: "Permit #BLD-2019-44182" },
+      { room: "Mechanical / Attic", item: "Trane XR16 3.5 Ton Heat Pump", model: "4TWR6042H1000A", serial: "21093K84L", year: "2021", replacementValue: 9400, receipt: "Permit #MEC-2021-19044" },
+      { room: "Garage / Utility", item: "Rheem Performance Platinum Water Heater", model: "XE50T10H45U0", serial: "RH-2022-8841", year: "2022", replacementValue: 2200, receipt: "Verified Pro Receipt" },
+      { room: "Kitchen", item: "Sub-Zero Built-In Refrigerator 42 in", model: "BI-42S/S", serial: "SZ-4810294", year: "2020", replacementValue: 11500, receipt: "Invoice #88412" },
+      { room: "Kitchen", item: "Bosch 800 Series Dishwasher", model: "SHPM88Z75N", serial: "FD010400921", year: "2021", replacementValue: 1450, receipt: "Invoice #91044" },
+      { room: "Whole Home", item: "PGT WinGuard Impact Windows & Doors", model: "WG-7700", serial: "PGT-2019-1182", year: "2019", replacementValue: 28000, receipt: "Wind Mit Verified Feb 2026" },
+      { room: "Laundry", item: "LG Front-Load Washer & Dryer Pair", model: "WM4000HWA", serial: "LG-308192A", year: "2023", replacementValue: 2100, receipt: "Order #77291" }
+    ];
+
+    var ledger = [
+      { date: "2026-02-14", category: "Repair / Inspection (Schedule E Line 14)", description: "4-Point & Wind Mitigation Inspection", pro: "Licensed Inspector", classification: "Deductible Expense", amount: 325 },
+      { date: "2025-10-18", category: "Maintenance (Schedule E Line 14)", description: "Fall HVAC coil cleaning & check", pro: "Dana HVAC", classification: "Deductible Expense", amount: 129 },
+      { date: "2025-04-12", category: "Maintenance (Schedule E Line 14)", description: "Spring HVAC tune-up & filter", pro: "Dana HVAC", classification: "Deductible Expense", amount: 129 },
+      { date: "2022-07-09", category: "Capital Improvement (Cost Basis)", description: "Rheem 50-gal hybrid water heater install", pro: "Bayshore Plumbing", classification: "CapEx / Basis", amount: 2200 },
+      { date: "2021-03-22", category: "Capital Improvement (Cost Basis)", description: "Trane XR16 3.5 Ton HVAC replacement", pro: "Dana HVAC", classification: "CapEx / Basis", amount: 9400 },
+      { date: "2019-06-15", category: "Capital Improvement (Cost Basis)", description: "GAF Timberline roof replacement", pro: "Gulf Coast Roofing", classification: "CapEx / Basis", amount: 24800 }
+    ];
+
+    return {
+      exportedAt: new Date().toISOString(),
+      property: {
+        address: "4821 Bayshore Blvd",
+        cityStateZip: "Tampa, FL 33629",
+        estimatedValue: "$1,240,000",
+        recordStatus: "Verified Home Record (100%)",
+        ownerContact: redact ? "[Redacted for Transfer]" : "Owner Account · 4821 Bayshore Blvd",
+        billingMethod: redact ? "[Redacted for Transfer]" : "Card ending 4242 · Autopay active",
+        redactedForTransfer: redact
+      },
+      permits: permits,
+      providers: providers,
+      inventory: inventory,
+      ledger: ledger,
+      history: history
+    };
+  }
+
+  function csvEscape(v) {
+    var s = String(v == null ? "" : v);
+    if (s.indexOf(",") !== -1 || s.indexOf('"') !== -1 || s.indexOf("\n") !== -1) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function triggerDownload(filename, content, mime) {
+    try {
+      var blob = new Blob([content], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 250);
+      window.__lastExport = { filename: filename, mime: mime, bytes: content.length };
+      showToast("Downloaded " + filename);
+    } catch (e) {
+      showToast("Export ready: " + filename);
+    }
+  }
+
+  function buildPrintableHtml(title, subtitle, bodyHtml) {
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
+      '<style>body{font-family:system-ui,-apple-system,sans-serif;color:#2B2B29;background:#F8F7F3;margin:0;padding:32px}' +
+      '.doc{max-width:820px;margin:0 auto;background:#FFFFFF;border:1px solid #E4DED4;border-radius:14px;padding:32px}' +
+      'h1{margin:0 0 6px;font-size:24px;color:#18222C}p.sub{margin:0 0 20px;color:#66645E;font-size:13px}' +
+      'h2{margin:22px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#263849}' +
+      'table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px}' +
+      'th{text-align:left;padding:8px;background:#EEEAE2;color:#18222C;border-bottom:1px solid #D9D3C8}' +
+      'td{padding:8px;border-bottom:1px solid #EEEAE2}' +
+      '.tot{padding:12px;background:#F8F7F3;border:1px solid #E4DED4;border-radius:10px;font-weight:600;display:flex;justify-content:space-between}' +
+      '.foot{margin-top:24px;font-size:11px;color:#66645E;border-top:1px solid #EEEAE2;padding-top:12px}' +
+      '@media print{body{background:#FFFFFF;padding:0}.doc{border:0;padding:0}}</style></head>' +
+      '<body><div class="doc"><h1>' + esc(title) + '</h1><p class="sub">' + esc(subtitle) + '</p>' + bodyHtml +
+      '<div class="foot">Generated from Truss Home Record · 4821 Bayshore Blvd, Tampa, FL 33629. Informational property record export.</div></div></body></html>';
+  }
+
+  function runReportExport(kind, fmt) {
+    var d = buildHomeExportData();
+    var lines = [];
+    if (kind === "transfer") {
+      var body = '<h2>Property Summary</h2><table><tr><th>Field</th><th>Value</th></tr>' +
+        '<tr><td>Address</td><td>' + esc(d.property.address + ", " + d.property.cityStateZip) + '</td></tr>' +
+        '<tr><td>Record Status</td><td>' + esc(d.property.recordStatus) + '</td></tr>' +
+        '<tr><td>Owner Contact</td><td>' + esc(d.property.ownerContact) + '</td></tr>' +
+        '<tr><td>Billing &amp; Payment</td><td>' + esc(d.property.billingMethod) + '</td></tr></table>' +
+        '<h2>Permits &amp; Inspections</h2><table><tr><th>Item</th><th>Number</th><th>Date</th><th>Status</th></tr>' +
+        d.permits.map(function (p) { return '<tr><td>' + esc(p.title) + '</td><td>' + esc(p.no) + '</td><td>' + esc(p.date) + '</td><td>' + esc(p.status) + '</td></tr>'; }).join("") + '</table>' +
+        '<h2>Verified Service History</h2><table><tr><th>Date</th><th>Service</th><th>Provider</th><th>Amount</th></tr>' +
+        d.history.map(function (h) { return '<tr><td>' + esc(h.date) + '</td><td>' + esc(h.service) + '</td><td>' + esc(h.provider) + '</td><td>' + esc(h.amount) + '</td></tr>'; }).join("") + '</table>';
+      if (fmt === "preview") {
+        activeSheet = { type: "report-preview", kind: "transfer", title: "Home Record Transfer Packet", subtitle: d.property.address + " · " + (d.property.redactedForTransfer ? "Personal & billing details redacted" : "Full owner copy"), html: body };
+        render();
+        return;
+      }
+      var htmlDoc = buildPrintableHtml("Home Record Transfer Packet", d.property.address + ", " + d.property.cityStateZip + " · " + (d.property.redactedForTransfer ? "Buyer Redacted Edition" : "Owner Edition"), body);
+      triggerDownload("truss-4821-bayshore-transfer-packet.html", htmlDoc, "text/html;charset=utf-8");
+      return;
+    }
+
+    if (kind === "insurance") {
+      var totalVal = d.inventory.reduce(function (acc, x) { return acc + x.replacementValue; }, 0);
+      if (fmt === "csv") {
+        lines.push(["Room", "Item", "Model", "Serial", "Install Year", "Est Replacement USD", "Receipt / Permit"].map(csvEscape).join(","));
+        d.inventory.forEach(function (x) {
+          lines.push([x.room, x.item, x.model, x.serial, x.year, x.replacementValue, x.receipt].map(csvEscape).join(","));
+        });
+        lines.push(["TOTAL", "", "", "", "", totalVal, ""].map(csvEscape).join(","));
+        triggerDownload("truss-4821-bayshore-insurance-inventory.csv", lines.join("\n"), "text/csv;charset=utf-8");
+        return;
+      }
+      var invBody = '<table><tr><th>Room</th><th>Item</th><th>Model / Serial</th><th>Est. Replacement</th></tr>' +
+        d.inventory.map(function (x) { return '<tr><td>' + esc(x.room) + '</td><td>' + esc(x.item) + '</td><td>' + esc(x.model + " · " + x.serial) + '</td><td>$' + x.replacementValue.toLocaleString() + '</td></tr>'; }).join("") +
+        '</table><div class="rep-tot"><span>Total Estimated Replacement Value</span><span>$' + totalVal.toLocaleString() + '</span></div>';
+      if (fmt === "preview") {
+        activeSheet = { type: "report-preview", kind: "insurance", title: "Insurance Inventory & Replacement Value", subtitle: d.property.address + " · " + d.inventory.length + " cataloged systems & appliances", html: invBody };
+        render();
+        return;
+      }
+      triggerDownload("truss-4821-bayshore-insurance-inventory.html", buildPrintableHtml("Insurance Inventory & Replacement Value", d.property.address + ", " + d.property.cityStateZip, invBody), "text/html;charset=utf-8");
+      return;
+    }
+
+    if (kind === "tax") {
+      var repairs = d.ledger.filter(function (x) { return x.classification === "Deductible Expense"; }).reduce(function (a, x) { return a + x.amount; }, 0);
+      var capex = d.ledger.filter(function (x) { return x.classification !== "Deductible Expense"; }).reduce(function (a, x) { return a + x.amount; }, 0);
+      if (fmt === "csv") {
+        lines.push(["Date", "Category", "Description", "Provider", "Classification", "Amount USD"].map(csvEscape).join(","));
+        d.ledger.forEach(function (x) {
+          lines.push([x.date, x.category, x.description, x.pro, x.classification, x.amount].map(csvEscape).join(","));
+        });
+        triggerDownload("truss-4821-bayshore-tax-capex-schedule-e.csv", lines.join("\n"), "text/csv;charset=utf-8");
+        return;
+      }
+      var taxBody = '<table><tr><th>Date</th><th>Description</th><th>Classification</th><th>Amount</th></tr>' +
+        d.ledger.map(function (x) { return '<tr><td>' + esc(x.date) + '</td><td>' + esc(x.description) + ' (' + esc(x.pro) + ')</td><td>' + esc(x.classification) + '</td><td>$' + x.amount.toLocaleString() + '</td></tr>'; }).join("") +
+        '</table><div class="rep-tot"><span>Deductible Repairs: $' + repairs.toLocaleString() + '</span><span>Capital Improvements (Basis): $' + capex.toLocaleString() + '</span></div>';
+      if (fmt === "preview") {
+        activeSheet = { type: "report-preview", kind: "tax", title: "Tax, CapEx & Schedule E Ledger", subtitle: d.property.address + " · Categorized repairs vs. capital improvements", html: taxBody };
+        render();
+        return;
+      }
+      triggerDownload("truss-4821-bayshore-tax-capex-schedule-e.html", buildPrintableHtml("Tax, CapEx & Schedule E Expense Ledger", d.property.address + ", " + d.property.cityStateZip, taxBody), "text/html;charset=utf-8");
+      return;
+    }
+
+    if (kind === "maintenance") {
+      if (fmt === "csv") {
+        lines.push(["Type", "Date", "Item / Service", "Permit or Provider", "Status / Amount"].map(csvEscape).join(","));
+        d.permits.forEach(function (p) { lines.push(["Permit / Inspection", p.date, p.title + " (" + p.no + ")", p.by, p.status].map(csvEscape).join(",")); });
+        d.history.forEach(function (h) { lines.push(["Service", h.date, h.service, h.provider, h.amount].map(csvEscape).join(",")); });
+        triggerDownload("truss-4821-bayshore-maintenance-permits.csv", lines.join("\n"), "text/csv;charset=utf-8");
+        return;
+      }
+      var mBody = '<h2>Permits &amp; Inspections</h2><table><tr><th>Permit / Inspection</th><th>Reference</th><th>Date</th><th>Status</th></tr>' +
+        d.permits.map(function (p) { return '<tr><td>' + esc(p.title) + '</td><td>' + esc(p.no) + '</td><td>' + esc(p.date) + '</td><td>' + esc(p.status) + '</td></tr>'; }).join("") + '</table>' +
+        '<h2>Service &amp; Warranty Log</h2><table><tr><th>Date</th><th>Service</th><th>Provider</th><th>Cost</th></tr>' +
+        d.history.map(function (h) { return '<tr><td>' + esc(h.date) + '</td><td>' + esc(h.service) + '</td><td>' + esc(h.provider) + '</td><td>' + esc(h.amount) + '</td></tr>'; }).join("") + '</table>';
+      if (fmt === "preview") {
+        activeSheet = { type: "report-preview", kind: "maintenance", title: "Maintenance, Permit & Warranty History", subtitle: d.property.address + " · " + d.permits.length + " permits · " + d.history.length + " service records", html: mBody };
+        render();
+        return;
+      }
+      triggerDownload("truss-4821-bayshore-maintenance-permits.html", buildPrintableHtml("Maintenance, Permit & Warranty History", d.property.address + ", " + d.property.cityStateZip, mBody), "text/html;charset=utf-8");
+      return;
+    }
+
+    if (kind === "raw") {
+      if (fmt === "csv") {
+        lines.push(["Section", "Date", "Title", "Detail", "Value"].map(csvEscape).join(","));
+        d.permits.forEach(function (p) { lines.push(["Permit", p.date, p.title, p.no + " · " + p.by, p.status].map(csvEscape).join(",")); });
+        d.inventory.forEach(function (x) { lines.push(["Inventory", x.year, x.item, x.room + " · " + x.model + " · " + x.serial, "$" + x.replacementValue].map(csvEscape).join(",")); });
+        d.ledger.forEach(function (x) { lines.push(["Ledger", x.date, x.description, x.category + " · " + x.pro, "$" + x.amount].map(csvEscape).join(",")); });
+        d.history.forEach(function (h) { lines.push(["Service", h.date, h.service, h.provider, h.amount].map(csvEscape).join(",")); });
+        triggerDownload("truss-4821-bayshore-full-record.csv", lines.join("\n"), "text/csv;charset=utf-8");
+        return;
+      }
+      triggerDownload("truss-4821-bayshore-full-record.json", JSON.stringify(d, null, 2), "application/json;charset=utf-8");
+      return;
+    }
+  }
+
+  function renderReportsSheet() {
+    ensureWorkspaceState();
+    var redact = state.repRedact !== false;
+    var d = buildHomeExportData();
+    var totalIns = d.inventory.reduce(function (a, x) { return a + x.replacementValue; }, 0);
+    var totalCapex = d.ledger.reduce(function (a, x) { return a + x.amount; }, 0);
+
+    var html = '<div class="rep-wrap">';
+    html += '<div class="rep-prop"><div><span class="rep-prop-t">4821 Bayshore Blvd</span><span class="rep-prop-s">Tampa, FL 33629 · ' + d.permits.length + ' permits · ' + d.inventory.length + ' items · ' + d.history.length + ' records</span></div><span class="pill pill-dark">Portable</span></div>';
+
+    // 1. Transfer Packet
+    html += '<div class="rep-card">' +
+      '<div class="rep-hd"><div><span class="rep-title">1. Home Record Transfer Packet</span><span class="rep-sub">Complete transferable property ledger for buyers, lenders, or closing handoff.</span></div><span class="rep-badge">PDF / Print</span></div>' +
+      '<div class="rep-opt"><span class="rep-opt-lbl">Redact personal &amp; billing details</span><button class="toggle" role="switch" aria-checked="' + (redact ? 'true' : 'false') + '" data-act="rep-redact-toggle" aria-label="Redact personal and billing details"></button></div>' +
+      '<div class="rep-btns"><button class="rep-btn" type="button" data-act="rep-run" data-kind="transfer" data-fmt="preview">Preview / Print PDF</button><button class="rep-btn alt" type="button" data-act="rep-run" data-kind="transfer" data-fmt="html">Download Packet</button></div>' +
+      '</div>';
+
+    // 2. Insurance Inventory
+    html += '<div class="rep-card">' +
+      '<div class="rep-hd"><div><span class="rep-title">2. Insurance Inventory &amp; Replacement Value</span><span class="rep-sub">Rooms, appliances, serials, receipts, and $' + totalIns.toLocaleString() + ' total estimated replacement value.</span></div><span class="rep-badge">PDF / CSV</span></div>' +
+      '<div class="rep-btns"><button class="rep-btn" type="button" data-act="rep-run" data-kind="insurance" data-fmt="csv">Download CSV</button><button class="rep-btn alt" type="button" data-act="rep-run" data-kind="insurance" data-fmt="preview">Preview / Print PDF</button></div>' +
+      '</div>';
+
+    // 3. Tax, CapEx & Schedule E
+    html += '<div class="rep-card">' +
+      '<div class="rep-hd"><div><span class="rep-title">3. Tax, CapEx &amp; Schedule E Expense Ledger</span><span class="rep-sub">Categorized repairs vs. capital improvements ($' + totalCapex.toLocaleString() + ' logged) for basis and Schedule E.</span></div><span class="rep-badge">CSV / PDF</span></div>' +
+      '<div class="rep-btns"><button class="rep-btn" type="button" data-act="rep-run" data-kind="tax" data-fmt="csv">Download CSV</button><button class="rep-btn alt" type="button" data-act="rep-run" data-kind="tax" data-fmt="preview">Preview / Print PDF</button></div>' +
+      '</div>';
+
+    // 4. Maintenance, Permit & Warranty
+    html += '<div class="rep-card">' +
+      '<div class="rep-hd"><div><span class="rep-title">4. Maintenance, Permit &amp; Warranty History</span><span class="rep-sub">Chronological service log, municipal permit numbers, warranties, and pro records.</span></div><span class="rep-badge">PDF / CSV</span></div>' +
+      '<div class="rep-btns"><button class="rep-btn" type="button" data-act="rep-run" data-kind="maintenance" data-fmt="preview">Preview / Print PDF</button><button class="rep-btn alt" type="button" data-act="rep-run" data-kind="maintenance" data-fmt="csv">Download CSV</button></div>' +
+      '</div>';
+
+    // 5. Full Raw Data Export
+    html += '<div class="rep-card">' +
+      '<div class="rep-hd"><div><span class="rep-title">5. Full Raw Data Export</span><span class="rep-sub">Complete machine-readable archive of the entire Home Record.</span></div><span class="rep-badge">JSON / CSV</span></div>' +
+      '<div class="rep-btns"><button class="rep-btn" type="button" data-act="rep-run" data-kind="raw" data-fmt="json">Download JSON</button><button class="rep-btn alt" type="button" data-act="rep-run" data-kind="raw" data-fmt="csv">Download CSV</button></div>' +
+      '</div>';
+
+    html += '</div>';
+    return html;
+  }
+
+  function renderReportPreviewSheet(sheet) {
+    return '<div class="rep-wrap">' +
+      '<div class="rep-preview"><h3>' + esc(sheet.title) + '</h3><p class="rep-meta">' + esc(sheet.subtitle) + '</p>' + sheet.html + '</div>' +
+      '<div class="rep-btns">' +
+        '<button class="rep-btn" type="button" data-act="rep-print">Print / Save PDF</button>' +
+        '<button class="rep-btn alt" type="button" data-act="rep-run" data-kind="' + esc(sheet.kind) + '" data-fmt="html">Download File</button>' +
+        '<button class="rep-btn alt" type="button" data-act="open-reports">All Reports</button>' +
+      '</div></div>';
   }
 
   function renderPermissionsSheet() {
@@ -2339,6 +2673,7 @@ a.btn { text-decoration: none; }
     var caps = ["$100", "$250", "$500", "$1,000"];
     var html = '';
 
+    html += '<div class="ws-quick-bar" style="margin-bottom:12px"><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports &amp; Export</button><button class="ws-quick-btn alt" type="button" data-act="back-to-roles">Workspace Switcher</button></div>';
     // 1. Household: Caregiver / Family
     html += '<div class="ws-sec-head" style="margin-top:0"><span>Household · Caregiver / Family</span><button class="ws-mini-btn" data-act="switch-role" data-role="CARE">Open view</button></div>';
     html += '<div class="card">' +
@@ -2967,6 +3302,11 @@ a.btn { text-decoration: none; }
       saveState(); render(); showToast("Escrow paused · " + el.dataset.reason); return true;
     }
     if (act === "open-perms") { activeSheet = { type: "perms" }; render(); return true; }
+    if (act === "open-reports") { activeSheet = { type: "reports" }; render(); return true; }
+    if (act === "ws-staff-toggle") { ensureWorkspaceState(); state.wsStaffOpen = !state.wsStaffOpen; saveState(); render(); return true; }
+    if (act === "rep-redact-toggle") { ensureWorkspaceState(); state.repRedact = !(state.repRedact !== false); saveState(); render(); return true; }
+    if (act === "rep-run") { runReportExport(el.dataset.kind, el.dataset.fmt); return true; }
+    if (act === "rep-print") { try { window.print(); } catch (e) {} showToast("Print dialog opened"); return true; }
     if (act === "back-to-roles") { activeSheet = { type: "roles" }; render(); return true; }
     if (act === "ws-toggle") {
       ensureWorkspaceState();
@@ -3006,7 +3346,7 @@ a.btn { text-decoration: none; }
     if (act === "toggle-conn") { state.connections[el.dataset.key] = !state.connections[el.dataset.key]; saveState(); render(); showToast("Connection updated"); return true; }
     if (act === "toggle-display") { state.displayPrefs[el.dataset.key] = !state.displayPrefs[el.dataset.key]; ensureParityState(); saveState(); render(); return true; }
     if (act === "toggle-hide-public") { state.privacyPrefs.hidePublic = !state.privacyPrefs.hidePublic; saveState(); render(); showToast(state.privacyPrefs.hidePublic ? "Public page hidden" : "Public summary visible"); return true; }
-    if (act === "export-record") { showToast("Exported Home Record & CSV archive"); return true; }
+    if (act === "export-record") { activeSheet = { type: "reports" }; render(); return true; }
     if (act === "open-esign") { activeSheet = { type: "esign" }; render(); return true; }
     if (act === "complete-esign") { activeSheet = null; showToast("Signed & saved to Documents"); return true; }
     if (act === "open-address-claim") { activeSheet = { type: "address-claim" }; render(); return true; }
@@ -3194,6 +3534,10 @@ a.btn { text-decoration: none; }
     var verifiedCount = tl.length;
     return '<div class="page">' +
       '<div class="photo-banner" style="' + photoBg(getHomePhoto()) + '"><button class="pb-photo-btn" data-act="open-home-photo">Update photo</button><h1 class="pb-title">4821 Bayshore Blvd</h1><p class="pb-sub">Tampa, FL 33629 · Verified Home Record</p></div>' +
+      '<div class="hr-action-bar">' +
+        '<button class="hr-action-btn primary" type="button" data-act="open-perms">Share &amp; Access</button>' +
+        '<button class="hr-action-btn secondary" type="button" data-act="open-reports">Reports &amp; Export</button>' +
+      '</div>' +
       '<div class="metrics">' +
       '<div class="metric"><span class="metric-val">' + qxSystemsCount() + '</span><span class="metric-lbl">Systems</span></div>' +
       '<div class="metric"><span class="metric-val">' + verifiedCount + '</span><span class="metric-lbl">Verified records</span></div>' +
@@ -3934,6 +4278,7 @@ a.btn { text-decoration: none; }
     var fees = state.proJobs.reduce(function (s, j) { return s + j.flatFee; }, 0);
     var done = state.proJobs.filter(function (j) { return j.status === "Done"; }).length;
     return '<div class="page"><div class="page-head"><span class="page-kicker">Business · Reyes Air</span><h1 class="page-h1">Tuesday numbers.</h1></div>' +
+      '<div class="ws-quick-bar"><button class="ws-quick-btn" type="button" data-act="open-perms">Share &amp; Access</button><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports &amp; Export</button></div>' +
       '<div class="metrics"><div class="metric"><span class="metric-val">$' + rev + '</span><span class="metric-lbl">Booked rev</span></div>' +
       '<div class="metric"><span class="metric-val">$' + fees.toFixed(2) + '</span><span class="metric-lbl">Flat fees</span></div>' +
       '<div class="metric"><span class="metric-val">' + done + '/' + state.proJobs.length + '</span><span class="metric-lbl">Completed</span></div></div>' +
@@ -3957,7 +4302,8 @@ a.btn { text-decoration: none; }
 
   function renderPmUnits() {
     var openCount = state.pmTickets.filter(function (t) { return t.status === "Open"; }).length;
-    return '<div class="page"><div class="page-head"><span class="page-kicker">Units</span><h1 class="page-h1">44 managed doors.</h1></div><div class="card">' +
+    return '<div class="page"><div class="page-head"><span class="page-kicker">Units</span><h1 class="page-h1">44 managed doors.</h1></div>' +
+      '<div class="ws-quick-bar"><button class="ws-quick-btn" type="button" data-act="open-perms">Share &amp; Access</button><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports &amp; Export</button></div><div class="card">' +
       '<div class="row"><div class="row-main"><span class="row-title">Harbor View Apartments</span><span class="row-sub">24 units · Tampa 33606</span></div><span class="pill ' + (openCount ? "pill-dark" : "") + '">' + openCount + ' open</span></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Bayshore Townhomes</span><span class="row-sub">12 units · Tampa 33629</span></div><span class="pill">0 open</span></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Oak Terrace Duplexes</span><span class="row-sub">8 units · Tampa 33609</span></div><span class="pill">0 open</span></div></div>' + renderPmUnitsExtras() + '</div>';
@@ -4054,7 +4400,8 @@ a.btn { text-decoration: none; }
   }
 
   function renderLandlordProperties() {
-    return '<div class="page"><div class="page-head"><span class="page-kicker">Properties</span><h1 class="page-h1">3 rental homes.</h1></div><div class="card">' +
+    return '<div class="page"><div class="page-head"><span class="page-kicker">Properties</span><h1 class="page-h1">3 rental homes.</h1></div>' +
+      '<div class="ws-quick-bar"><button class="ws-quick-btn" type="button" data-act="open-perms">Share &amp; Access</button><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports &amp; Export</button></div><div class="card">' +
       '<button class="row row-click" data-act="open-landlord-prop" data-addr="410 S Howard Ave"><div class="row-main"><span class="row-title">410 S Howard Ave</span><span class="row-sub">Duplex · 100% occupied</span></div><div class="row-right"><span class="pill">Active</span>' + ICONS.chevRight + '</div></button>' +
       '<button class="row row-click" data-act="open-landlord-prop" data-addr="1822 W Jetton Ave"><div class="row-main"><span class="row-title">1822 W Jetton Ave</span><span class="row-sub">Single family · Lease thru 2027</span></div><div class="row-right"><span class="pill">Active</span>' + ICONS.chevRight + '</div></button>' +
       '<button class="row row-click" data-act="open-landlord-prop" data-addr="905 S Dakota Ave"><div class="row-main"><span class="row-title">905 S Dakota Ave</span><span class="row-sub">Townhome · Verified record</span></div><div class="row-right"><span class="pill">Active</span>' + ICONS.chevRight + '</div></button></div>' + renderLandlordExtras() + '</div>';
@@ -4187,6 +4534,12 @@ a.btn { text-decoration: none; }
     } else if (activeSheet.type === "perms") {
       title = "Manage Access & Permissions";
       body = renderPermissionsSheet();
+    } else if (activeSheet.type === "reports") {
+      title = "Reports & Export";
+      body = renderReportsSheet();
+    } else if (activeSheet.type === "report-preview") {
+      title = activeSheet.title || "Report Preview";
+      body = renderReportPreviewSheet(activeSheet);
     } else if (activeSheet.type === "updates") {
       title = "Updates";
       ensureParityState(); body = '<div class="card">' + (state.updates.length === 0 ? '<div class="row"><span class="row-sub">No updates yet.</span></div>' : state.updates.slice(0, 12).map(function (u) {
@@ -4287,7 +4640,10 @@ a.btn { text-decoration: none; }
     app.innerHTML =
       '<header class="topbar">' +
       '<div class="tb-left">' + (isEmbedded() ? '<a class="tb-exit" id="exitBtn" href="https://shawncodesai.github.io/truss/site/" target="_top">Exit</a>' : "") + '<span class="tb-brand">Truss</span></div>' +
+      '<div style="display:flex;align-items:center;gap:6px;min-width:0">' +
       '<button class="role-pill" id="rolePill" type="button" aria-haspopup="dialog"><span>' + esc(r.name) + '</span>' + ICONS.chevDown + '</button>' +
+      (wsActiveLabel() ? '<button class="ws-active-pill" id="wsActivePill" type="button" data-act="back-to-roles">' + esc(wsActiveLabel()) + '</button>' : '') +
+      '</div>' +
       '<div class="tb-right">' +
       '<button class="tb-explore' + ((state.exploreOverlay || (state.role === "BUY" && state.tab === 0) || (state.role === "REA" && state.tab === 1)) ? " active" : "") + '" data-act="open-explore" aria-label="Explore homes">' + ICONS.map + '<span>Explore</span></button>' +
       '<button class="icon-btn" data-act="open-call" aria-label="Call Truss">' + ICONS.phone + '</button>' +
