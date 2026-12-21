@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare Truss vs Angi, Thumbtack, TaskRabbit, Frontdoor &amp; Runhome</title>
-<meta name="description" content="Plain-fact comparison of Truss against Angi, Thumbtack, TaskRabbit, Frontdoor, and Runhome: $0 homeowner fee, $0 lead fees, pay on photo proof, Card C1 flat outcome fees ($3.75 to $1,500 cap), and permanent Home Record.">
+<meta name="description" content="Homeowner pays $0 on Truss. Runhome charges the homeowner 10 percent, up to $149. Angi, Thumbtack, TaskRabbit, and Frontdoor compared on who pays.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,34 +16,25 @@
       "@type": "WebPage",
       "name": "Compare Truss vs Angi, Thumbtack, TaskRabbit, Frontdoor, and Runhome",
       "url": "https://shawncodesai.github.io/truss/compare/",
-      "description": "Side-by-side comparison of Truss's pay-on-photo-proof model, Card C1 flat outcome fees ($3.75 to $1,500 cap), and permanent Home Record against major home service platforms."
+      "description": "Homeowner pays $0 on Truss. Runhome charges the homeowner 10 percent, up to $149. Angi, Thumbtack, TaskRabbit, and Frontdoor compared on who pays."
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How is Truss different from Angi and Thumbtack?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Angi and Thumbtack sell homeowner contact information as paid leads to multiple contractors whether or not a job happens. Truss charges homeowners $0, charges contractors $0 for leads, releases payment only after homeowner-verified photo proof, and logs every finished job to a permanent Home Record."
-          }
+          "name": "Who pays on Runhome?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The homeowner pays a 10 percent fee, capped at $149. On Truss the homeowner pays $0." }
         },
         {
           "@type": "Question",
-          "name": "How does Truss compare to Runhome?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Both Truss and Runhome avoid selling leads and charge only when work completes. Runhome charges a 10% fee capped at $149. Truss uses its locked Card C1 7-plateau flat fee schedule ($3.75 to $1,500 cap with smooth monotonic ramps), adds Optional Paid Project Management ($99/$249/$499) for large jobs, builds a permanent transferable Home Record for every property, and provides a live Truss Verified contractor website badge."
-          }
+          "name": "Do homeowners pay Truss?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Homeowners always pay $0 to Truss." }
         },
         {
           "@type": "Question",
-          "name": "What does Truss cost homeowners and contractors?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Homeowners pay $0. Contractors pay $0 for leads and pay a flat Card C1 outcome fee ($3.75, $7, $15, $35, $110, $375, up to a $1,500 cap) only after the job is finished with verified photo proof."
-          }
+          "name": "What do contractors pay on Truss?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Contractors pay $0 for leads, $0 subscriptions, and $0 on their own customers. They pay a flat Card C1 success fee only after the homeowner confirms the job is complete: $3.75 to a $1,500 cap. A $350 repair is $7, a $1,450 water heater is $15, and a $6,500 or $11,500 AC replacement is $110. Optional paid project management is $99, $249, or $499 per project on jobs of $5,000 and up." }
         }
       ]
     }
@@ -100,6 +91,26 @@ td strong{color:var(--ink);font-weight:600}
   .kpi:nth-child(4){border-top:1px solid var(--line)}
   .rival{grid-template-columns:1fr;gap:10px}
 }
+
+.pts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pts li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pts .k{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.pts b{display:block;font-size:18px;font-weight:600;letter-spacing:-.015em;margin-bottom:4px}
+.pts span.d{font-size:15px;line-height:1.55;color:var(--ink)}
+.note{font-size:14px;line-height:1.55;color:var(--ink);margin:14px 0 0}
+td.svc{font-weight:600;color:var(--ink)}
+@media (max-width:760px){
+  .tbl-wrap{overflow-x:visible}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody,tr,td{display:block;width:100%}
+  tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:0}
+  td{border:0;padding:2px 0 8px}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:4px 0 2px}
+  td.svc{font-size:18px;padding-bottom:6px}
+  .pts li{grid-template-columns:36px 1fr}
+}
 </style>
 </head>
 <body>
@@ -114,110 +125,82 @@ td strong{color:var(--ink);font-weight:600}
 </div></header>
 
 <main class="wrap">
-  <p class="kicker">Truss Comparisons</p>
-  <h1>Pay on photo proof. Never pay for leads.</h1>
-  <p class="lead">Homeowners use Truss for $0. Contractors pay $0 for leads and a flat Card C1 outcome fee ($3.75 to $1,500 cap) only when the job finishes with verified photo proof, automatically logged to the property's permanent Home Record.</p>
+  <p class="kicker">Compare</p>
+  <h1>Homeowner pays $0 on Truss.</h1>
+  <p class="lead">Runhome charges the homeowner 10 percent, up to $149. On Truss the homeowner pays $0.</p>
 
   <div class="kpis">
-    <div class="kpi"><b>$0</b><span>Homeowner fee to post, verify, and keep a Home Record</span></div>
-    <div class="kpi"><b>$0</b><span>Contractor lead fees; homeowner contact info is never sold</span></div>
-    <div class="kpi"><b>$3.75–$1,500</b><span>Locked Card C1 flat outcome fee across 7 plateaus</span></div>
-    <div class="kpi"><b>100%</b><span>Jobs logged with photo proof to a transferable Home Record</span></div>
+    <div class="kpi"><b>$0</b><span>Homeowner fee on Truss</span></div>
+    <div class="kpi"><b>$0</b><span>Contractor lead fees, subscriptions, and fees on their own customers</span></div>
+    <div class="kpi"><b>$3.75 to $1,500</b><span>Card C1 contractor fee, paid after the homeowner confirms completion</span></div>
+    <div class="kpi"><b>$99 / $249 / $499</b><span>Optional paid project management, per project, on jobs of $5,000 and up</span></div>
   </div>
 
-  <h2>Side-by-side platform matrix</h2>
-  <p class="sub">Direct comparison of pricing structure, lead handling, payment verification, and permanent property records.</p>
+  <h2>What you can count on</h2>
+  <ol class="pts">
+    <li><span class="k">01</span><div><b>Homeowners pay $0.</b><span class="d">Truss does not charge the homeowner a booking fee, lead fee, or success fee.</span></div></li>
+    <li><span class="k">02</span><div><b>No lead fees.</b><span class="d">Contractors never pay for leads, views, clicks, or calls.</span></div></li>
+    <li><span class="k">03</span><div><b>Contact details stay private.</b><span class="d">Your phone number and email are not shared with businesses.</span></div></li>
+    <li><span class="k">04</span><div><b>The public license record is shown.</b><span class="d">Each business listing shows its Florida DBPR license record, with a link to verify it.</span></div></li>
+  </ol>
+
+  <h2>Same job, different payer</h2>
   <div class="tbl-wrap">
     <table>
       <thead>
-        <tr>
-          <th>Platform</th>
-          <th>Homeowner Fee</th>
-          <th>Contractor Fee Model</th>
-          <th>Sells Leads?</th>
-          <th>Pay on Photo Proof</th>
-          <th>Permanent Home Record</th>
-        </tr>
+        <tr><th>Service</th><th>Who pays</th><th>On Truss</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td class="col-truss">Truss</td>
-          <td class="col-truss">$0</td>
-          <td class="col-truss">Flat Card C1 ($3.75 to $1,500 cap) on verified completion; Optional PM ($99/$249/$499)</td>
-          <td class="col-truss">Never</td>
-          <td class="col-truss">Yes</td>
-          <td class="col-truss">Yes (transfers at sale)</td>
+          <td class="svc">Angi</td>
+          <td data-l="Who pays">Homeowners can request quotes. Pros commonly pay for leads or membership.</td>
+          <td data-l="On Truss">On Truss the homeowner pays $0, and contractors pay no lead fee.</td>
         </tr>
         <tr>
-          <td><strong>Angi</strong></td>
-          <td>$0 (membership optional)</td>
-          <td>Paid leads + annual subscriptions</td>
-          <td>Yes</td>
-          <td>No</td>
-          <td>No</td>
+          <td class="svc">Thumbtack</td>
+          <td data-l="Who pays">Homeowners can request quotes. Pros commonly pay for leads.</td>
+          <td data-l="On Truss">On Truss the homeowner pays $0, and contractors pay no lead fee.</td>
         </tr>
         <tr>
-          <td><strong>Thumbtack</strong></td>
-          <td>$0</td>
-          <td>Pay-per-lead (charged whether hired or not)</td>
-          <td>Yes</td>
-          <td>No</td>
-          <td>No</td>
+          <td class="svc">TaskRabbit</td>
+          <td data-l="Who pays">The client pays the Tasker rate plus TaskRabbit fees on the task.</td>
+          <td data-l="On Truss">On Truss the homeowner pays the contractor price and $0 to Truss.</td>
         </tr>
         <tr>
-          <td><strong>TaskRabbit</strong></td>
-          <td>Service + Trust &amp; Support fees</td>
-          <td>Marketplace hourly/task fees</td>
-          <td>No</td>
-          <td>No</td>
-          <td>No</td>
+          <td class="svc">Frontdoor</td>
+          <td data-l="Who pays">The homeowner pays a home-warranty plan, then a trade call fee when a visit is used.</td>
+          <td data-l="On Truss">On Truss the homeowner pays $0 to Truss and is not sold a warranty plan.</td>
         </tr>
         <tr>
-          <td><strong>Frontdoor</strong></td>
-          <td>Subscription / membership</td>
-          <td>Video chat + partner referrals</td>
-          <td>Referral</td>
-          <td>No</td>
-          <td>Limited notes</td>
-        </tr>
-        <tr>
-          <td><strong>Runhome</strong></td>
-          <td>$0</td>
-          <td>10% of job cost, capped at $149 on completion</td>
-          <td>No</td>
-          <td>Managed completion</td>
-          <td>No transferable record</td>
+          <td class="svc">Runhome</td>
+          <td data-l="Who pays">The homeowner pays a 10 percent fee, capped at $149.</td>
+          <td data-l="On Truss">Homeowner pays 10 percent (up to $149) on Runhome. Homeowner pays $0 on Truss.</td>
         </tr>
       </tbody>
     </table>
   </div>
+  <p class="note">Runhome: homeowner pays 10 percent, up to $149. Truss: homeowner pays $0.</p>
 
-  <h2>Head-to-head breakdown</h2>
-  <div class="rival-list">
-    <article class="rival" id="vs-angi">
-      <div><h3>Truss vs Angi</h3><span class="tag">Outcome fees vs paid lead resale</span></div>
-      <p>Angi monetizes by selling homeowner inquiries to multiple contractors, triggering cold calls before a job even starts. On Truss, homeowners pay $0, their phone number is never sold, and the contractor pays a flat Card C1 fee ($3.75 to $1,500 cap) only after the homeowner verifies completion photos and the work is recorded in the Home Record.</p>
-    </article>
-    <article class="rival" id="vs-thumbtack">
-      <div><h3>Truss vs Thumbtack</h3><span class="tag">Zero wasted lead spend</span></div>
-      <p>Thumbtack charges contractors per lead even when the homeowner never books, forcing pros to bake wasted lead costs into every estimate. Truss eliminates lead fees completely: contractors pay $0 to quote and pay a predictable flat Card C1 outcome fee only after finished work is verified with photos.</p>
-    </article>
-    <article class="rival" id="vs-taskrabbit">
-      <div><h3>Truss vs TaskRabbit</h3><span class="tag">Full licensed trades + Home Record</span></div>
-      <p>TaskRabbit focuses on small hourly errands and adds homeowner service and trust fees at checkout. Truss covers licensed trades (HVAC, plumbing, roofing, electrical) as well as handyman repairs with $0 homeowner fees, license verification, pay-on-photo-proof protection, and a permanent Home Record that increases resale clarity.</p>
-    </article>
-    <article class="rival" id="vs-frontdoor">
-      <div><h3>Truss vs Frontdoor</h3><span class="tag">Verified completion vs video advice</span></div>
-      <p>Frontdoor centers on paid video troubleshooting and warranty referrals. Truss handles the full repair lifecycle for $0 to the homeowner: Instant Local Price Check, verified local pros, photo-proof completion release, and a permanent property Home Record.</p>
-    </article>
-    <article class="rival" id="vs-runhome">
-      <div><h3>Truss vs Runhome</h3><span class="tag">Flat Card C1 + Home Record + live badge</span></div>
-      <p>Runhome also avoids lead fees and charges 10% capped at $149 when work completes. Truss goes further for both sides: small repairs start at just $3.75 under Card C1 (far below 10% on everyday jobs), large projects ($5K to $50K+) gain Optional Paid Project Management ($99, $249, or $499), every job builds a permanent transferable Home Record, and pros earn a live, auto-updating Truss Verified website badge with downloadable SVG, PNG, and QR assets.</p>
-    </article>
+  <h2>Contractor fees on Truss</h2>
+  <p class="sub">Contractors pay a flat Card C1 fee only after the homeowner confirms the job is complete. Homeowners pay $0.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Job</th><th>Contractor fee</th></tr></thead>
+      <tbody>
+        <tr><td class="svc">$350 repair</td><td data-l="Contractor fee">$7</td></tr>
+        <tr><td class="svc">$1,450 water heater</td><td data-l="Contractor fee">$15</td></tr>
+        <tr><td class="svc">$6,500 AC replacement</td><td data-l="Contractor fee">$110</td></tr>
+        <tr><td class="svc">$11,500 AC replacement</td><td data-l="Contractor fee">$110</td></tr>
+      </tbody>
+    </table>
   </div>
+  <p class="note">Optional paid project management is $99, $249, or $499 per project on jobs of $5,000 and up.</p>
+
+  <h2>Truss Verified badge</h2>
+  <p class="sub">The contractor website badge "Truss Verified · Logged to Home Records" is earned from recorded license, insurance, and Home Record completions. It is never sold. Adding it to a contractor website is voluntary.</p>
 
   <div class="cta-bar">
-    <p>Explore the live Tampa Bay repair benchmarks or try the interactive prototype.</p>
+    <p>See Tampa Bay repair price ranges by county.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn primary" href="/truss/price-index/">View Tampa Bay Price Index</a>
       <a class="btn ghost" href="/truss/investors/assets/truss-app.html">Try Interactive Prototype</a>

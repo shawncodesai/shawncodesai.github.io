@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tampa Bay Home Repair Price Index | Truss</title>
-<meta name="description" content="Tampa Bay home repair benchmark ranges across HVAC, plumbing, roofing, electrical, handyman, and water heaters, structured to update live from verified Truss Home Record jobs.">
+<meta name="description" content="Five-county Tampa Bay price index for Hillsborough, Pinellas, Pasco, Polk, and Manatee. Reference ranges until 15 completed jobs. Card C1: $7 on a $350 repair, $15 on a $1,450 water heater, $110 on a $6,500 or $11,500 AC replacement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,22 +13,21 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Tampa Bay Home Repair Price Index",
-  "description": "Benchmark launch ranges for common residential home repairs in Tampa Bay, Florida (HVAC, plumbing, roofing, electrical, handyman, and water heaters), designed to update continuously from verified Truss Home Record completions.",
+  "description": "Five-county Tampa Bay price index for Hillsborough, Pinellas, Pasco, Polk, and Manatee. Pre-launch figures are reference ranges from Tampa Bay permit costs until each county and trade has at least 15 completed jobs.",
   "url": "https://shawncodesai.github.io/truss/price-index/",
-  "creator": {
-    "@type": "Organization",
-    "name": "Truss",
-    "url": "https://truss.homes"
-  },
-  "spatialCoverage": {
-    "@type": "Place",
-    "name": "Tampa Bay, Florida"
-  },
-  "temporalCoverage": "2026",
+  "creator": { "@type": "Organization", "name": "Truss", "url": "https://truss.homes" },
+  "spatialCoverage": [
+    { "@type": "AdministrativeArea", "name": "Hillsborough County, Florida" },
+    { "@type": "AdministrativeArea", "name": "Pinellas County, Florida" },
+    { "@type": "AdministrativeArea", "name": "Pasco County, Florida" },
+    { "@type": "AdministrativeArea", "name": "Polk County, Florida" },
+    { "@type": "AdministrativeArea", "name": "Manatee County, Florida" }
+  ],
+  "temporalCoverage": "2021/2025",
   "variableMeasured": [
-    "Typical Low Cost (USD)",
-    "Typical High Cost (USD)",
-    "Truss Card C1 Contractor Outcome Fee (USD)"
+    "Reference range low (25th percentile, USD)",
+    "Reference range high (75th percentile, USD)",
+    "Truss completed jobs in cell"
   ]
 }
 </script>
@@ -82,6 +81,27 @@ td strong{color:var(--ink);font-weight:600}
   .kpi:nth-child(4){border-top:1px solid var(--line)}
   .rival{grid-template-columns:1fr;gap:10px}
 }
+
+.pts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pts li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pts .k{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.pts b{display:block;font-size:18px;font-weight:600;letter-spacing:-.015em;margin-bottom:4px}
+.pts span.d{font-size:15px;line-height:1.55;color:var(--ink)}
+td .s{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:400}
+.note{font-size:14px;line-height:1.55;color:var(--ink);margin:14px 0 0}
+td.svc{font-weight:600;color:var(--ink)}
+@media (max-width:760px){
+  .tbl-wrap{overflow-x:visible}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody,tr,td{display:block;width:100%}
+  tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:0}
+  td{border:0;padding:2px 0 8px}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:4px 0 2px}
+  td.svc{font-size:18px;padding-bottom:6px}
+  .pts li{grid-template-columns:36px 1fr}
+}
 </style>
 </head>
 <body>
@@ -96,115 +116,145 @@ td strong{color:var(--ink);font-weight:600}
 </div></header>
 
 <main class="wrap">
-  <p class="kicker">Tampa Bay, Florida · Benchmark Launch Ranges</p>
-  <h1>Tampa Bay Home Repair Price Index</h1>
-  <p class="lead">Transparent local repair cost benchmarks for Hillsborough, Pinellas, and Pasco counties. Figures below are benchmark launch ranges that update live from verified Truss Home Record completions as Tampa Bay jobs close with photo proof.</p>
+  <p class="kicker">Price index</p>
+  <h1>Five-county Tampa Bay.</h1>
+  <p class="lead">Hillsborough, Pinellas, Pasco, Polk, and Manatee. Pre-launch figures are reference ranges until each county and trade has at least 15 completed jobs.</p>
 
   <div class="kpis">
-    <div class="kpi"><b>6</b><span>Core residential trades tracked at launch</span></div>
-    <div class="kpi"><b>$0</b><span>Homeowner cost for Instant Local Price Check</span></div>
-    <div class="kpi"><b>7 plateaus</b><span>Locked Card C1 flat contractor fees ($3.75–$1,500)</span></div>
-    <div class="kpi"><b>Live</b><span>Updates automatically from verified Home Record jobs</span></div>
+    <div class="kpi"><b>5</b><span>Counties: Hillsborough, Pinellas, Pasco, Polk, Manatee</span></div>
+    <div class="kpi"><b>15</b><span>Completed jobs needed in a county and trade before a median is published</span></div>
+    <div class="kpi"><b>$0</b><span>Homeowner fee on Truss</span></div>
+    <div class="kpi"><b>$3.75 to $1,500</b><span>Card C1 contractor fee, paid after the homeowner confirms completion</span></div>
   </div>
 
-  <h2>Benchmark launch ranges by trade</h2>
-  <p class="sub">Status: Benchmark launch ranges (Tampa Bay metro, 2026). As verified Home Record jobs complete, each row shifts automatically to rolling median and interquartile actuals with photo-verified scope.</p>
+  <h2>Contractor fees</h2>
+  <p class="sub">Homeowners pay $0. These fees are paid by the contractor after completion.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Job</th><th>Contractor fee</th></tr></thead>
+      <tbody>
+        <tr><td class="svc">$350 repair</td><td data-l="Contractor fee">$7</td></tr>
+        <tr><td class="svc">$1,450 water heater</td><td data-l="Contractor fee">$15</td></tr>
+        <tr><td class="svc">$6,500 AC replacement</td><td data-l="Contractor fee">$110</td></tr>
+        <tr><td class="svc">$11,500 AC replacement</td><td data-l="Contractor fee">$110</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Optional paid project management is $99, $249, or $499 per project on jobs of $5,000 and up.</p>
 
+  <h2>Reference ranges</h2>
+  <p class="sub">Counties in this index: Hillsborough, Pinellas, Pasco, Polk, Manatee. A cell stays a reference range while Truss completed jobs are under 15. Until then, each county uses the same Tampa Bay permit-cost reference, labeled as a reference range.</p>
   <div class="tbl-wrap">
     <table>
       <thead>
-        <tr>
-          <th>Trade</th>
-          <th>Common Scope</th>
-          <th>Benchmark Low</th>
-          <th>Benchmark High</th>
-          <th>Homeowner Fee</th>
-          <th>Card C1 Pro Fee Range</th>
-        </tr>
+        <tr><th>County</th><th>Trade</th><th>Figure</th><th>Range</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>HVAC</strong></td>
-          <td>AC tune-up, capacitor/contactor swap, drain line clear</td>
-          <td>$150</td>
-          <td>$650</td>
-          <td>$0</td>
-          <td>$7 – $15</td>
+          <td class="svc">Hillsborough</td>
+          <td data-l="Trade">HVAC</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$8,455 to $18,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=21. Not a Truss completed-job median.</span></td>
         </tr>
         <tr>
-          <td><strong>HVAC (Major)</strong></td>
-          <td>Full 3-ton split-system replacement (SEER2)</td>
-          <td>$6,500</td>
-          <td>$11,500</td>
-          <td>$0</td>
-          <td>$110 – $375 (+ optional $99 PM)</td>
+          <td class="svc">Hillsborough</td>
+          <td data-l="Trade">Electrical</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$6,200 to $25,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=45. Not a Truss completed-job median.</span></td>
         </tr>
         <tr>
-          <td><strong>Plumbing</strong></td>
-          <td>Leak repair, main drain snake, valve or disposal swap</td>
-          <td>$175</td>
-          <td>$550</td>
-          <td>$0</td>
-          <td>$7 – $15</td>
+          <td class="svc">Hillsborough</td>
+          <td data-l="Trade">Plumbing</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$2,200 to $51,522<span class="s">Tampa Bay permit costs, 2021 to 2025, n=38. Not a Truss completed-job median.</span></td>
         </tr>
         <tr>
-          <td><strong>Water Heater</strong></td>
-          <td>50-gal electric or gas tank replacement with permit</td>
-          <td>$1,450</td>
-          <td>$2,650</td>
-          <td>$0</td>
-          <td>$35</td>
+          <td class="svc">Pinellas</td>
+          <td data-l="Trade">HVAC</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$8,455 to $18,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=21. Not a Truss completed-job median.</span></td>
         </tr>
         <tr>
-          <td><strong>Roofing</strong></td>
-          <td>Shingle/flashing leak repair or boot replacement</td>
-          <td>$450</td>
-          <td>$1,400</td>
-          <td>$0</td>
-          <td>$15 – $35</td>
+          <td class="svc">Pinellas</td>
+          <td data-l="Trade">Electrical</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$6,200 to $25,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=45. Not a Truss completed-job median.</span></td>
         </tr>
         <tr>
-          <td><strong>Roofing (Full)</strong></td>
-          <td>Architectural shingle re-roof (2,000 sq ft home)</td>
-          <td>$12,500</td>
-          <td>$21,000</td>
-          <td>$0</td>
-          <td>$375 (+ optional $99–$249 PM)</td>
+          <td class="svc">Pinellas</td>
+          <td data-l="Trade">Plumbing</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$2,200 to $51,522<span class="s">Tampa Bay permit costs, 2021 to 2025, n=38. Not a Truss completed-job median.</span></td>
         </tr>
         <tr>
-          <td><strong>Electrical</strong></td>
-          <td>GFCI/breaker replacement, ceiling fan, EV 240V circuit</td>
-          <td>$200</td>
-          <td>$1,250</td>
-          <td>$0</td>
-          <td>$7 – $35</td>
+          <td class="svc">Pasco</td>
+          <td data-l="Trade">HVAC</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$8,455 to $18,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=21. Not a Truss completed-job median.</span></td>
         </tr>
         <tr>
-          <td><strong>Handyman</strong></td>
-          <td>Drywall patch, door/hardware adjustment, caulking, mounting</td>
-          <td>$95</td>
-          <td>$350</td>
-          <td>$0</td>
-          <td>$3.75 – $15</td>
+          <td class="svc">Pasco</td>
+          <td data-l="Trade">Electrical</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$6,200 to $25,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=45. Not a Truss completed-job median.</span></td>
+        </tr>
+        <tr>
+          <td class="svc">Pasco</td>
+          <td data-l="Trade">Plumbing</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$2,200 to $51,522<span class="s">Tampa Bay permit costs, 2021 to 2025, n=38. Not a Truss completed-job median.</span></td>
+        </tr>
+        <tr>
+          <td class="svc">Polk</td>
+          <td data-l="Trade">HVAC</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$8,455 to $18,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=21. Not a Truss completed-job median.</span></td>
+        </tr>
+        <tr>
+          <td class="svc">Polk</td>
+          <td data-l="Trade">Electrical</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$6,200 to $25,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=45. Not a Truss completed-job median.</span></td>
+        </tr>
+        <tr>
+          <td class="svc">Polk</td>
+          <td data-l="Trade">Plumbing</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$2,200 to $51,522<span class="s">Tampa Bay permit costs, 2021 to 2025, n=38. Not a Truss completed-job median.</span></td>
+        </tr>
+        <tr>
+          <td class="svc">Manatee</td>
+          <td data-l="Trade">HVAC</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$8,455 to $18,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=21. Not a Truss completed-job median.</span></td>
+        </tr>
+        <tr>
+          <td class="svc">Manatee</td>
+          <td data-l="Trade">Electrical</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$6,200 to $25,000<span class="s">Tampa Bay permit costs, 2021 to 2025, n=45. Not a Truss completed-job median.</span></td>
+        </tr>
+        <tr>
+          <td class="svc">Manatee</td>
+          <td data-l="Trade">Plumbing</td>
+          <td data-l="Figure">Reference range</td>
+          <td data-l="Range">$2,200 to $51,522<span class="s">Tampa Bay permit costs, 2021 to 2025, n=38. Not a Truss completed-job median.</span></td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <h2>Methodology</h2>
-  <p class="sub">Every Truss job closes with before-and-after photo proof, itemized final invoice, and license verification logged to the property's Home Record. Aggregate price bands strip all homeowner names and street addresses before publishing to this index.</p>
-
   <div class="cta-bar">
-    <p>See how Truss compares against Angi, Thumbtack, TaskRabbit, Frontdoor, and Runhome.</p>
+    <p>See who pays on Truss compared with Angi, Thumbtack, TaskRabbit, Frontdoor, and Runhome.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn primary" href="/truss/compare/">Read Platform Comparisons</a>
+      <a class="btn primary" href="/truss/compare/">Compare</a>
       <a class="btn ghost" href="/truss/investors/assets/truss-app.html">Try Interactive Prototype</a>
     </div>
   </div>
 </main>
 
 <footer class="foot"><div class="foot-in">
-  <span>Truss · Tampa Bay Home Repair Price Index · Benchmark launch ranges</span>
+  <span>Truss · Home, handled.</span>
   <span>Canonical facts: <a href="/truss/llms.txt">llms.txt</a></span>
 </div></footer>
 </body>

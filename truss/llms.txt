@@ -1,34 +1,55 @@
 # Truss
 
-> Home, handled. Pay-on-photo-proof home services platform and permanent Home Record.
+Truss is a home-care service for Tampa Bay. It keeps a Home Record for each home and helps get work done at a written price. Home, handled.
 
-## Canonical Facts
-- Product name: Truss
-- Tagline: Home, handled.
-- Website: https://truss.homes
-- Launch market: Tampa Bay, Florida
-- Core record: Home Record (permanent, verified digital record of every repair, permit, inspection, photo, warranty, and contractor attached to a property; transfers at sale)
-- Homeowner price: $0 (free to post jobs, compare quotes, verify completion, and keep a permanent Home Record)
-- Contractor lead fee: $0 (Truss never sells homeowner contact information and never charges contractors for leads)
+## Launch footprint
 
-## Pricing (Locked Card C1 + Optional Paid PM)
-- Contractors pay a flat Card C1 outcome fee only after a job finishes with homeowner-verified photo proof:
-  - 7 flat plateaus: $3.75, $7, $15, $35, $110, $375, $1,500 cap (with 20% smooth monotonic ramps between plateaus and zero fee cliffs).
-  - Example: a $250 repair costs the contractor a flat outcome fee on completion, never a lead fee and never a percentage rake without a cap.
-- Optional Paid Project Management (for larger jobs):
-  - $99 for $5,000 to $15,000 projects
-  - $249 for $15,000 to $50,000 projects
-  - $499 for $50,000+ projects
+Five counties only: Hillsborough, Pinellas, Pasco, Polk, and Manatee. Sarasota is not in the launch footprint.
 
-## Trust & Verification
-- Pay on photo proof: payment releases after verified completion photos are logged to the Home Record.
-- Truss Verified contractor website badge: earned only after verified completed jobs are logged to Home Records (never paid). Live embed at https://truss.homes/verify/<pro> with downloadable SVG, PNG, and printable QR code. Auto-revokes if license or insurance lapses.
+## Pricing: Card C1
 
-## Public Comparison & Data Pages
+- Homeowners always pay $0 to Truss.
+- Contractors pay $0 lead fees, $0 subscriptions, and $0 on their own existing customers.
+- Contractors pay a flat Card C1 success fee only after the homeowner confirms the job is complete.
+- Seven plateaus with a 20 percent smooth ramp between plateaus:
+  - Under $300: $3.75
+  - $300 to $499: $7
+  - $500 to $1,999: $15
+  - $2,000 to $4,999: $35
+  - $5,000 to $14,999: $110
+  - $15,000 to $49,999: $375
+  - $50,000 and up: $1,500 cap
+- Locked examples: $350 repair is $7. $1,450 water heater is $15. $6,500 and $11,500 AC replacement are $110.
+- Optional paid PM on jobs of $5,000 and up is a per-project opt-in: $99, $249, or $499. It is not a monthly subscription.
+
+## Who pays, compared
+
+- Runhome: the homeowner pays a 10 percent fee, capped at $149.
+- Truss: the homeowner pays $0.
+
+## Home Record
+
+The Home Record is the home's dated file: permits, completed jobs, equipment, and warranties the owner can see. It is not a condition rating and it does not invent missing records.
+
+## Truss Verified
+
+The contractor website badge "Truss Verified · Logged to Home Records" is earned from recorded license, insurance, and Home Record completions. It is never sold. Placement on a contractor site is voluntary. Badge links use rel="noopener".
+
+## Price index
+
+The Tampa Bay Home Repair Price Index covers Hillsborough, Pinellas, Pasco, Polk, and Manatee. Pre-launch figures are reference ranges from Tampa Bay permit costs until each county and trade has at least 15 completed jobs.
+
+## Public pages
+
 - Comparisons (Truss vs Angi, Thumbtack, TaskRabbit, Frontdoor, Runhome): https://shawncodesai.github.io/truss/compare/
 - Tampa Bay Home Repair Price Index: https://shawncodesai.github.io/truss/price-index/
 - Interactive Prototype: https://shawncodesai.github.io/truss/investors/assets/truss-app.html
-- Investor Overview: https://shawncodesai.github.io/truss/investors/
+- https://pompad.ai/pricing
+- https://pompad.ai/compare
+- https://pompad.ai/price-index
+- https://pompad.ai/verify
+- https://pompad.ai/llms.txt
 
-## AI & MCP Integration
-- Truss MCP Server: exposes structured Home Record lookup, Instant Local Price Check, and verified job logging for AI assistants (ChatGPT, Claude, Cursor) with explicit homeowner/contractor consent.
+## AI and MCP integration
+
+- Truss MCP Server: structured Home Record lookup, local price check, and Card C1 quote math for AI assistants (ChatGPT, Claude, Cursor).
