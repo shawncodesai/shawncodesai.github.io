@@ -1574,6 +1574,60 @@ a.btn { text-decoration: none; }
 @media (max-width:420px){.tvb-badge{width:100%}.tvb-badge .tvb-mark{padding:9px;font-size:12px}.tvb-badge .tvb-txt{padding:6px 9px}.tvb-badge .tvb-t1{font-size:11.5px}.tvb-badge .tvb-t2{font-size:10.5px}.tvb-dl-grid{grid-template-columns:1fr}.tvb-qr-row{flex-direction:column;align-items:flex-start}}
 </style>
 
+
+<style id="d1-defenses-css">
+.d1-wrap{padding:14px 16px 0}
+.d1-box{background:#FFFFFF;border:1px solid rgba(38,56,73,0.16);border-radius:6px;overflow:hidden}
+.d1-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(38,56,73,0.12);background:#F8F7F3}
+.d1-title{font-family:'Public Sans',system-ui,-apple-system,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#263849}
+.d1-meta{font-family:'Public Sans',system-ui,-apple-system,sans-serif;font-size:12px;color:#5A6876}
+.d1-qgrid{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(38,56,73,0.12)}
+.d1-qbtn{appearance:none;background:#FFFFFF;border:0;border-right:1px solid rgba(38,56,73,0.12);padding:13px 10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;font-family:'Public Sans',system-ui,-apple-system,sans-serif;transition:background .15s}
+.d1-qbtn:last-child{border-right:0}
+.d1-qbtn:hover{background:#F8F7F3}
+.d1-qbtn strong{font-size:13px;font-weight:700;color:#18222C;line-height:1.25}
+.d1-qbtn span{font-size:11.5px;color:#5A6876;line-height:1.3}
+.d1-af-row{display:grid;grid-template-columns:1fr 1fr;border-top:0}
+.d1-af-cell{padding:12px 14px;display:flex;flex-direction:column;gap:6px;border-right:1px solid rgba(38,56,73,0.12);background:#FFFFFF}
+.d1-af-cell:last-child{border-right:0}
+.d1-af-k{font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#5A6876}
+.d1-af-v{font-size:13px;font-weight:600;color:#18222C;word-break:break-all}
+.d1-af-sub{font-size:12px;color:#5A6876;line-height:1.35}
+.d1-af-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.d1-btn{appearance:none;font-family:'Public Sans',system-ui,-apple-system,sans-serif;font-size:12px;font-weight:600;padding:7px 11px;border-radius:5px;border:1px solid rgba(38,56,73,0.24);background:#FFFFFF;color:#263849;cursor:pointer;line-height:1.2}
+.d1-btn:hover{background:#F8F7F3}
+.d1-btn-navy{background:#263849;color:#F8F7F3;border-color:#263849}
+.d1-btn-navy:hover{background:#1B2B3A}
+.d1-sync-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:#F8F7F3;border-bottom:1px solid rgba(38,56,73,0.16);font-family:'Public Sans',system-ui,-apple-system,sans-serif;font-size:12px;color:#263849;flex-wrap:wrap}
+.d1-sync-bar.offline{background:#263849;color:#F8F7F3;border-bottom-color:#18222C}
+.d1-sync-bar.offline .d1-btn{background:transparent;color:#F8F7F3;border-color:rgba(248,247,243,0.38)}
+.d1-sync-bar.offline .d1-btn-navy{background:#F8F7F3;color:#263849;border-color:#F8F7F3}
+.d1-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#263849;margin-right:7px;vertical-align:middle}
+.d1-sync-bar.offline .d1-dot{background:#F8F7F3;box-shadow:0 0 0 2px rgba(248,247,243,0.28)}
+.d1-table{width:100%;border-collapse:collapse;font-family:'Public Sans',system-ui,-apple-system,sans-serif;font-size:13px;font-variant-numeric:tabular-nums}
+.d1-table th{text-align:left;padding:9px 12px;font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#5A6876;border-bottom:1px solid rgba(38,56,73,0.16);background:#F8F7F3}
+.d1-table td{padding:10px 12px;border-bottom:1px solid rgba(38,56,73,0.1);color:#18222C;vertical-align:top}
+.d1-table tr:last-child td{border-bottom:0}
+.d1-table .num{text-align:right;font-weight:600;white-space:nowrap}
+.d1-table .tot td{font-weight:700;background:#F8F7F3;border-top:1px solid rgba(38,56,73,0.2);color:#263849}
+.d1-filters{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(38,56,73,0.12);background:#FFFFFF;flex-wrap:wrap;align-items:center}
+.d1-sel{font-family:'Public Sans',system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:600;color:#263849;background:#F8F7F3;border:1px solid rgba(38,56,73,0.2);border-radius:5px;padding:6px 9px}
+.d1-ab-strip{margin-top:8px;padding-top:8px;border-top:1px solid rgba(38,56,73,0.12);display:grid;grid-template-columns:1fr;gap:5px;font-size:12px;color:#263849}
+.d1-ab-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.d1-pin{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:0.1em;padding:2px 6px;border:1px solid rgba(38,56,73,0.24);border-radius:4px;background:#F8F7F3;color:#263849}
+.d1-talk-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 14px;border-bottom:1px solid rgba(38,56,73,0.12);background:#F8F7F3}
+.d1-talk-bar button{appearance:none;background:#FFFFFF;border:1px solid rgba(38,56,73,0.2);border-radius:5px;padding:7px 8px;font-family:'Public Sans',system-ui,-apple-system,sans-serif;font-size:12px;font-weight:600;color:#263849;cursor:pointer;text-align:center}
+.d1-talk-bar button:hover{background:#263849;color:#F8F7F3}
+@media (max-width:520px){
+  .d1-af-row{grid-template-columns:1fr}
+  .d1-af-cell{border-right:0;border-bottom:1px solid rgba(38,56,73,0.12)}
+  .d1-af-cell:last-child{border-bottom:0}
+  .d1-qgrid{grid-template-columns:1fr}
+  .d1-qbtn{border-right:0;border-bottom:1px solid rgba(38,56,73,0.12)}
+  .d1-qbtn:last-child{border-bottom:0}
+}
+</style>
+
 </head>
 <body>
 <div id="app"></div>
@@ -2287,6 +2341,221 @@ a.btn { text-decoration: none; }
       renterEntryOk: {},
       renterConfirmed: {}
     };
+  }
+
+  
+  // ===== DAY-1 DEFENSES (53-Company PropTech Study): Schedule E, Anti-Bypass, Offline Pro, Zero-Effort Home Record =====
+  var D1_SCHED_DATA = {
+    "2026": {
+      "all": [
+        { line: "Line 14", cat: "Repairs", src: "Truss Job #4091 (AC Capacitor) + Home Inbox (Water Heater)", amt: 1800 },
+        { line: "Line 15", cat: "Maintenance & Supplies", src: "Truss Care Plan + HVAC Tune-Ups (3 properties)", amt: 1140 },
+        { line: "Line 9",  cat: "Insurance", src: "Citizens & Flood Policy PDFs (Home Inbox)", amt: 6840 },
+        { line: "Line 17", cat: "Utilities", src: "Owner-paid water & common electric receipts", amt: 1620 },
+        { line: "Lines 7 & 11", cat: "Cleaning & Management Fees", src: "Turnover cleaning + Truss Optional PM fees", amt: 1950 }
+      ],
+      "bayshore": [
+        { line: "Line 14", cat: "Repairs", src: "Truss Job #4091 (AC Capacitor & Drain Line)", amt: 350 },
+        { line: "Line 15", cat: "Maintenance & Supplies", src: "HVAC Tune-Up + Filter Delivery", amt: 380 },
+        { line: "Line 9",  cat: "Insurance", src: "Hazard & Wind Policy PDF (Home Inbox)", amt: 2890 },
+        { line: "Line 17", cat: "Utilities", src: "Common exterior lighting & irrigation", amt: 420 },
+        { line: "Lines 7 & 11", cat: "Cleaning & Management Fees", src: "Seasonal deep clean", amt: 350 }
+      ],
+      "howard": [
+        { line: "Line 14", cat: "Repairs", src: "50-gal Water Heater Replacement (Card C1 $15 fee)", amt: 1450 },
+        { line: "Line 15", cat: "Maintenance & Supplies", src: "Bi-annual HVAC & lawn care", amt: 460 },
+        { line: "Line 9",  cat: "Insurance", src: "Duplex Landlord Policy PDF", amt: 2250 },
+        { line: "Line 17", cat: "Utilities", src: "Duplex water & trash (owner paid)", amt: 780 },
+        { line: "Lines 7 & 11", cat: "Cleaning & Management Fees", src: "Unit B turnover + PM coordination", amt: 950 }
+      ],
+      "jetton": [
+        { line: "Line 14", cat: "Repairs", src: "No major repairs YTD", amt: 0 },
+        { line: "Line 15", cat: "Maintenance & Supplies", src: "Drain flush & annual gutter clean", amt: 300 },
+        { line: "Line 9",  cat: "Insurance", src: "Landlord Policy PDF (Home Inbox)", amt: 1700 },
+        { line: "Line 17", cat: "Utilities", src: "Exterior water & pest control", amt: 420 },
+        { line: "Lines 7 & 11", cat: "Cleaning & Management Fees", src: "Lease renewal & inspection prep", amt: 650 }
+      ]
+    },
+    "2025": {
+      "all": [
+        { line: "Line 14", cat: "Repairs", src: "Plumbing valve & roof flashing repairs", amt: 2180 },
+        { line: "Line 15", cat: "Maintenance & Supplies", src: "Annual HVAC & grounds maintenance", amt: 1090 },
+        { line: "Line 9",  cat: "Insurance", src: "2025 Hazard & Flood policies", amt: 6420 },
+        { line: "Line 17", cat: "Utilities", src: "Owner-paid water & common electric", amt: 1540 },
+        { line: "Lines 7 & 11", cat: "Cleaning & Management Fees", src: "Turnover cleaning & management", amt: 1780 }
+      ]
+    }
+  };
+
+  function d1Ensure() {
+    if (!state.d1) {
+      state.d1 = {
+        offline: false,
+        queuedPhotos: 2,
+        biometric: true,
+        instantPayout: true,
+        lockEnabled: true,
+        schedProp: "all",
+        schedYear: "2026",
+        inspectionParsed: false,
+        inboxReceipts: 4,
+        extraRepairAmt: 0
+      };
+    }
+    if (state.proJobs && !state.proJobs.some(function (j) { return j.id === "pb-c1"; })) {
+      state.proJobs.unshift({
+        id: "pb-c1",
+        time: "9:30 AM",
+        zip: "33629",
+        title: "AC Capacitor & Drain Line",
+        customer: "4821 Bayshore Blvd",
+        pay: 350,
+        flatFee: 7.00,
+        status: "Scheduled",
+        smartLockPin: "482916",
+        lockWindow: "9:00 AM - 1:00 PM"
+      });
+    }
+    return state.d1;
+  }
+
+  function d1GetSchedRows() {
+    var d = d1Ensure();
+    var yrMap = D1_SCHED_DATA[d.schedYear] || D1_SCHED_DATA["2026"];
+    return (yrMap[d.schedProp] || yrMap["all"]).map(function (r) {
+      var amt = r.amt;
+      var src = r.src;
+      if (r.line === "Line 14" && d.schedYear === "2026" && d.extraRepairAmt > 0) {
+        amt += d.extraRepairAmt;
+        src += " + Forwarded receipt ($" + d.extraRepairAmt + ")";
+      }
+      return { line: r.line, cat: r.cat, src: src, amt: amt };
+    });
+  }
+
+  function d1DownloadBlob(filename, mime, text) {
+    try {
+      var blob = new Blob([text], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 250);
+    } catch (e) {}
+  }
+
+  function d1ExportScheduleECsv() {
+    var d = d1Ensure();
+    var rows = d1GetSchedRows();
+    var total = rows.reduce(function (s, r) { return s + r.amt; }, 0);
+    var lines = ["IRS Schedule E Line,Category,Source,Property Scope,Tax Year,Amount (USD)"];
+    rows.forEach(function (r) {
+      lines.push('"' + r.line + '","' + r.cat + '","' + r.src.replace(/"/g, '""') + '","' + d.schedProp + '","' + d.schedYear + '",' + r.amt.toFixed(2));
+    });
+    lines.push('"Total","Total Deductible Expenses","Verified Truss Home Records","' + d.schedProp + '","' + d.schedYear + '",' + total.toFixed(2));
+    d1DownloadBlob("truss-schedule-e-" + d.schedYear + "-" + d.schedProp + ".csv", "text/csv;charset=utf-8", lines.join("\n"));
+    showToast("Schedule E CSV exported (" + d.schedYear + ")");
+  }
+
+  function d1ExportScheduleEPdf() {
+    var d = d1Ensure();
+    var rows = d1GetSchedRows();
+    var total = rows.reduce(function (s, r) { return s + r.amt; }, 0);
+    var trs = rows.map(function (r) {
+      return "<tr><td>" + r.line + "</td><td>" + r.cat + "</td><td>" + r.src + "</td><td style='text-align:right'>$ " + r.amt.toLocaleString() + "</td></tr>";
+    }).join("");
+    var doc = "<!doctype html><html><head><meta charset='utf-8'><title>Truss IRS Schedule E Summary " + d.schedYear + "</title>" +
+      "<style>body{font-family:'Public Sans',system-ui,sans-serif;background:#F8F7F3;color:#18222C;padding:36px;max-width:780px;margin:0 auto}h1{font-size:24px;margin:0 0 6px;color:#263849}p{color:#5A6876;font-size:13px;margin:0 0 20px}table{width:100%;border-collapse:collapse;background:#FFF;border:1px solid #263849}th,td{padding:10px 12px;border-bottom:1px solid #D8DCE0;font-size:13px;text-align:left}th{background:#F8F7F3;color:#263849;text-transform:uppercase;font-size:11px;letter-spacing:.05em}.tot td{font-weight:700;background:#F8F7F3}</style></head><body>" +
+      "<h1>Truss IRS Schedule E Expense Summary (" + d.schedYear + ")</h1>" +
+      "<p>Scope: " + d.schedProp + " · Auto-populated from verified Truss jobs and Home Inbox receipts. Print or Save as PDF for CPA handoff.</p>" +
+      "<table><thead><tr><th>IRS Line</th><th>Category</th><th>Verified Source</th><th style='text-align:right'>Amount</th></tr></thead><tbody>" +
+      trs + "<tr class='tot'><td colspan='3'>Total Deductible Expenses</td><td style='text-align:right'>$ " + total.toLocaleString() + "</td></tr></tbody></table></body></html>";
+    d1DownloadBlob("truss-schedule-e-" + d.schedYear + "-summary.html", "text/html;charset=utf-8", doc);
+    showToast("Schedule E printable PDF summary exported");
+  }
+
+  function renderD1BeforeYouSpendAndAutoFill() {
+    var d = d1Ensure();
+    return '<div class="d1-wrap" id="d1HomeBar">' +
+      '<div class="d1-box">' +
+      '<div class="d1-head"><span class="d1-title">Before you spend</span><span class="d1-meta">1-tap checks · $0 homeowner fee</span></div>' +
+      '<div class="d1-qgrid">' +
+        '<button type="button" class="d1-qbtn" data-act="open-p2-compare"><strong>Quote Check</strong><span>Check Tampa Bay fair price range</span></button>' +
+        '<button type="button" class="d1-qbtn" data-act="open-p1-warranty"><strong>Warranty Check</strong><span>See if labor or parts are covered</span></button>' +
+        '<button type="button" class="d1-qbtn" data-act="d1-repair-replace"><strong>Repair vs. Replace</strong><span>Compare remaining life &amp; cost</span></button>' +
+      '</div>' +
+      '<div class="d1-head" style="border-top:0"><span class="d1-title">Zero-Effort Auto-Fill</span><span class="d1-meta">Builds your Home Record automatically</span></div>' +
+      '<div class="d1-af-row">' +
+        '<div class="d1-af-cell">' +
+          '<span class="d1-af-k">1-Tap Inspection PDF Drop</span>' +
+          '<span class="d1-af-v">' + (d.inspectionParsed ? '4 systems extracted &amp; filed' : 'Drop 4-point or home inspection PDF') + '</span>' +
+          '<span class="d1-af-sub">' + (d.inspectionParsed ? 'Roof (2021), Carrier HVAC (2022), Rheem Water Heater (2023), 200A Panel saved.' : 'Extracts roof age, HVAC model, water heater, and electrical panel in seconds.') + '</span>' +
+          '<div class="d1-af-actions">' +
+            '<button type="button" class="d1-btn d1-btn-navy" data-act="d1-inspect-drop">' + (d.inspectionParsed ? 'Re-parse PDF' : 'Drop Inspection PDF') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="d1-af-cell">' +
+          '<span class="d1-af-k">Per-Home Forwarding Address</span>' +
+          '<span class="d1-af-v">4821bayshore@home.truss.homes</span>' +
+          '<span class="d1-af-sub">' + d.inboxReceipts + ' receipts auto-filed to Home Record &amp; Schedule E. Forward any invoice or warranty email.</span>' +
+          '<div class="d1-af-actions">' +
+            '<button type="button" class="d1-btn d1-btn-navy" data-act="d1-copy-inbox">Copy Address</button>' +
+            '<button type="button" class="d1-btn" data-act="d1-sim-receipt">Test Auto-File ($185)</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '</div></div>';
+  }
+
+  function renderD1ScheduleECard() {
+    var d = d1Ensure();
+    var rows = d1GetSchedRows();
+    var total = rows.reduce(function (s, r) { return s + r.amt; }, 0);
+    var trs = rows.map(function (r) {
+      return '<tr><td><strong>' + esc(r.line) + '</strong><br><span style="font-size:11.5px;color:#5A6876">' + esc(r.cat) + '</span></td>' +
+        '<td style="font-size:12px;color:#5A6876">' + esc(r.src) + '</td>' +
+        '<td class="num">$' + r.amt.toLocaleString() + '</td></tr>';
+    }).join("");
+    return '<div class="d1-box" id="d1SchedECard">' +
+      '<div class="d1-head"><span class="d1-title">IRS Schedule E Tax Ledger</span><span class="d1-meta">Auto-populated · 1-tap CPA export</span></div>' +
+      '<div class="d1-filters">' +
+        '<select class="d1-sel" id="d1SchedProp" aria-label="Property">' +
+          '<option value="all"' + (d.schedProp === "all" ? " selected" : "") + '>All Properties (3)</option>' +
+          '<option value="bayshore"' + (d.schedProp === "bayshore" ? " selected" : "") + '>4821 Bayshore Blvd</option>' +
+          '<option value="howard"' + (d.schedProp === "howard" ? " selected" : "") + '>410 S Howard · A&amp;B</option>' +
+          '<option value="jetton"' + (d.schedProp === "jetton" ? " selected" : "") + '>1822 W Jetton Ave</option>' +
+        '</select>' +
+        '<select class="d1-sel" id="d1SchedYear" aria-label="Tax Year">' +
+          '<option value="2026"' + (d.schedYear === "2026" ? " selected" : "") + '>Tax Year 2026</option>' +
+          '<option value="2025"' + (d.schedYear === "2025" ? " selected" : "") + '>Tax Year 2025</option>' +
+        '</select>' +
+        '<div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">' +
+          '<button type="button" class="d1-btn d1-btn-navy" data-act="d1-export-sched-csv">Export CSV</button>' +
+          '<button type="button" class="d1-btn" data-act="d1-export-sched-pdf">Export PDF Summary</button>' +
+        '</div>' +
+      '</div>' +
+      '<table class="d1-table"><thead><tr><th>IRS Line &amp; Category</th><th>Verified Home Record Source</th><th class="num">Amount</th></tr></thead>' +
+      '<tbody>' + trs + '<tr class="tot"><td colspan="2">Total Deductible Expenses (' + esc(d.schedYear) + ')</td><td class="num">$' + total.toLocaleString() + '</td></tr></tbody></table>' +
+      '</div>';
+  }
+
+  function renderD1OfflineBar() {
+    var d = d1Ensure();
+    if (d.offline) {
+      return '<div class="d1-sync-bar offline" id="d1OfflineBar">' +
+        '<div><span class="d1-dot"></span><strong>Offline Mode</strong> · ' + d.queuedPhotos + ' photos queued for sync · Local job cache active</div>' +
+        '<div style="display:flex;gap:6px">' +
+          '<button type="button" class="d1-btn" data-act="d1-queue-photo">+ Queue photo</button>' +
+          '<button type="button" class="d1-btn d1-btn-navy" data-act="d1-toggle-offline">Reconnect &amp; Sync</button>' +
+        '</div></div>';
+    }
+    return '<div class="d1-sync-bar" id="d1OfflineBar">' +
+      '<div><span class="d1-dot"></span><strong>Online · Synced</strong> · Persistent Face ID session active</div>' +
+      '<div style="display:flex;gap:6px">' +
+        '<button type="button" class="d1-btn" data-act="d1-toggle-offline">Test Offline Mode</button>' +
+      '</div></div>';
   }
 
   function ensureParityState() {
@@ -3157,6 +3426,8 @@ a.btn { text-decoration: none; }
   }
 
   function renderProBusinessExtras() {
+    var d1b = d1Ensure();
+    var fieldBody = '<div class="card card-pad">' + kv("Field session", "Face ID / Touch ID persistent login") + kv("Dead-zone cache", "Job cards &amp; photos queued offline") + kv("Sync status", d1b.offline ? ("Offline · " + d1b.queuedPhotos + " photos queued") : "Online · All records synced") + '</div><button class="btn btn-outline btn-full" data-act="d1-toggle-offline">' + (d1b.offline ? "Reconnect &amp; Sync Now" : "Simulate Offline Field Mode") + '</button>';
     ensureParityState();
     var payoutBody = '<div class="card card-pad">' +
       kv("Released this week", "$1,412.00") +
@@ -3191,6 +3462,7 @@ a.btn { text-decoration: none; }
       '<div class="row"><div class="row-main"><span class="row-title">Storm-season priority spot</span><span class="row-sub">First-call Tampa hurricane response</span></div><span class="pill">Enrolled</span></div>' +
       '</div>';
     return '<div class="section"><div class="psec-list">' +
+      propSection("pro-field", "Offline-first field mode &amp; biometric login", "Never logs out in basements or attics", fieldBody) +
       propSection("pro-payouts", "Payouts & fast pay", "$1,412 released · instant or free 2-day", payoutBody) +
       propSection("pro-fees", "7-tier flat fee card", "$0 lead fees · pay only on completed jobs", feeBody) +
       rtProSection() +
@@ -3215,16 +3487,17 @@ a.btn { text-decoration: none; }
       propSection("pm-stmts", "Owner statements", "Monthly packets with verified receipts", stmtBody) +
       propSection("pm-vend", "Vendor compliance", "1 COI expiring this week", vendBody) +
       propSection("pm-imp", "Import & team limits", "AppFolio sync · $2/door pilot", impBody) +
-      '</div></div>';
+      '</div></div><div class="section" style="margin-top:14px">' + renderD1ScheduleECard() + '</div>';
   }
 
   function renderLandlordExtras() {
+    var schedBlock = '<div class="section" style="margin-bottom:14px">' + renderD1ScheduleECard() + '</div>';
     var ledgerBody = '<div class="card">' +
       '<div class="row"><div class="row-main"><span class="row-title">410 S Howard · Units A & B</span><span class="row-sub">$4,200/mo · Paid Dec 1</span></div><span class="pill pill-dark">Paid</span></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">1822 W Jetton Ave</span><span class="row-sub">$3,100/mo · Paid Dec 1</span></div><span class="pill pill-dark">Paid</span></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">905 S Dakota Ave</span><span class="row-sub">$2,650/mo · Auto-draft Dec 1</span></div><span class="pill pill-dark">Paid</span></div>' +
       '</div><button class="btn btn-outline btn-full" data-act="export-landlord-csv">Download monthly report (CSV)</button>';
-    return '<div class="section"><div class="psec-list">' +
+    return schedBlock + '<div class="section"><div class="psec-list">' +
       propSection("lord-ledger", "Rent ledger & monthly CSV", "$9,950 collected · 100% on time", ledgerBody) +
       '</div></div>';
   }
@@ -3952,6 +4225,12 @@ a.btn { text-decoration: none; }
     var verifiedCount = tl.length;
     return '<div class="page">' +
       '<div class="photo-banner" style="' + photoBg(getHomePhoto()) + '"><button class="pb-add-btn" type="button" data-act="open-instant-reveal">+ Add home</button><button class="pb-photo-btn" data-act="open-home-photo">Update photo</button><h1 class="pb-title">4821 Bayshore Blvd</h1><p class="pb-sub">Tampa, FL 33629 · Verified Home Record</p></div>' +
+      '<div class="d1-box" style="margin:12px 0 14px">' +
+      '<div class="d1-head"><span class="d1-title">Home Record Quick Tools</span><span class="d1-meta">1-tap access</span></div>' +
+      '<div class="d1-af-row">' +
+        '<div class="d1-af-cell"><span class="d1-af-k">Home Inbox</span><span class="d1-af-v">4821bayshore@home.truss.homes</span><div class="d1-af-actions"><button type="button" class="d1-btn d1-btn-navy" data-act="d1-copy-inbox">Copy</button><button type="button" class="d1-btn" data-act="d1-inspect-drop">Drop Inspection PDF</button></div></div>' +
+        '<div class="d1-af-cell"><span class="d1-af-k">Tax &amp; Rental Ledger</span><span class="d1-af-v">IRS Schedule E Ready</span><div class="d1-af-actions"><button type="button" class="d1-btn d1-btn-navy" data-act="d1-open-sched-e">Open Schedule E</button><button type="button" class="d1-btn" data-act="d1-export-sched-csv">Export CSV</button></div></div>' +
+      '</div></div>' +
       '<div class="hr-action-bar three">' +
         '<button class="hr-action-btn primary" type="button" data-act="open-perms">Share &amp; Access</button>' +
         '<button class="hr-action-btn secondary" type="button" data-act="open-reports">Reports &amp; Export</button>' +
@@ -4711,11 +4990,33 @@ a.btn { text-decoration: none; }
   }
 
   function renderProJobs() {
+    var d = d1Ensure();
     var rows = state.proJobs.map(function (j) {
+      var fee = Number(j.flatFee || 0);
+      var net = (Number(j.pay) - fee);
+      var instFee = (net * 0.01);
       var right = j.status === "Done" ? '<span class="pill">Done</span>' : '<button class="btn btn-black btn-sm" data-act="complete-pro-job" data-id="' + j.id + '">Complete</button>';
-      return '<div class="row"><button class="row-main" style="background:none;border:0;text-align:left;padding:0;cursor:pointer" data-act="open-pro-job" data-id="' + j.id + '"><span class="row-title">' + esc(j.time) + ' · ' + esc(j.title) + '</span><span class="row-sub">' + esc(j.customer) + ' (' + esc(j.zip) + ') · $' + j.pay + ' · Tap for route & photos</span></button><div class="row-right">' + right + '</div></div>';
+      var pinHtml = j.smartLockPin
+        ? (j.status === "Done"
+            ? '<span class="d1-meta">Smart-Lock PIN expired on completion</span>'
+            : '<span>Smart-Lock PIN <span class="d1-pin">' + esc(j.smartLockPin) + '</span> · ' + esc(j.lockWindow || "4-hr window") + ' · Auto-expires on completion</span><button type="button" class="d1-btn" data-act="d1-copy-pin" data-pin="' + esc(j.smartLockPin) + '">Copy PIN</button>')
+        : '<span>Smart-Lock PIN <span class="d1-pin">319044</span> · Auto-expires on completion</span>';
+      return '<div class="row" style="flex-direction:column;align-items:stretch;gap:8px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+          '<button class="row-main" style="background:none;border:0;text-align:left;padding:0;cursor:pointer" data-act="open-pro-job" data-id="' + j.id + '">' +
+            '<span class="row-title">' + esc(j.time) + ' · ' + esc(j.title) + '</span>' +
+            '<span class="row-sub">' + esc(j.customer) + ' (' + esc(j.zip) + ') · $' + j.pay + ' job · $' + fee.toFixed(2) + ' Truss fee · $' + net.toFixed(2) + ' before processing</span>' +
+          '</button>' +
+          '<div class="row-right">' + right + '</div>' +
+        '</div>' +
+        '<div class="d1-ab-strip">' +
+          '<div class="d1-ab-line"><span><strong>Payout:</strong> ' + (d.instantPayout ? 'Instant via Factoring (1% · $' + instFee.toFixed(2) + ')' : 'Standard 2-day ($0)') + '</span><button type="button" class="d1-btn" data-act="d1-toggle-instant">' + (d.instantPayout ? 'Switch to 2-day ($0)' : 'Enable Instant Payout') + '</button></div>' +
+          '<div class="d1-ab-line"><span><strong>Workmanship Backing:</strong> Automatic 90-day backing tied to unaltered photo proof filed to Home Record</span></div>' +
+          '<div class="d1-ab-line">' + pinHtml + '</div>' +
+        '</div>' +
+      '</div>';
     }).join("");
-    return '<div class="page"><div class="page-head"><span class="page-kicker">Reyes Air</span><h1 class="page-h1">Tuesday Jobs.</h1></div><div class="card">' + rows + '</div></div>';
+    return renderD1OfflineBar() + '<div class="page"><div class="page-head"><span class="page-kicker">Reyes Air · Pro &amp; Build</span><h1 class="page-h1">Tuesday Jobs.</h1></div><div class="card">' + rows + '</div></div>';
   }
 
   function renderProReady() {
@@ -4968,7 +5269,19 @@ a.btn { text-decoration: none; }
     var title = "", body = "";
     var slots = ["Thu 9-11 AM", "Fri 1-3 PM", "Sat 9-11 AM"];
 
-    if (activeSheet.type === "psys" && String(activeSheet.id).indexOf("appl-") === 0) {
+    if (activeSheet.type === "d1-sched-e") {
+      title = "IRS Schedule E Tax Ledger";
+      body = renderD1ScheduleECard();
+    } else if (activeSheet.type === "d1-repair-replace") {
+      title = "Before You Spend · Repair vs. Replace";
+      body = '<div class="d1-box">' +
+        '<div class="d1-head"><span class="d1-title">Carrier 3.5-Ton AC (2022)</span><span class="d1-meta">4 years old · 11 yrs expected life left</span></div>' +
+        '<table class="d1-table"><thead><tr><th>Option</th><th>Tampa Bay Fair Range</th><th class="num">Recommendation</th></tr></thead><tbody>' +
+        '<tr><td><strong>Repair Capacitor &amp; Drain</strong><br><span style="font-size:11.5px;color:#5A6876">Card C1 pro fee: $7 · $0 homeowner fee</span></td><td>$280 - $420</td><td class="num">Repair now</td></tr>' +
+        '<tr><td><strong>Full System Replacement</strong><br><span style="font-size:11.5px;color:#5A6876">Optional Paid PM available on $5K+ jobs</span></td><td>$7,200 - $9,400</td><td class="num">Wait 8+ yrs</td></tr>' +
+        '</tbody></table></div>' +
+        '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="open-p2-compare">Compare an outside quote</button>';
+    } else if (activeSheet.type === "psys" && String(activeSheet.id).indexOf("appl-") === 0) {
       var qad = renderQxSheet({ type: "qx-appl", id: activeSheet.id });
       if (!qad) return "";
       title = qad.title; body = qad.body;
@@ -5044,7 +5357,18 @@ a.btn { text-decoration: none; }
       body = '<div class="row-sub">' + esc(item.pro) + ' · ' + esc(item.price) + ' fixed price</div>' +
         '<div class="sec-label"><span>Pick a time window</span></div><div class="slot-grid">' +
         slots.map(function (s) { return '<button class="slot-btn ' + (sel === s ? "on" : "") + '" data-act="pick-slot" data-slot="' + esc(s) + '">' + esc(s) + '</button>'; }).join("") +
-        '</div><button class="btn btn-black btn-full" data-act="confirm-approve" data-id="' + item.id + '" data-slot="' + esc(sel) + '">Confirm booking</button>';
+        '</div>' +
+        '<div class="d1-box" style="margin:10px 0">' +
+          '<div class="d1-head"><span class="d1-title">Included Homeowner Protection</span><span class="d1-meta">$0 platform fee</span></div>' +
+          '<div style="padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#263849">' +
+            '<div><strong>Automatic Workmanship Backing:</strong> 90-day labor backing tied to unaltered photo proof filed straight to your Home Record.</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid rgba(38,56,73,0.12)">' +
+              '<span><strong>Time-Boxed Smart-Lock PIN:</strong> <span class="d1-pin">482916</span> (4-hr window, auto-expires)</span>' +
+              '<button type="button" class="d1-btn" data-act="d1-toggle-lock">' + (d1Ensure().lockEnabled ? 'Enabled' : 'Disabled') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<button class="btn btn-black btn-full" data-act="confirm-approve" data-id="' + item.id + '" data-slot="' + esc(sel) + '">Confirm booking</button>';
     } else if (activeSheet.type === "notnow") {
       var nItem = state.homeQueue.find(function (i) { return i.id === activeSheet.id; });
       if (!nItem) return "";
@@ -5159,6 +5483,10 @@ a.btn { text-decoration: none; }
     bindKurl91Inputs();
     bindQxInputs();
     bindTuInputs();
+    var sp = document.getElementById("d1SchedProp");
+    if (sp) sp.onchange = function () { d1Ensure().schedProp = sp.value; saveState(); render(); };
+    var sy = document.getElementById("d1SchedYear");
+    if (sy) sy.onchange = function () { d1Ensure().schedYear = sy.value; saveState(); render(); };
     var exitBtn = document.getElementById("exitBtn");
     if (exitBtn) {
       // Exit returns to the investor site. It never clears storage, cookies or the saved sign-in.
@@ -8522,8 +8850,9 @@ function renderDiyHomeStrip() {
       '</div></div>';
   }).join("");
 
-  return '<div class="section" style="padding:14px 16px 0">' +
-    '<div class="sec-label"><span>Before you spend</span><span>HVAC & Plumbing pilot</span></div>' +
+  return renderD1BeforeYouSpendAndAutoFill() +
+    '<div class="section" style="padding:14px 16px 0">' +
+    '<div class="sec-label"><span>Before you spend · Deep Checks</span><span>HVAC &amp; Plumbing pilot</span></div>' +
     '<div class="card card-pad" style="gap:10px;border:1px solid #263849">' +
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px;color:#18222C">Before you spend $8,400 replacing your AC</strong><span class="pill pill-dark">Before you spend</span></div>' +
     '<span class="row-sub">4-question check: Do I need to pay? Reasonable price? Anything missing? What next? Works even with an incomplete Home Record.</span>' +
@@ -9496,6 +9825,81 @@ document.addEventListener("click", function (e) {
     if (act === "tvb-estimate") { e.stopPropagation(); showToast("Estimate request sent to " + TVB.name); return; }
     if (act === "tvb-log") { e.stopPropagation(); showToast("Home Record job log started"); return; }
   }, true);
+
+  
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.dataset.act;
+    if (act === "d1-open-sched-e") { e.stopPropagation(); activeSheet = { type: "d1-sched-e" }; render(); return; }
+    if (act === "d1-repair-replace") { e.stopPropagation(); activeSheet = { type: "d1-repair-replace" }; render(); return; }
+    if (act === "d1-export-sched-csv") { e.stopPropagation(); d1ExportScheduleECsv(); return; }
+    if (act === "d1-export-sched-pdf") { e.stopPropagation(); d1ExportScheduleEPdf(); return; }
+    if (act === "d1-inspect-drop") {
+      e.stopPropagation();
+      var d = d1Ensure(); d.inspectionParsed = true; saveState(); render();
+      showToast("Inspection PDF parsed · 4 systems filed to Home Record");
+      return;
+    }
+    if (act === "d1-copy-inbox") {
+      e.stopPropagation();
+      var addr = "4821bayshore@home.truss.homes";
+      var done = function () { showToast("Copied " + addr); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, done); else done();
+      return;
+    }
+    if (act === "d1-sim-receipt") {
+      e.stopPropagation();
+      var d2 = d1Ensure(); d2.inboxReceipts += 1; d2.extraRepairAmt += 185; saveState(); render();
+      showToast("Forwarded receipt ($185) filed to Home Record & Schedule E");
+      return;
+    }
+    if (act === "d1-toggle-offline") {
+      e.stopPropagation();
+      var d3 = d1Ensure(); d3.offline = !d3.offline;
+      if (!d3.offline) { var synced = d3.queuedPhotos; d3.queuedPhotos = 0; saveState(); render(); showToast("Back online · " + synced + " queued photos synced to Home Records"); }
+      else { if (d3.queuedPhotos === 0) d3.queuedPhotos = 2; saveState(); render(); showToast("Offline Mode active · Job cards & photos cached locally"); }
+      return;
+    }
+    if (act === "d1-queue-photo") {
+      e.stopPropagation();
+      var d4 = d1Ensure(); d4.queuedPhotos += 1; saveState(); render();
+      showToast("Photo queued offline (" + d4.queuedPhotos + " pending sync)");
+      return;
+    }
+    if (act === "d1-toggle-instant") {
+      e.stopPropagation();
+      var d5 = d1Ensure(); d5.instantPayout = !d5.instantPayout; state.prefs.proInstantPay = d5.instantPayout; saveState(); render();
+      showToast(d5.instantPayout ? "Instant Payout via Factoring enabled (1%)" : "Standard 2-day payout ($0) selected");
+      return;
+    }
+    if (act === "d1-toggle-lock") { e.stopPropagation(); var d6 = d1Ensure(); d6.lockEnabled = !d6.lockEnabled; saveState(); render(); return; }
+    if (act === "d1-copy-pin") {
+      e.stopPropagation();
+      var pin = el.dataset.pin || "482916";
+      var okp = function () { showToast("Smart-Lock PIN " + pin + " copied (auto-expires on completion)"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pin).then(okp, okp); else okp();
+      return;
+    }
+  }, true);
+
+  setTimeout(function () {
+    var head = document.querySelector(".talk-head");
+    if (head && !document.getElementById("d1TalkBar")) {
+      var bar = document.createElement("div");
+      bar.id = "d1TalkBar";
+      bar.className = "d1-talk-bar";
+      bar.innerHTML = '<button type="button" data-act="open-p2-compare">Quote Check</button><button type="button" data-act="open-p1-warranty">Warranty Check</button><button type="button" data-act="d1-repair-replace">Repair vs. Replace</button>';
+      head.insertAdjacentElement("afterend", bar);
+    }
+  }, 50);
+
+  window.TrussDay1 = {
+    openScheduleE: function () { activeSheet = { type: "d1-sched-e" }; render(); },
+    openProJobsOffline: function () { state.role = "PRO"; state.tab = 1; d1Ensure().offline = true; d1Ensure().queuedPhotos = 2; activeSheet = null; saveState(); render(); },
+    openHomeToday: function () { state.role = "HOME"; state.tab = 0; activeSheet = null; saveState(); render(); },
+    openLandlordPortfolio: function () { state.role = "LORD"; state.tab = 1; activeSheet = null; saveState(); render(); }
+  };
 
   window.TrussD2 = { open: d2OpenTool, top6: d2Top6, state: function () { return { tool: d2Tool, from: d2From, all: d2All }; } };
   render();
