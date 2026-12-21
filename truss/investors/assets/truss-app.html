@@ -1646,6 +1646,193 @@ a.btn { text-decoration: none; }
 }
 </style>
 
+<style id="gr-calc-css">
+.gr{font-family:'Public Sans',system-ui,-apple-system,sans-serif;color:#263849;background:#F8F7F3;border:1px solid rgba(38,56,73,0.18);border-radius:6px;overflow:hidden}
+.gr *{font-family:'Public Sans',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.gr-facts{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(38,56,73,0.14)}
+.gr-facts-1{font-size:13.5px;font-weight:600;color:#18222C}
+.gr-facts-2{font-size:12.5px;color:#5A6876;margin-top:2px}
+.gr-link{appearance:none;background:none;border:0;padding:2px 0;font-size:13px;font-weight:600;color:#263849;text-decoration:underline;cursor:pointer;min-height:32px}
+.gr-edit{padding:10px 14px 12px;border-bottom:1px solid rgba(38,56,73,0.14);background:#FFFFFF}
+.gr-edit-k{font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#5A6876;margin:6px 0 6px}
+.gr-opts{display:flex;flex-wrap:wrap;gap:6px}
+.gr-opt{appearance:none;font-size:12.5px;font-weight:600;padding:8px 12px;min-height:40px;border-radius:5px;border:1px solid rgba(38,56,73,0.28);background:#FFFFFF;color:#263849;cursor:pointer}
+.gr-opt.on{background:#263849;color:#F8F7F3;border-color:#263849}
+.gr-label{font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#5A6876;padding:12px 14px 8px}
+.gr-projects{display:grid;grid-template-columns:1fr;border-top:1px solid rgba(38,56,73,0.14);border-bottom:1px solid rgba(38,56,73,0.14)}
+.gr-proj{appearance:none;background:#FFFFFF;border:0;border-bottom:1px solid rgba(38,56,73,0.12);min-height:52px;padding:0 14px;text-align:left;font-size:14.5px;font-weight:600;color:#263849;cursor:pointer}
+.gr-proj:last-child{border-bottom:0}
+.gr-proj.on{background:#263849;color:#F8F7F3}
+@media (min-width:720px){.gr-projects{grid-template-columns:repeat(5,1fr)}.gr-proj{border-bottom:0;border-right:1px solid rgba(38,56,73,0.12);text-align:center;padding:0 8px}.gr-proj:last-child{border-right:0}}
+.gr-answer{padding:16px 14px 14px;border-bottom:1px solid rgba(38,56,73,0.14)}
+.gr-answer-k{font-size:13px;color:#5A6876}
+.gr-big{font-size:40px;line-height:1.05;font-weight:700;letter-spacing:-0.02em;color:#18222C;margin:6px 0 6px}
+.gr-answer-s{font-size:14px;color:#263849;line-height:1.4}
+.gr-sum{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid rgba(38,56,73,0.18)}
+.gr-sum>div{padding:10px 14px;border-right:1px solid rgba(38,56,73,0.12);border-bottom:1px solid rgba(38,56,73,0.12);display:flex;flex-direction:column;gap:2px;min-width:0}
+.gr-sum>div:nth-child(2n){border-right:0}
+.gr-sum>div:nth-child(n+3){border-bottom:0}
+.gr-sum span{font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#5A6876}
+.gr-sum strong{font-size:14.5px;color:#18222C}
+@media (min-width:720px){.gr-sum{grid-template-columns:repeat(4,1fr)}.gr-sum>div{border-bottom:0}.gr-sum>div:nth-child(2n){border-right:1px solid rgba(38,56,73,0.12)}.gr-sum>div:last-child{border-right:0}}
+.gr-sec-h{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#263849;padding:12px 14px 8px;background:#F8F7F3;border-bottom:1px solid rgba(38,56,73,0.12)}
+.gr-row{padding:12px 14px;background:#FFFFFF;border-bottom:1px solid rgba(38,56,73,0.12)}
+.gr-row-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.gr-name{font-size:14.5px;font-weight:700;color:#18222C}
+.gr-amt{font-size:14.5px;font-weight:700;color:#18222C;text-align:right;white-space:nowrap}
+.gr-what{font-size:13px;color:#263849;margin-top:3px;line-height:1.4}
+.gr-rule{font-size:12.5px;color:#5A6876;margin-top:3px;line-height:1.4}
+.gr-status{font-size:12.5px;font-weight:600;color:#263849;margin-top:6px}
+.gr-status a{color:#263849}
+.gr-actions{display:flex;flex-direction:column;gap:8px;padding:14px;border-top:1px solid rgba(38,56,73,0.18)}
+.gr-fine{font-size:12px;color:#5A6876;line-height:1.45;margin:0;padding:0 14px 14px}
+.gr-entry{appearance:none;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:0 14px;background:#FFFFFF;border:0;border-bottom:1px solid rgba(38,56,73,0.12);font-family:'Public Sans',system-ui,-apple-system,sans-serif;font-size:13.5px;font-weight:700;color:#18222C;cursor:pointer;text-align:left}
+.gr-entry span:last-child{color:#5A6876;font-weight:600}
+</style>
+
+<style id="v2-chat-native-css">
+#v2VerBar{position:fixed;top:0;left:0;right:0;height:40px;background:#263849;color:#F8F7F3;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:99999;font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-bottom:1px solid rgba(255,255,255,.12)}
+#v2VerBar .v2-brand{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F8F7F3;white-space:nowrap}
+#v2VerBar .v2-seg{display:inline-flex;background:rgba(255,255,255,.12);padding:3px;border-radius:999px;gap:2px}
+#v2VerBar .v2-seg button{border:0;background:transparent;color:#DCE3EA;font-family:"Public Sans",sans-serif;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;line-height:1.1;white-space:nowrap}
+#v2VerBar .v2-seg button[aria-pressed="true"]{background:#F8F7F3;color:#263849}
+body.v2-on #app{display:none!important}
+body:not(.v2-on) #app{padding-top:40px}
+body:not(.v2-on) #v2App{display:none!important}
+#v2App{position:fixed;inset:40px 0 0 0;background:#F8F7F3;color:#263849;font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden;display:flex;justify-content:center}
+.v2-shell{width:100%;max-width:440px;height:100%;background:#F8F7F3;position:relative;display:flex;flex-direction:column;overflow:hidden;border-left:1px solid #E2DED6;border-right:1px solid #E2DED6}
+@media(max-width:460px){.v2-shell{max-width:100%;border:0}}
+.v2-topbar{height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#F8F7F3}
+.v2-top-r{display:inline-flex;align-items:center;gap:4px}
+.v2-icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid #E2DED6;background:#FFFFFF;color:#263849;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;position:relative}
+.v2-icon-btn.ghost{border-color:transparent;background:transparent}
+.v2-icon-btn.ghost:hover{background:#EFECE5}
+.v2-unread-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:999px;background:#263849;border:1.5px solid #F8F7F3}
+.v2-addr-btn{border:0;background:transparent;color:#263849;font-family:"Public Sans",sans-serif;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:6px 10px;border-radius:999px}
+.v2-addr-btn:hover{background:#EFECE5}
+.v2-scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:108px}
+.v2-scroll.v2-chat-scroll{padding-bottom:164px}
+.v2-chat-home{min-height:calc(100% - 16px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px 24px 40px;text-align:center}
+.v2-chat-prompt{font-size:28px;font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#263849;max-width:290px}
+.v2-chat-sub{margin-top:10px;font-size:14px;color:#5B6570}
+.v2-chat-thread{padding:8px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.v2-msg-user{align-self:flex-end;max-width:86%;background:#EFECE5;color:#263849;padding:11px 15px;border-radius:18px 18px 4px 18px;font-size:14.5px;line-height:1.4;font-weight:500}
+.v2-outcome{background:#FFFFFF;border:1px solid #E2DED6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.v2-outcome-kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B6570}
+.v2-outcome-hero{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.18;color:#263849}
+.v2-outcome-rows{display:flex;flex-direction:column;border-top:1px solid #E2DED6}
+.v2-outcome-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid #E2DED6}
+.v2-outcome-row:last-child{border-bottom:0;padding-bottom:2px}
+.v2-or-k{font-size:13px;font-weight:600;color:#263849}
+.v2-or-d{font-size:12px;color:#5B6570;margin-top:2px;line-height:1.35}
+.v2-or-v{font-size:14px;font-weight:700;color:#263849;white-space:nowrap}
+.v2-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v2-btn{height:44px;border-radius:10px;font-family:"Public Sans",sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;white-space:nowrap;border:1px solid transparent}
+.v2-btn-pri{background:#263849;color:#F8F7F3;border-color:#263849}
+.v2-btn-sec{background:#FFFFFF;color:#263849;border-color:#D5CFC4}
+.v2-composer-dock{position:absolute;left:0;right:0;bottom:78px;padding:14px 14px 0;display:flex;flex-direction:column;gap:8px;pointer-events:none;background:linear-gradient(180deg,rgba(248,247,243,0) 0%,rgba(248,247,243,.92) 32%,#F8F7F3 100%)}
+.v2-composer-dock>*{pointer-events:auto}
+.v2-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.v2-today-line{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:#FFFFFF;border:1px solid #E2DED6;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;color:#263849;text-align:left;cursor:pointer;min-height:44px;font-family:"Public Sans",sans-serif}
+.v2-today-line:hover{background:#EFECE5}
+.v2-today-dot{width:7px;height:7px;border-radius:50%;background:#263849;flex:0 0 auto}
+.v2-today-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2-today-arr{font-size:14px;font-weight:700;color:#263849;flex:0 0 auto}
+.v2-prop-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #E2DED6;border-bottom:1px solid #E2DED6;margin:0 20px 8px}
+.v2-prop-cell{padding:12px 10px 12px 0;border-bottom:1px solid #E2DED6}
+.v2-prop-cell:nth-child(even){padding:12px 0 12px 12px;border-left:1px solid #E2DED6}
+.v2-prop-cell:nth-last-child(-n+2){border-bottom:0}
+.v2-prop-k{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5B6570}
+.v2-prop-v{font-size:16px;font-weight:700;color:#11171D;margin-top:2px}
+.v2-prop-s{font-size:11px;color:#5B6570;margin-top:1px}
+.v2-chips::-webkit-scrollbar{display:none}
+.v2-chip{flex:0 0 auto;border:1px solid #E2DED6;background:#FFFFFF;color:#263849;border-radius:999px;padding:7px 12px;font-family:"Public Sans",sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.v2-composer{display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E2DED6;border-radius:999px;padding:6px 6px 6px 10px;box-shadow:0 4px 16px rgba(38,56,73,.06)}
+.v2-composer input{flex:1 1 auto;min-width:0;border:0;background:transparent;font-family:"Public Sans",sans-serif;font-size:14.5px;color:#263849;outline:none}
+.v2-composer input::placeholder{color:#5B6570}
+.v2-voice-btn{width:36px;height:36px;border-radius:999px;border:0;background:#263849;color:#F8F7F3;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 36px}
+.v2-page-head{padding:8px 20px 14px}
+.v2-page-title{font-size:28px;font-weight:700;letter-spacing:-.02em;color:#263849;line-height:1.15}
+.v2-page-meta{margin-top:4px;font-size:14px;color:#5B6570;font-weight:500}
+.v2-list{padding:0 20px}
+.v2-row{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #E2DED6;cursor:pointer;background:transparent;width:100%;border-left:0;border-right:0;border-top:0;text-align:left;font-family:"Public Sans",sans-serif}
+.v2-row:first-child{border-top:1px solid #E2DED6}
+.v2-row-ic{width:28px;height:28px;color:#263849;display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px}
+.v2-row-body{flex:1 1 auto;min-width:0}
+.v2-row-t{font-size:15.5px;font-weight:600;color:#263849}
+.v2-row-s{font-size:13px;color:#5B6570;margin-top:2px;line-height:1.35}
+.v2-row-end{font-size:13px;font-weight:700;color:#263849;white-space:nowrap}
+.v2-subseg{display:inline-flex;background:#EFECE5;border:1px solid #E2DED6;border-radius:999px;padding:3px;margin:0 20px 14px}
+.v2-subseg button{border:0;background:transparent;color:#5B6570;font-family:"Public Sans",sans-serif;font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer}
+.v2-subseg button[aria-pressed="true"]{background:#263849;color:#F8F7F3}
+.v2-sec-label{padding:16px 20px 6px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5B6570}
+.v2-idea-stack{display:flex;flex-direction:column;gap:14px;padding:14px 16px 0}
+.v2-idea-card{position:relative;height:268px;border-radius:14px;overflow:hidden;background-color:#263849;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.v2-idea-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,22,28,.24) 0%,rgba(16,22,28,.08) 38%,rgba(16,22,28,.60) 68%,rgba(16,22,28,.90) 100%);z-index:1}
+.v2-idea-card>*{position:relative;z-index:2}
+.v2-tools-top{padding:4px 16px 0}
+.v2-count-row{display:flex;align-items:flex-end;justify-content:space-between;padding:2px 4px 14px}
+.v2-big-num{font-size:48px;font-weight:700;line-height:.95;letter-spacing:-.03em;color:#263849}
+.v2-big-sub{font-size:15px;color:#5B6570;margin-top:6px;font-weight:500}
+.v2-active-pill{display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #E2DED6;border-radius:999px;padding:5px 11px 5px 7px;font-size:13px;font-weight:700;color:#263849}
+.v2-mini-dots{display:inline-flex;gap:3px;align-items:center}
+.v2-mini-dot{width:18px;height:18px;border-radius:5px;background:#EFECE5;border:1px solid #E2DED6;color:#263849;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.v2-mini-dot.navy{background:#263849;color:#F8F7F3;border-color:#263849}
+.v2-conn-rows{display:flex;flex-direction:column;gap:8px;margin:0 -16px;padding:0 0 14px;overflow:hidden}
+.v2-conn-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+.v2-conn-row::-webkit-scrollbar{display:none}
+.v2-conn-row.r2{padding-left:34px}
+.v2-conn-row.r3{padding-left:8px}
+.v2-conn-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E2DED6;border-radius:999px;padding:7px 13px 7px 8px;font-size:13px;font-weight:600;color:#263849;white-space:nowrap}
+.v2-conn-ic{width:22px;height:22px;border-radius:6px;background:#EFECE5;color:#263849;font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.02em}
+.v2-conn-ic.navy{background:#263849;color:#F8F7F3}
+.v2-filter-bar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0 14px;border-bottom:1px solid #E2DED6}
+.v2-filter-bar::-webkit-scrollbar{display:none}
+.v2-filt{flex:0 0 auto;border:0;background:transparent;color:#5B6570;font-family:"Public Sans",sans-serif;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.v2-filt[aria-pressed="true"]{background:#263849;color:#F8F7F3}
+.v2-role-sec{padding:18px 0 8px}
+.v2-role-hd{display:flex;align-items:center;justify-content:space-between;padding:0 16px 10px}
+.v2-role-hd-l{display:flex;align-items:center;gap:8px}
+.v2-role-name{font-size:17px;font-weight:700;color:#263849;letter-spacing:-.01em}
+.v2-role-tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#EFECE5;color:#263849;border:1px solid #E2DED6}
+.v2-role-tag.unlocked{background:#263849;color:#F8F7F3;border-color:#263849}
+.v2-role-act{border:0;background:transparent;color:#263849;font-family:"Public Sans",sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.v2-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 16px}
+.v2-carousel::-webkit-scrollbar{display:none}
+.v2-tcard{position:relative;flex:0 0 84%;height:340px;border-radius:14px;overflow:hidden;scroll-snap-align:start;background-color:#263849;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.v2-tcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,22,28,.28) 0%,rgba(16,22,28,.08) 38%,rgba(16,22,28,.60) 68%,rgba(16,22,28,.90) 100%);z-index:1}
+.v2-tcard.is-locked::before{background:linear-gradient(180deg,rgba(20,30,40,.62) 0%,rgba(20,30,40,.52) 45%,rgba(20,30,40,.84) 76%,rgba(20,30,40,.94) 100%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.v2-tcard>*{position:relative;z-index:2}
+.v2-tc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v2-tc-cat{font-size:12.5px;font-weight:600;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.v2-lock-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(248,247,243,.94);color:#263849;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.v2-tc-bot{display:flex;flex-direction:column;gap:12px}
+.v2-tc-title{font-size:27px;font-weight:700;line-height:1.08;letter-spacing:-.02em;color:#FFFFFF}
+.v2-tc-sub{font-size:13.5px;line-height:1.35;color:rgba(248,247,243,.92);margin-top:4px}
+.v2-tc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v2-tc-btn{height:40px;border-radius:8px;font-family:"Public Sans",sans-serif;font-size:13px;font-weight:700;cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center}
+.v2-tc-btn.pri{background:#263849;color:#F8F7F3}
+.v2-tc-btn.sec{background:#FFFFFF;color:#263849}
+.v2-dots{display:flex;justify-content:center;gap:6px;padding:10px 0 4px}
+.v2-dot{width:7px;height:7px;border-radius:999px;background:#CFC9BE;border:0;padding:0;cursor:pointer}
+.v2-dot.on{background:#263849;width:16px}
+.v2-nav-wrap{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;pointer-events:none;z-index:50}
+.v2-nav-pill{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #E2DED6;border-radius:999px;padding:5px 8px;box-shadow:0 8px 24px rgba(38,56,73,.12)}
+.v2-nav-btn{width:42px;height:42px;border-radius:999px;border:0;background:transparent;color:#263849;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
+.v2-nav-btn[aria-current="page"]{background:#263849;color:#F8F7F3}
+.v2-overlay{position:absolute;inset:0;background:rgba(24,34,44,.42);z-index:70;display:flex;flex-direction:column;justify-content:flex-end}
+.v2-sheet{background:#F8F7F3;border-radius:20px 20px 0 0;border-top:1px solid #E2DED6;max-height:82%;display:flex;flex-direction:column;overflow:hidden}
+.v2-sheet-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #E2DED6}
+.v2-sheet-hd b{font-size:16px;font-weight:700;color:#263849}
+.v2-sheet-bd{overflow-y:auto;padding:12px 18px 28px}
+.v2-search-box{display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E2DED6;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.v2-search-box input{flex:1;border:0;outline:0;background:transparent;font-family:"Public Sans",sans-serif;font-size:14.5px;color:#263849}
+.v2-drawer-wrap{position:absolute;inset:0;background:rgba(24,34,44,.42);z-index:75;display:flex}
+.v2-drawer{width:280px;max-width:82%;height:100%;background:#F8F7F3;border-right:1px solid #E2DED6;display:flex;flex-direction:column;padding:16px}
+.v2-drawer-item{display:flex;align-items:center;justify-content:space-between;padding:13px 4px;border:0;border-bottom:1px solid #E2DED6;background:transparent;font-family:"Public Sans",sans-serif;font-size:15px;font-weight:600;color:#263849;text-align:left;cursor:pointer;width:100%}
+.v2-toast{position:absolute;top:58px;left:50%;transform:translateX(-50%);background:#263849;color:#F8F7F3;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:85;box-shadow:0 8px 24px rgba(38,56,73,.22);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s}
+.v2-toast.show{opacity:1}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1900,7 +2087,7 @@ a.btn { text-decoration: none; }
           chips: ["$145 fixed", "Family invite active", "Quote check ready"],
           items: [
             { title: "Door-to-door roof offer ($9,800)", sub: "Checked against 33629 · local range $1,650 - $2,200", btn: "Get 3 quotes", done: "Requested 3 verified roof quotes" },
-            { title: "Ask Mom on $1,900 water heater", sub: "Over $500 family cap · send 1-tap approval", btn: "Send to Mom", done: "Sent $1,900 approval to Mom" },
+            { title: "Ask Mom on $1,900 water heater", sub: "Over $500 family cap", btn: "Send to Mom", done: "Sent $1,900 approval to Mom" },
             { title: "Accept family care invite", sub: "View systems, approve maintenance up to $500", btn: "Active", done: "Caregiver access confirmed" }
           ],
           queue: [
@@ -2076,7 +2263,7 @@ a.btn { text-decoration: none; }
           cta: "Approve underwriting credit", ctaToast: "Approved roof credit (-$640/yr renewal)",
           chips: ["Permit verified", "Full provenance", "Zero guesswork"],
           items: [
-            { title: "Ask owner for water heater photo", sub: "4-point verification · 1-tap owner share", btn: "Ask owner", done: "Requested owner-shared photo" },
+            { title: "Ask owner for water heater photo", sub: "4-point verification", btn: "Ask owner", done: "Requested owner-shared photo" },
             { title: "Inspect full provenance chain", sub: "Permit -> Roofer -> Inspector -> Vault hash", btn: "View chain", done: "Verified 4-link provenance chain" }
           ],
           queue: [
@@ -2200,7 +2387,7 @@ a.btn { text-decoration: none; }
           cta: "Publish rebate matches", ctaToast: "Published rebate matches to qualifying homes",
           chips: ["My Safe FL Home", "TECO HVAC rebate", "Verified installs"],
           items: [
-            { title: "Verify high-SEER heat pump install", sub: "4821 Bayshore · $650 TECO rebate eligible", btn: "Approve $650", done: "Approved $650 TECO rebate" },
+            { title: "Verify high-SEER heat pump install", sub: "4821 Bayshore · TECO rebate up to $550", btn: "Approve up to $550", done: "Approved TECO rebate" },
             { title: "My Safe Florida Home ($10K match)", sub: "Hurricane window & roof-to-wall grant", btn: "Check eligibility", done: "Marked eligible for $10K grant" }
           ],
           queue: [
@@ -2509,29 +2696,30 @@ a.btn { text-decoration: none; }
     var d = d1Ensure();
     return '<div class="d1-wrap" id="d1HomeBar">' +
       '<div class="d1-box">' +
-      '<div class="d1-head"><span class="d1-title">Before you spend</span><span class="d1-meta">1-tap checks · $0 homeowner fee</span></div>' +
+      '<div class="d1-head"><span class="d1-title">Before you spend</span></div>' +
       '<div class="d1-qgrid">' +
-        '<button type="button" class="d1-qbtn" data-act="open-p2-compare"><strong>Quote Check</strong><span>Fair price in 10s</span></button>' +
-        '<button type="button" class="d1-qbtn" data-act="open-p1-warranty"><strong>Warranty Check</strong><span>90-day coverage check</span></button>' +
-        '<button type="button" class="d1-qbtn" data-act="d1-repair-replace"><strong>Repair vs. Replace</strong><span>Keep or replace math</span></button>' +
+        '<button type="button" class="d1-qbtn" data-act="open-p2-compare"><strong>Check a quote</strong></button>' +
+        '<button type="button" class="d1-qbtn" data-act="open-p1-warranty"><strong>Check warranty</strong></button>' +
+        '<button type="button" class="d1-qbtn" data-act="d1-repair-replace"><strong>Repair or replace</strong></button>' +
       '</div>' +
-      '<div class="d1-head" style="border-top:0"><span class="d1-title">Zero-Effort Auto-Fill</span><span class="d1-meta">Builds your Home Record automatically</span></div>' +
+      '<button type="button" class="gr-entry" data-act="diy-gr-open"><span>Grants & Rebates</span><span>›</span></button>' +
+      '<div class="d1-head" style="border-top:0"><span class="d1-title">Add to your Home Record</span></div>' +
       '<div class="d1-af-row">' +
         '<div class="d1-af-cell">' +
-          '<span class="d1-af-k">1-Tap Inspection Upload</span>' +
-          '<span class="d1-af-v">' + (d.inspectionParsed ? '4 systems extracted &amp; filed' : 'Upload 4-point or inspection PDF / photo') + '</span>' +
-          '<span class="d1-af-sub">' + (d.inspectionParsed ? 'Roof (2021), Carrier HVAC (2022), Rheem Water Heater (2023), 200A Panel saved.' : 'Extracts roof age, HVAC model, water heater, and electrical panel automatically.') + '</span>' +
+          '<span class="d1-af-k">Home Inspection Report</span>' +
+          '<span class="d1-af-v">' + (d.inspectionParsed ? '4 systems added' : '') + '</span>' +
+          '<span class="d1-af-sub">' + (d.inspectionParsed ? 'Roof (2021), Carrier HVAC (2022), Rheem Water Heater (2023), 200A Panel saved.' : '') + '</span>' +
           '<div class="d1-af-actions">' +
             '<button type="button" class="d1-btn d1-btn-navy" data-act="d1-inspect-drop">' + (d.inspectionParsed ? 'Re-upload PDF or Photo' : 'Upload PDF or Photo') + '</button>' +
           '</div>' +
         '</div>' +
         '<div class="d1-af-cell">' +
-          '<span class="d1-af-k">Per-Home Forwarding Address</span>' +
+          '<span class="d1-af-k">Home Email</span>' +
           '<span class="d1-af-v">4821bayshore@home.truss.homes</span>' +
-          '<span class="d1-af-sub">' + d.inboxReceipts + ' receipts auto-filed to Home Record &amp; Schedule E. Forward any invoice or warranty email.</span>' +
+          (d.inboxReceipts ? '<span class="d1-af-sub">' + d.inboxReceipts + ' receipts</span>' : '') +
           '<div class="d1-af-actions">' +
             '<button type="button" class="d1-btn d1-btn-navy" data-act="d1-copy-inbox">Copy Address</button>' +
-            '<button type="button" class="d1-btn" data-act="d1-sim-receipt">Sample Auto-File ($185)</button>' +
+            '<button type="button" class="d1-btn" data-act="d1-sim-receipt">Forward a receipt</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -2548,17 +2736,17 @@ a.btn { text-decoration: none; }
         '<td class="num">$' + r.amt.toLocaleString() + '</td></tr>';
     }).join("");
     return '<div class="d1-box" id="d1SchedECard">' +
-      '<div class="d1-head"><span class="d1-title">IRS Schedule E Tax Ledger</span><span class="d1-meta">100% receipt-backed · ' + rows.length + ' verified lines</span></div>' +
+      '<div class="d1-head"><span class="d1-title">Schedule E Tax Summary</span><span class="d1-meta">100% receipt-backed · ' + rows.length + ' verified lines</span></div>' +
       '<div class="d1-summary-strip">' +
         '<div><span class="d1-af-k" style="display:block">YTD Deductible (' + esc(d.schedYear) + ')</span><span class="d1-summary-val">$' + total.toLocaleString() + '</span></div>' +
-        '<span class="d1-summary-sub">Ready for CPA or TurboTax import</span>' +
+        '' +
       '</div>' +
       '<div class="d1-filters">' +
         '<div class="d1-filter-group">' +
           '<select class="d1-sel" id="d1SchedProp" aria-label="Property">' +
             '<option value="all"' + (d.schedProp === "all" ? " selected" : "") + '>All Properties (3)</option>' +
             '<option value="bayshore"' + (d.schedProp === "bayshore" ? " selected" : "") + '>4821 Bayshore Blvd</option>' +
-            '<option value="howard"' + (d.schedProp === "howard" ? " selected" : "") + '>410 S Howard · A&amp;B</option>' +
+            '<option value="howard"' + (d.schedProp === "howard" ? " selected" : "") + '>410 S Howard · A&B</option>' +
             '<option value="jetton"' + (d.schedProp === "jetton" ? " selected" : "") + '>1822 W Jetton Ave</option>' +
           '</select>' +
           '<select class="d1-sel" id="d1SchedYear" aria-label="Tax Year">' +
@@ -2571,7 +2759,7 @@ a.btn { text-decoration: none; }
           '<button type="button" class="d1-btn" data-act="d1-export-sched-pdf">PDF Summary</button>' +
         '</div>' +
       '</div>' +
-      '<table class="d1-table"><thead><tr><th>IRS Line &amp; Category</th><th>Verified Home Record Source</th><th class="num">Amount</th></tr></thead>' +
+      '<table class="d1-table"><thead><tr><th>IRS Line & Category</th><th>Verified Home Record Source</th><th class="num">Amount</th></tr></thead>' +
       '<tbody>' + trs + '<tr class="tot"><td colspan="2">Total Deductible Expenses (' + esc(d.schedYear) + ')</td><td class="num">$' + total.toLocaleString() + '</td></tr></tbody></table>' +
       '</div>';
   }
@@ -2580,7 +2768,7 @@ a.btn { text-decoration: none; }
     var d = d1Ensure();
     if (d.offline) {
       return '<div class="d1-sync-bar offline" id="d1OfflineBar">' +
-        '<div><span class="d1-dot"></span><strong>Offline Mode</strong> · ' + d.queuedPhotos + ' photos saved locally · Auto-syncs on signal</div>' +
+        '<div><span class="d1-dot"></span><strong>Offline</strong> · ' + d.queuedPhotos + ' photos queued</div>' +
         '<div style="display:flex;gap:6px">' +
           '<button type="button" class="d1-btn" data-act="d1-queue-photo">+ Add Photo</button>' +
           '<button type="button" class="d1-btn d1-btn-navy" data-act="d1-toggle-offline">Sync Now</button>' +
@@ -2740,7 +2928,7 @@ a.btn { text-decoration: none; }
     }).join("") + '</div>';
     html += '<div class="card" style="margin-bottom:10px">' +
       wsRoleRow("CARE", "Caregiver / Family", "Owner-invited household access · cap " + p.care.cap) +
-      '<button class="row row-click" data-act="open-perms"><div class="row-main"><span class="row-title">Manage Access &amp; Permissions</span><span class="row-sub">Household caps, team seats, and scoped Home Record links</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>' +
+      '<button class="row row-click" data-act="open-perms"><div class="row-main"><span class="row-title">Manage Access & Permissions</span><span class="row-sub">Household caps, team seats, and scoped Home Record links</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>' +
       '</div>';
 
     // Section 2: Business Workspaces (Opt-In)
@@ -2753,12 +2941,12 @@ a.btn { text-decoration: none; }
     // Workspace A: Pro & Build
     html += '<div class="ws-card">' +
       '<div class="ws-card-hd' + (opt.proBuild ? '' : ' closed') + '">' +
-        '<div><span class="ws-card-title">Pro &amp; Build</span><span class="ws-card-sub">Service pros, design, engineering, build, supply, and crew seats</span></div>' +
+        '<div><span class="ws-card-title">Pro & Build</span><span class="ws-card-sub">Service pros, design, engineering, build, supply, and crew seats</span></div>' +
         '<button class="toggle" role="switch" aria-checked="' + (!!opt.proBuild) + '" data-act="ws-toggle" data-ws="proBuild" aria-label="Toggle Pro and Build workspace"></button>' +
       '</div>';
     if (opt.proBuild) {
       html += wsRoleRow("PRO", "Service Pro · Reyes Air", "Tampa Bay HVAC") +
-        '<div class="ws-group-lbl">Trade &amp; specialty views</div>' +
+        '<div class="ws-group-lbl">Trade & specialty views</div>' +
         wsRoleRow("DES") + wsRoleRow("ARCH") + wsRoleRow("ENG") + wsRoleRow("BLDR") + wsRoleRow("INSP") + wsRoleRow("SUPP") +
         '<div class="ws-group-lbl">Owner-controlled team seats</div>' +
         wsRoleRow("CREW", "Field Crew / Tech (Team Seat)", "Permissions set by Pro owner") +
@@ -2769,7 +2957,7 @@ a.btn { text-decoration: none; }
     // Workspace B: Portfolio & Community
     html += '<div class="ws-card">' +
       '<div class="ws-card-hd' + (opt.portfolio ? '' : ' closed') + '">' +
-        '<div><span class="ws-card-title">Portfolio &amp; Community</span><span class="ws-card-sub">Landlords, property managers, HOA boards, investors, developers</span></div>' +
+        '<div><span class="ws-card-title">Portfolio & Community</span><span class="ws-card-sub">Landlords, property managers, HOA boards, investors, developers</span></div>' +
         '<button class="toggle" role="switch" aria-checked="' + (!!opt.portfolio) + '" data-act="ws-toggle" data-ws="portfolio" aria-label="Toggle Portfolio and Community workspace"></button>' +
       '</div>';
     if (opt.portfolio) {
@@ -2783,7 +2971,7 @@ a.btn { text-decoration: none; }
     // Workspace C: Transaction & Partner
     html += '<div class="ws-card">' +
       '<div class="ws-card-hd' + (opt.transaction ? '' : ' closed') + '">' +
-        '<div><span class="ws-card-title">Transaction &amp; Partner</span><span class="ws-card-sub">Realtor workspace and owner-approved Home Record share links</span></div>' +
+        '<div><span class="ws-card-title">Transaction & Partner</span><span class="ws-card-sub">Realtor workspace and owner-approved Home Record share links</span></div>' +
         '<button class="toggle" role="switch" aria-checked="' + (!!opt.transaction) + '" data-act="ws-toggle" data-ws="transaction" aria-label="Toggle Transaction and Partner workspace"></button>' +
       '</div>';
     if (opt.transaction) {
@@ -2803,7 +2991,7 @@ a.btn { text-decoration: none; }
       var staffOpen = state.wsStaffOpen !== false;
       html += '<div class="ws-staff-gate">' +
         '<button class="ws-staff-btn" type="button" data-act="ws-staff-toggle" aria-expanded="' + (staffOpen ? 'true' : 'false') + '">' +
-          '<div><span>Platform &amp; Internal (Staff Access)</span><span class="ws-st-sub">6 internal staff, API, and sandbox views (?staff=1)</span></div>' +
+          '<div><span>Platform & Internal (Staff Access)</span><span class="ws-st-sub">6 internal staff, API, and sandbox views (?staff=1)</span></div>' +
           '<span class="pill">' + (staffOpen ? 'Hide' : 'Open (6)') + '</span>' +
         '</button>';
       if (staffOpen) {
@@ -2937,8 +3125,8 @@ a.btn { text-decoration: none; }
         '<tr><td>Address</td><td>' + esc(d.property.address + ", " + d.property.cityStateZip) + '</td></tr>' +
         '<tr><td>Record Status</td><td>' + esc(d.property.recordStatus) + '</td></tr>' +
         '<tr><td>Owner Contact</td><td>' + esc(d.property.ownerContact) + '</td></tr>' +
-        '<tr><td>Billing &amp; Payment</td><td>' + esc(d.property.billingMethod) + '</td></tr></table>' +
-        '<h2>Permits &amp; Inspections</h2><table><tr><th>Item</th><th>Number</th><th>Date</th><th>Status</th></tr>' +
+        '<tr><td>Billing & Payment</td><td>' + esc(d.property.billingMethod) + '</td></tr></table>' +
+        '<h2>Permits & Inspections</h2><table><tr><th>Item</th><th>Number</th><th>Date</th><th>Status</th></tr>' +
         d.permits.map(function (p) { return '<tr><td>' + esc(p.title) + '</td><td>' + esc(p.no) + '</td><td>' + esc(p.date) + '</td><td>' + esc(p.status) + '</td></tr>'; }).join("") + '</table>' +
         '<h2>Verified Service History</h2><table><tr><th>Date</th><th>Service</th><th>Provider</th><th>Amount</th></tr>' +
         d.history.map(function (h) { return '<tr><td>' + esc(h.date) + '</td><td>' + esc(h.service) + '</td><td>' + esc(h.provider) + '</td><td>' + esc(h.amount) + '</td></tr>'; }).join("") + '</table>';
@@ -3006,9 +3194,9 @@ a.btn { text-decoration: none; }
         triggerDownload("truss-4821-bayshore-maintenance-permits.csv", lines.join("\n"), "text/csv;charset=utf-8");
         return;
       }
-      var mBody = '<h2>Permits &amp; Inspections</h2><table><tr><th>Permit / Inspection</th><th>Reference</th><th>Date</th><th>Status</th></tr>' +
+      var mBody = '<h2>Permits & Inspections</h2><table><tr><th>Permit / Inspection</th><th>Reference</th><th>Date</th><th>Status</th></tr>' +
         d.permits.map(function (p) { return '<tr><td>' + esc(p.title) + '</td><td>' + esc(p.no) + '</td><td>' + esc(p.date) + '</td><td>' + esc(p.status) + '</td></tr>'; }).join("") + '</table>' +
-        '<h2>Service &amp; Warranty Log</h2><table><tr><th>Date</th><th>Service</th><th>Provider</th><th>Cost</th></tr>' +
+        '<h2>Service & Warranty Log</h2><table><tr><th>Date</th><th>Service</th><th>Provider</th><th>Cost</th></tr>' +
         d.history.map(function (h) { return '<tr><td>' + esc(h.date) + '</td><td>' + esc(h.service) + '</td><td>' + esc(h.provider) + '</td><td>' + esc(h.amount) + '</td></tr>'; }).join("") + '</table>';
       if (fmt === "preview") {
         activeSheet = { type: "report-preview", kind: "maintenance", title: "Maintenance, Permit & Warranty History", subtitle: d.property.address + " · " + d.permits.length + " permits · " + d.history.length + " service records", html: mBody };
@@ -3047,25 +3235,25 @@ a.btn { text-decoration: none; }
     // 1. Transfer Packet
     html += '<div class="rep-card">' +
       '<div class="rep-hd"><div><span class="rep-title">1. Home Record Transfer Packet</span><span class="rep-sub">Complete transferable property ledger for buyers, lenders, or closing handoff.</span></div><span class="rep-badge">PDF / Print</span></div>' +
-      '<div class="rep-opt"><span class="rep-opt-lbl">Redact personal &amp; billing details</span><button class="toggle" role="switch" aria-checked="' + (redact ? 'true' : 'false') + '" data-act="rep-redact-toggle" aria-label="Redact personal and billing details"></button></div>' +
+      '<div class="rep-opt"><span class="rep-opt-lbl">Redact personal & billing details</span><button class="toggle" role="switch" aria-checked="' + (redact ? 'true' : 'false') + '" data-act="rep-redact-toggle" aria-label="Redact personal and billing details"></button></div>' +
       '<div class="rep-btns"><button class="rep-btn" type="button" data-act="rep-run" data-kind="transfer" data-fmt="preview">Preview / Print PDF</button><button class="rep-btn alt" type="button" data-act="rep-run" data-kind="transfer" data-fmt="html">Download Packet</button></div>' +
       '</div>';
 
     // 2. Insurance Inventory
     html += '<div class="rep-card">' +
-      '<div class="rep-hd"><div><span class="rep-title">2. Insurance Inventory &amp; Replacement Value</span><span class="rep-sub">Rooms, appliances, serials, receipts, and $' + totalIns.toLocaleString() + ' total estimated replacement value.</span></div><span class="rep-badge">PDF / CSV</span></div>' +
+      '<div class="rep-hd"><div><span class="rep-title">2. Insurance Inventory & Replacement Value</span><span class="rep-sub">Rooms, appliances, serials, receipts, and $' + totalIns.toLocaleString() + ' total estimated replacement value.</span></div><span class="rep-badge">PDF / CSV</span></div>' +
       '<div class="rep-btns"><button class="rep-btn" type="button" data-act="rep-run" data-kind="insurance" data-fmt="csv">Download CSV</button><button class="rep-btn alt" type="button" data-act="rep-run" data-kind="insurance" data-fmt="preview">Preview / Print PDF</button></div>' +
       '</div>';
 
     // 3. Tax, CapEx & Schedule E
     html += '<div class="rep-card">' +
-      '<div class="rep-hd"><div><span class="rep-title">3. Tax, CapEx &amp; Schedule E Expense Ledger</span><span class="rep-sub">Categorized repairs vs. capital improvements ($' + totalCapex.toLocaleString() + ' logged) for basis and Schedule E.</span></div><span class="rep-badge">CSV / PDF</span></div>' +
+      '<div class="rep-hd"><div><span class="rep-title">3. Tax, CapEx & Schedule E Expense Ledger</span><span class="rep-sub">Categorized repairs vs. capital improvements ($' + totalCapex.toLocaleString() + ' logged) for basis and Schedule E.</span></div><span class="rep-badge">CSV / PDF</span></div>' +
       '<div class="rep-btns"><button class="rep-btn" type="button" data-act="rep-run" data-kind="tax" data-fmt="csv">Download CSV</button><button class="rep-btn alt" type="button" data-act="rep-run" data-kind="tax" data-fmt="preview">Preview / Print PDF</button></div>' +
       '</div>';
 
     // 4. Maintenance, Permit & Warranty
     html += '<div class="rep-card">' +
-      '<div class="rep-hd"><div><span class="rep-title">4. Maintenance, Permit &amp; Warranty History</span><span class="rep-sub">Chronological service log, municipal permit numbers, warranties, and pro records.</span></div><span class="rep-badge">PDF / CSV</span></div>' +
+      '<div class="rep-hd"><div><span class="rep-title">4. Maintenance, Permit & Warranty History</span><span class="rep-sub">Chronological service log, municipal permit numbers, warranties, and pro records.</span></div><span class="rep-badge">PDF / CSV</span></div>' +
       '<div class="rep-btns"><button class="rep-btn" type="button" data-act="rep-run" data-kind="maintenance" data-fmt="preview">Preview / Print PDF</button><button class="rep-btn alt" type="button" data-act="rep-run" data-kind="maintenance" data-fmt="csv">Download CSV</button></div>' +
       '</div>';
 
@@ -3212,8 +3400,8 @@ a.btn { text-decoration: none; }
       '<div class="wt-top"><span class="wt-timer">' + (items.length ? '0:60 · DONE' : '0:60') + '</span>' +
         '<button class="wt-audio-btn" type="button" data-act="wt-toggle-audio">Audio: ' + (audioOn ? 'On' : 'Off') + '</button></div>' +
       '<div class="wt-frame">' +
-        '<div class="wt-frame-t">' + (items.length ? items.length + ' appliances captured' : 'Walk kitchen, utility &amp; exterior') + '</div>' +
-        '<div class="wt-frame-s">' + (items.length ? 'Models, manuals, and replacement values added to Home Record' : 'Single continuous sweep · auto-detects brand, model &amp; replacement value') + '</div>' +
+        '<div class="wt-frame-t">' + (items.length ? items.length + ' appliances captured' : 'Walk kitchen, utility & exterior') + '</div>' +
+        '<div class="wt-frame-s">' + (items.length ? 'Models, manuals, and replacement values added to Home Record' : 'Single continuous sweep · auto-detects brand, model & replacement value') + '</div>' +
       '</div>' +
       '<button class="btn btn-full" style="background:#F8F7F3;color:#18222C;border:0;font-weight:600" type="button" data-act="run-walkthrough-demo">' + (items.length ? 'Re-run 60-sec Walk-Through Demo' : 'Run 60-sec Walk-Through Demo') + '</button>' +
     '</div>';
@@ -3231,16 +3419,16 @@ a.btn { text-decoration: none; }
   function renderForwardingInboxCard() {
     var fwds = state.forwardedEmails || [];
     var out = '<div class="inbox-card">' +
-      '<div class="inbox-hd"><span class="inbox-kicker">Per-Home Forwarding Inbox</span><span class="pill">' + (fwds.length ? fwds.length + ' parsed' : 'Auto-file active') + '</span></div>' +
+      '<div class="inbox-hd"><span class="inbox-kicker">Home Email</span><span class="pill">' + (fwds.length ? fwds.length + ' receipts' : '') + '</span></div>' +
       '<div class="inbox-addr">4821bayshore@truss.home</div>' +
       '<div class="inbox-btns">' +
         '<button class="inbox-btn alt" type="button" data-act="copy-inbox-addr">Copy address</button>' +
-        '<button class="inbox-btn" type="button" data-act="simulate-forward-email">Simulate forwarded email</button>' +
+        '<button class="inbox-btn" type="button" data-act="simulate-forward-email">Forward a receipt</button>' +
       '</div>';
     if (fwds.length) {
       out += fwds.map(function (em) {
         return '<div class="inbox-parsed"><span class="inbox-parsed-t">' + esc(em.title) + ' · ' + esc(em.cost) + '</span>' +
-          '<span class="inbox-parsed-s">From ' + esc(em.from) + ' · Filed to Timeline, Documents &amp; Exports</span></div>';
+          '<span class="inbox-parsed-s">From ' + esc(em.from) + ' · Filed to Timeline, Documents & Exports</span></div>';
       }).join("");
     }
     out += '</div>';
@@ -3253,11 +3441,11 @@ a.btn { text-decoration: none; }
     var caps = ["$100", "$250", "$500", "$1,000"];
     var html = '';
 
-    html += '<div class="ws-quick-bar" style="margin-bottom:12px"><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports &amp; Export</button><button class="ws-quick-btn alt" type="button" data-act="back-to-roles">Workspace Switcher</button></div>';
+    html += '<div class="ws-quick-bar" style="margin-bottom:12px"><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports & Export</button><button class="ws-quick-btn alt" type="button" data-act="back-to-roles">Workspace Switcher</button></div>';
     // 1. Household: Caregiver / Family
     html += '<div class="ws-sec-head" style="margin-top:0"><span>Household · Caregiver / Family</span><button class="ws-mini-btn" data-act="switch-role" data-role="CARE">Open view</button></div>';
     html += '<div class="card">' +
-      '<div class="row"><div class="row-main"><span class="row-title">View Home Record &amp; Vault</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.care.viewVault) + '" data-act="perm-toggle" data-group="care" data-key="viewVault" aria-label="View Vault"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">View Home Record & Vault</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.care.viewVault) + '" data-act="perm-toggle" data-group="care" data-key="viewVault" aria-label="View Vault"></button></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Book Service</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.care.bookService) + '" data-act="perm-toggle" data-group="care" data-key="bookService" aria-label="Book Service"></button></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Approve Jobs up to ' + esc(p.care.cap) + '</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.care.approveJobs) + '" data-act="perm-toggle" data-group="care" data-key="approveJobs" aria-label="Approve Jobs"></button></div>' +
       '<div class="ws-cap-row">' + caps.map(function (c) {
@@ -3267,20 +3455,20 @@ a.btn { text-decoration: none; }
       '</div>';
 
     // 2. Pro & Build Team Seats
-    html += '<div class="ws-sec-head"><span>Pro Team Seats · Crew &amp; Dispatcher</span><button class="ws-mini-btn" data-act="switch-role" data-role="CREW">Crew</button></div>';
+    html += '<div class="ws-sec-head"><span>Pro Team Seats · Crew & Dispatcher</span><button class="ws-mini-btn" data-act="switch-role" data-role="CREW">Crew</button></div>';
     html += '<div class="card">' +
-      '<div class="row"><div class="row-main"><span class="row-title">Schedule &amp; Dispatch</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.proTeam.scheduleDispatch) + '" data-act="perm-toggle" data-group="proTeam" data-key="scheduleDispatch" aria-label="Schedule and Dispatch"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Schedule & Dispatch</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.proTeam.scheduleDispatch) + '" data-act="perm-toggle" data-group="proTeam" data-key="scheduleDispatch" aria-label="Schedule and Dispatch"></button></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">View Payouts</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.proTeam.viewPayouts) + '" data-act="perm-toggle" data-group="proTeam" data-key="viewPayouts" aria-label="View Payouts"></button></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Accept Jobs</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.proTeam.acceptJobs) + '" data-act="perm-toggle" data-group="proTeam" data-key="acceptJobs" aria-label="Accept Jobs"></button></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Upload Completion Photos</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.proTeam.uploadPhotos) + '" data-act="perm-toggle" data-group="proTeam" data-key="uploadPhotos" aria-label="Upload Completion Photos"></button></div>' +
       '</div>';
 
     // 3. Portfolio & Community Team Seats
-    html += '<div class="ws-sec-head"><span>Portfolio &amp; HOA Seats · PM &amp; Community Mgr</span><button class="ws-mini-btn" data-act="switch-role" data-role="PME">PM Seat</button></div>';
+    html += '<div class="ws-sec-head"><span>Portfolio & HOA Seats · PM & Community Mgr</span><button class="ws-mini-btn" data-act="switch-role" data-role="PME">PM Seat</button></div>';
     html += '<div class="card">' +
       '<div class="row"><div class="row-main"><span class="row-title">Approve Work Orders up to $500</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.portTeam.approveWorkOrders) + '" data-act="perm-toggle" data-group="portTeam" data-key="approveWorkOrders" aria-label="Approve Work Orders"></button></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Dispatch Verified Pros</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.portTeam.dispatchPros) + '" data-act="perm-toggle" data-group="portTeam" data-key="dispatchPros" aria-label="Dispatch Verified Pros"></button></div>' +
-      '<div class="row"><div class="row-main"><span class="row-title">View Unit &amp; HOA Records</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.portTeam.viewRecords) + '" data-act="perm-toggle" data-group="portTeam" data-key="viewRecords" aria-label="View Records"></button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">View Unit & HOA Records</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.portTeam.viewRecords) + '" data-act="perm-toggle" data-group="portTeam" data-key="viewRecords" aria-label="View Records"></button></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Issue Resident Notices</span></div><button class="toggle" role="switch" aria-checked="' + (!!p.portTeam.residentNotices) + '" data-act="perm-toggle" data-group="portTeam" data-key="residentNotices" aria-label="Issue Resident Notices"></button></div>' +
       '</div>';
 
@@ -3378,10 +3566,10 @@ a.btn { text-decoration: none; }
 
     var moneyBody = '<div class="card card-pad">' +
       kv("Estimated equity", "$612,000 (What you keep at sale)") +
-      kv("Grants & rebates", "My Safe FL Home ($10K match) · TECO $650") +
+      kv("Grants & rebates", "My Safe Florida Home up to $10,000 · TECO up to $550") +
       kv("Ownership cost", "$1,633/mo tax + ins + avg care") +
       kv("Open to offers", state.privacyPrefs.openOffers ? ("Active · Reach " + state.privacyPrefs.reachPrice) : "Off") +
-      '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-outline btn-sm" style="flex:1" data-act="check-grants">Apply for rebates</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="toggle-offers">' + (state.privacyPrefs.openOffers ? "Turn off offers" : "Open to offers") + '</button><button class="btn btn-outline btn-sm" data-act="moving-care">Carry care on move</button></div>' +
+      '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-outline btn-sm" style="flex:1" data-act="diy-gr-open">Grants & Rebates</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="toggle-offers">' + (state.privacyPrefs.openOffers ? "Turn off offers" : "Open to offers") + '</button><button class="btn btn-outline btn-sm" data-act="moving-care">Carry care on move</button></div>' +
       visToggle("money");
 
     var saleBody = '<div class="card">' +
@@ -3462,7 +3650,7 @@ a.btn { text-decoration: none; }
 
   function renderProBusinessExtras() {
     var d1b = d1Ensure();
-    var fieldBody = '<div class="card card-pad">' + kv("Field session", "Face ID / Touch ID persistent login") + kv("Dead-zone cache", "Job cards &amp; photos saved locally") + kv("Sync status", d1b.offline ? ("Offline · " + d1b.queuedPhotos + " photos saved locally") : "Online · All records synced") + '</div><button class="btn btn-outline btn-full" data-act="d1-toggle-offline">' + (d1b.offline ? "Sync Now" : "Work Offline") + '</button>';
+    var fieldBody = '<div class="card card-pad">' + kv("Field session", "Face ID / Touch ID persistent login") + kv("Saved on this phone", "Job cards & photos") + kv("Sync status", d1b.offline ? ("Offline · " + d1b.queuedPhotos + " photos saved locally") : "Online · All records synced") + '</div><button class="btn btn-outline btn-full" data-act="d1-toggle-offline">' + (d1b.offline ? "Sync Now" : "Work Offline") + '</button>';
     ensureParityState();
     var payoutBody = '<div class="card card-pad">' +
       kv("Released this week", "$1,412.00") +
@@ -3497,7 +3685,7 @@ a.btn { text-decoration: none; }
       '<div class="row"><div class="row-main"><span class="row-title">Storm-season priority spot</span><span class="row-sub">First-call Tampa hurricane response</span></div><span class="pill">Enrolled</span></div>' +
       '</div>';
     return '<div class="section"><div class="psec-list">' +
-      propSection("pro-field", "Offline-first field mode &amp; biometric login", "Never logs out in basements or attics", fieldBody) +
+      propSection("pro-field", "Field Mode", "", fieldBody) +
       propSection("pro-payouts", "Payouts & fast pay", "$1,412 released · instant or free 2-day", payoutBody) +
       propSection("pro-fees", "7-tier flat fee card", "$0 lead fees · pay only on completed jobs", feeBody) +
       rtProSection() +
@@ -3515,13 +3703,13 @@ a.btn { text-decoration: none; }
     var turnBody = '<div class="card"><div class="row"><div class="row-main"><span class="row-title">Unit 12B · Make-ready</span><span class="row-sub">Paint, deep clean, lock rekey · Ready Jan 31</span></div><span class="pill">On track</span></div></div>';
     var stmtBody = '<div class="card"><div class="row"><div class="row-main"><span class="row-title">December Owner Statements</span><span class="row-sub">3 owners · receipts & invoices attached</span></div><button class="btn btn-outline btn-sm" data-act="pm-send-stmts">Send all</button></div></div>';
     var vendBody = '<div class="card"><div class="row"><div class="row-main"><span class="row-title">Suncoast Lawn · COI expires Dec 22</span><span class="row-sub">Auto-reminder sent</span></div><button class="btn btn-outline btn-sm" data-act="pm-ping-vendor">Ping</button></div></div>';
-    var impBody = '<div class="card"><div class="row"><div class="row-main"><span class="row-title">AppFolio / Buildium sync</span><span class="row-sub">44 doors synced · $2/door pilot</span></div><span class="pill pill-dark">Synced</span></div><div class="row"><div class="row-main"><span class="row-title">Team seat limits</span><span class="row-sub">2 PM employees · $500/job limit</span></div><button class="btn btn-outline btn-sm" data-act="switch-role" data-role="PME">View seat</button></div></div>';
+    var impBody = '<div class="card"><div class="row"><div class="row-main"><span class="row-title">AppFolio / Buildium sync</span><span class="row-sub">44 doors synced</span></div><span class="pill pill-dark">Synced</span></div><div class="row"><div class="row-main"><span class="row-title">Team seat limits</span><span class="row-sub">2 PM employees · $500/job limit</span></div><button class="btn btn-outline btn-sm" data-act="switch-role" data-role="PME">View seat</button></div></div>';
     return '<div class="section" style="margin-bottom:14px">' + renderD1ScheduleECard() + '</div><div class="section"><div class="psec-list">' +
-      propSection("pm-batch", "Batch approvals", "Approve 5 ($2,140) in 1 tap", batchBody) +
+      propSection("pm-batch", "Batch approvals", "Approve 5 ($2,140)", batchBody) +
       propSection("pm-turn", "Turnovers & make-ready", "Unit 12B ready Jan 31", turnBody) +
       propSection("pm-stmts", "Owner statements", "Monthly packets with verified receipts", stmtBody) +
       propSection("pm-vend", "Vendor compliance", "1 COI expiring this week", vendBody) +
-      propSection("pm-imp", "Import & team limits", "AppFolio sync · $2/door pilot", impBody) +
+      propSection("pm-imp", "Import & team limits", "AppFolio sync", impBody) +
       '</div></div>';
   }
 
@@ -3806,7 +3994,7 @@ a.btn { text-decoration: none; }
       saveState(); render(); showToast(state.carePlan.active ? "Care plan active" : "Care plan paused"); return true;
     }
     if (act === "scan-label") { showToast("Equipment label scanned · model saved to Vault"); return true; }
-    if (act === "check-grants") { showToast("Pre-qualified: My Safe FL Home ($10K) & TECO ($650)"); return true; }
+    if (act === "check-grants") { activeSheet = { type: "diy-grants-calc" }; render(); return true; }
     if (act === "toggle-offers") {
       state.privacyPrefs.openOffers = !state.privacyPrefs.openOffers;
       saveState(); render(); showToast(state.privacyPrefs.openOffers ? "Open to offers enabled" : "Open to offers paused"); return true;
@@ -4261,14 +4449,14 @@ a.btn { text-decoration: none; }
     return '<div class="page">' +
       '<div class="photo-banner" style="' + photoBg(getHomePhoto()) + '"><button class="pb-add-btn" type="button" data-act="open-instant-reveal">+ Add home</button><button class="pb-photo-btn" data-act="open-home-photo">Update photo</button><h1 class="pb-title">4821 Bayshore Blvd</h1><p class="pb-sub">Tampa, FL 33629 · Verified Home Record</p></div>' +
       '<div class="d1-box" style="margin:12px 0 14px">' +
-      '<div class="d1-head"><span class="d1-title">Home Record Quick Tools</span><span class="d1-meta">1-tap access</span></div>' +
+      '<div class="d1-head"><span class="d1-title">Home Record</span></div>' +
       '<div class="d1-af-row">' +
         '<div class="d1-af-cell"><span class="d1-af-k">Home Inbox</span><span class="d1-af-v">4821bayshore@home.truss.homes</span><div class="d1-af-actions"><button type="button" class="d1-btn d1-btn-navy" data-act="d1-copy-inbox">Copy</button><button type="button" class="d1-btn" data-act="d1-inspect-drop">Upload PDF or Photo</button></div></div>' +
-        '<div class="d1-af-cell"><span class="d1-af-k">Tax &amp; Rental Ledger</span><span class="d1-af-v">IRS Schedule E · 100% receipt-backed</span><div class="d1-af-actions"><button type="button" class="d1-btn d1-btn-navy" data-act="d1-open-sched-e">Open Schedule E</button><button type="button" class="d1-btn" data-act="d1-export-sched-csv">Export CPA CSV</button></div></div>' +
+        '<div class="d1-af-cell"><span class="d1-af-k">Tax & Rental Ledger</span><span class="d1-af-v">IRS Schedule E · 100% receipt-backed</span><div class="d1-af-actions"><button type="button" class="d1-btn d1-btn-navy" data-act="d1-open-sched-e">Open Schedule E</button><button type="button" class="d1-btn" data-act="d1-export-sched-csv">Export CPA CSV</button></div></div>' +
       '</div></div>' +
       '<div class="hr-action-bar three">' +
-        '<button class="hr-action-btn primary" type="button" data-act="open-perms">Share &amp; Access</button>' +
-        '<button class="hr-action-btn secondary" type="button" data-act="open-reports">Reports &amp; Export</button>' +
+        '<button class="hr-action-btn primary" type="button" data-act="open-perms">Share & Access</button>' +
+        '<button class="hr-action-btn secondary" type="button" data-act="open-reports">Reports & Export</button>' +
         '<button class="hr-action-btn secondary" type="button" data-act="open-walkthrough">60-sec Walk-Through</button>' +
       '</div>' +
       renderForwardingInboxCard() +
@@ -4928,7 +5116,7 @@ a.btn { text-decoration: none; }
       '<button class="diy-qbtn" data-act="diy-open-permit">Pre-Project Permit Check</button>' +
       '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants & Aid</button>' +
       '</div>' + '' +
-      '<div class="section"><div class="sec-label"><span>Before you spend</span><span>4-question check</span></div>' +
+      '<div class="section"><div class="sec-label"><span>Before you spend</span></div>' +
       '<div class="card card-pad" style="gap:8px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px">Before you spend $8,400 on AC or plumbing?</strong><span class="pill pill-dark">HVAC + Plumbing</span></div>' +
       '<span class="row-sub">Checks prior repairs, warranties, recalls, HOA/lease rules, rebates, local price comps, and missing exclusions before you pay.</span>' +
       '<div style="display:flex;gap:8px">' +
@@ -5039,7 +5227,7 @@ a.btn { text-decoration: none; }
         '</div>' +
       '</div>' +
       '<div class="d1-payout-foot">' +
-        '<span><strong>90-day Workmanship Backing:</strong> Auto-attached via unaltered photo proof</span>' +
+        '<span>90-day workmanship backing</span>' +
         '<span>$350 job = $7 fee · ' + (d.instantPayout ? '$339.57 today' : '$343.00 in 2 days') + '</span>' +
       '</div>' +
     '</div>';
@@ -5063,7 +5251,7 @@ a.btn { text-decoration: none; }
         '<div class="d1-job-meta">' + pinHtml + '</div>' +
       '</div>';
     }).join("");
-    return renderD1OfflineBar() + '<div class="page"><div class="page-head"><span class="page-kicker">Reyes Air · Pro &amp; Build</span><h1 class="page-h1">Tuesday Jobs.</h1></div>' + payoutBar + '<div class="card">' + rows + '</div></div>';
+    return renderD1OfflineBar() + '<div class="page"><div class="page-head"><span class="page-kicker">Reyes Air · Pro & Build</span><h1 class="page-h1">Tuesday Jobs.</h1></div>' + payoutBar + '<div class="card">' + rows + '</div></div>';
   }
 
   function renderProReady() {
@@ -5090,7 +5278,7 @@ a.btn { text-decoration: none; }
     var fees = state.proJobs.reduce(function (s, j) { return s + j.flatFee; }, 0);
     var done = state.proJobs.filter(function (j) { return j.status === "Done"; }).length;
     return renderD1OfflineBar() + '<div class="page"><div class="page-head"><span class="page-kicker">Business · Reyes Air</span><h1 class="page-h1">Tuesday numbers.</h1></div>' +
-      '<div class="ws-quick-bar"><button class="ws-quick-btn" type="button" data-act="open-perms">Share &amp; Access</button><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports &amp; Export</button></div>' +
+      '<div class="ws-quick-bar"><button class="ws-quick-btn" type="button" data-act="open-perms">Share & Access</button><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports & Export</button></div>' +
       '<div class="metrics"><div class="metric"><span class="metric-val">$' + rev + '</span><span class="metric-lbl">Booked rev</span></div>' +
       '<div class="metric"><span class="metric-val">$' + fees.toFixed(2) + '</span><span class="metric-lbl">Flat fees</span></div>' +
       '<div class="metric"><span class="metric-val">' + done + '/' + state.proJobs.length + '</span><span class="metric-lbl">Completed</span></div></div>' +
@@ -5115,7 +5303,7 @@ a.btn { text-decoration: none; }
   function renderPmUnits() {
     var openCount = state.pmTickets.filter(function (t) { return t.status === "Open"; }).length;
     return '<div class="page"><div class="page-head"><span class="page-kicker">Units</span><h1 class="page-h1">44 managed doors.</h1></div>' +
-      '<div class="ws-quick-bar"><button class="ws-quick-btn" type="button" data-act="open-perms">Share &amp; Access</button><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports &amp; Export</button></div><div class="card">' +
+      '<div class="ws-quick-bar"><button class="ws-quick-btn" type="button" data-act="open-perms">Share & Access</button><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports & Export</button></div><div class="card">' +
       '<div class="row"><div class="row-main"><span class="row-title">Harbor View Apartments</span><span class="row-sub">24 units · Tampa 33606</span></div><span class="pill ' + (openCount ? "pill-dark" : "") + '">' + openCount + ' open</span></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Bayshore Townhomes</span><span class="row-sub">12 units · Tampa 33629</span></div><span class="pill">0 open</span></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">Oak Terrace Duplexes</span><span class="row-sub">8 units · Tampa 33609</span></div><span class="pill">0 open</span></div></div>' + renderPmUnitsExtras() + '</div>';
@@ -5213,7 +5401,7 @@ a.btn { text-decoration: none; }
 
   function renderLandlordProperties() {
     return '<div class="page"><div class="page-head"><span class="page-kicker">Properties</span><h1 class="page-h1">3 rental homes.</h1></div>' +
-      '<div class="ws-quick-bar"><button class="ws-quick-btn" type="button" data-act="open-perms">Share &amp; Access</button><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports &amp; Export</button></div><div class="card">' +
+      '<div class="ws-quick-bar"><button class="ws-quick-btn" type="button" data-act="open-perms">Share & Access</button><button class="ws-quick-btn alt" type="button" data-act="open-reports">Reports & Export</button></div><div class="card">' +
       '<button class="row row-click" data-act="open-landlord-prop" data-addr="410 S Howard Ave"><div class="row-main"><span class="row-title">410 S Howard Ave</span><span class="row-sub">Duplex · 100% occupied</span></div><div class="row-right"><span class="pill">Active</span>' + ICONS.chevRight + '</div></button>' +
       '<button class="row row-click" data-act="open-landlord-prop" data-addr="1822 W Jetton Ave"><div class="row-main"><span class="row-title">1822 W Jetton Ave</span><span class="row-sub">Single family · Lease thru 2027</span></div><div class="row-right"><span class="pill">Active</span>' + ICONS.chevRight + '</div></button>' +
       '<button class="row row-click" data-act="open-landlord-prop" data-addr="905 S Dakota Ave"><div class="row-main"><span class="row-title">905 S Dakota Ave</span><span class="row-sub">Townhome · Verified record</span></div><div class="row-right"><span class="pill">Active</span>' + ICONS.chevRight + '</div></button></div>' + renderLandlordExtras() + '</div>';
@@ -5317,14 +5505,14 @@ a.btn { text-decoration: none; }
     var slots = ["Thu 9-11 AM", "Fri 1-3 PM", "Sat 9-11 AM"];
 
     if (activeSheet.type === "d1-sched-e") {
-      title = "IRS Schedule E Tax Ledger";
+      title = "Schedule E Tax Summary";
       body = renderD1ScheduleECard();
     } else if (activeSheet.type === "d1-repair-replace") {
       title = "Before You Spend · Repair vs. Replace";
       body = '<div class="d1-box">' +
         '<div class="d1-head"><span class="d1-title">Carrier 3.5-Ton AC (2022)</span><span class="d1-meta">4 years old · 11 yrs expected life left</span></div>' +
         '<table class="d1-table"><thead><tr><th>Option</th><th>Tampa Bay Fair Range</th><th class="num">Recommendation</th></tr></thead><tbody>' +
-        '<tr><td><strong>Repair Capacitor &amp; Drain</strong><br><span style="font-size:11.5px;color:#5A6876">Card C1 pro fee: $7 · $0 homeowner fee</span></td><td>$280 - $420</td><td class="num">Repair now</td></tr>' +
+        '<tr><td><strong>Repair Capacitor & Drain</strong><br><span style="font-size:11.5px;color:#5A6876">Card C1 pro fee: $7 · $0 homeowner fee</span></td><td>$280 - $420</td><td class="num">Repair now</td></tr>' +
         '<tr><td><strong>Full System Replacement</strong><br><span style="font-size:11.5px;color:#5A6876">Optional Paid PM available on $5K+ jobs</span></td><td>$7,200 - $9,400</td><td class="num">Wait 8+ yrs</td></tr>' +
         '</tbody></table></div>' +
         '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="open-p2-compare">Compare an outside quote</button>';
@@ -5406,11 +5594,11 @@ a.btn { text-decoration: none; }
         slots.map(function (s) { return '<button class="slot-btn ' + (sel === s ? "on" : "") + '" data-act="pick-slot" data-slot="' + esc(s) + '">' + esc(s) + '</button>'; }).join("") +
         '</div>' +
         '<div class="d1-box" style="margin:10px 0">' +
-          '<div class="d1-head"><span class="d1-title">Included Homeowner Protection</span><span class="d1-meta">$0 platform fee</span></div>' +
+          '<div class="d1-head"><span class="d1-title">Included Protection</span><span class="d1-meta">$0 platform fee</span></div>' +
           '<div style="padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#263849">' +
-            '<div><strong>Automatic Workmanship Backing:</strong> 90-day labor backing tied to unaltered photo proof filed straight to your Home Record.</div>' +
+            '<div><strong>90-day workmanship backing</strong></div>' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid rgba(38,56,73,0.12)">' +
-              '<span><strong>Time-Boxed Smart-Lock PIN:</strong> <span class="d1-pin">482916</span> (4-hr window, auto-expires)</span>' +
+              '<span><strong>Smart-Lock PIN</strong> <span class="d1-pin">482916</span> · 4-hr window</span>' +
               '<button type="button" class="d1-btn ' + (d1Ensure().lockEnabled ? 'd1-btn-navy' : '') + '" data-act="d1-toggle-lock">' + (d1Ensure().lockEnabled ? 'Auto-PIN: On' : 'Auto-PIN: Off') + '</button>' +
             '</div>' +
           '</div>' +
@@ -6332,6 +6520,12 @@ a.btn { text-decoration: none; }
         closeTalk();
         render();
         return { text: "Opened the Free Pre-Project Permit Check. Select your county or city and project type." };
+      }
+      if (/rebate|insurance credit|insurance discount|wind mitigation credit/.test(t)) {
+        activeSheet = { type: "diy-grants-calc" };
+        closeTalk();
+        render();
+        return { text: "Opened Grants & Rebates for 4821 Bayshore Blvd." };
       }
       if (/grant|ship|charity|afford|assistance|aid|my safe florida/.test(t)) {
         activeSheet = { type: "diy-grants" };
@@ -8739,7 +8933,7 @@ function renderP6ProjectSheet() {
     '<div class="card card-pad" style="gap:8px">' +
     kv("Final acceptance", p.finalAccepted ? "Signed by owner (Final close logged)" : "Awaiting final inspection & " + openPunch + " punch items") +
     kv("Warranty registration", "Carrier 24VNA6 Serial C2612-90411 + 2-yr written labor warranty") +
-    kv("Permanent Home Record", "Permits, invoices, lien waivers, photos & warranties auto-filed to 4821 Bayshore Blvd") +
+    kv("Permanent Home Record", "Permits, invoices, lien waivers, photos & warranties saved to 4821 Bayshore Blvd") +
     '<button class="btn ' + (p.finalAccepted ? "btn-outline" : "btn-black") + ' btn-sm" data-act="p6-accept-final">' +
     (p.finalAccepted ? "Final acceptance recorded" : "Sign final acceptance") + '</button>' +
     '</div></div>';
@@ -8898,11 +9092,11 @@ function renderDiyHomeStrip() {
   }).join("");
 
   return renderD1BeforeYouSpendAndAutoFill() +
-    '<details class="d1-deep"><summary><span>More diagnostic &amp; grant tools</span><span class="d1-meta">HVAC &amp; Plumbing pilot</span></summary>' +
+    '<details class="d1-deep"><summary><span>More diagnostic & grant tools</span></summary>' +
     '<div class="section" style="padding:10px 12px 12px">' +
     '<div class="card card-pad" style="gap:10px;border:1px solid #263849">' +
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong style="font-size:15px;color:#18222C">Before you spend $8,400 replacing your AC</strong><span class="pill pill-dark">Before you spend</span></div>' +
-    '<span class="row-sub">4-question check: Do I need to pay? Reasonable price? Anything missing? What next? Works even with an incomplete Home Record.</span>' +
+    '' +
     '<button class="btn btn-black btn-full" data-act="open-p1-warranty">Run Before you spend check</button>' +
     '<div class="chip-row" style="margin-top:2px">' +
     '<button class="chip" data-act="open-p6-project">Large-project tracker ($19,700)</button>' +
@@ -8916,7 +9110,7 @@ function renderDiyHomeStrip() {
     '<button class="diy-qbtn" data-act="diy-open-permit">Pre-Project Permit Check</button>' +
     '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants & Aid</button>' +
     '</div>' +
-    '<div class="habit-strip"><div class="sec-label"><span>Micro-Maintenance Habit Loop</span><span>4821 Bayshore Blvd</span></div>' +
+    '<div class="habit-strip"><div class="sec-label"><span>Home Maintenance</span><span>4821 Bayshore Blvd</span></div>' +
     '<div class="habit-cards">' + cards + '</div></div>';
 }
 
@@ -9116,6 +9310,12 @@ function renderDiySheet(sheet) {
 
 var diyOrigSheet = renderSheet;
 renderSheet = function () {
+  if (activeSheet && activeSheet.type === "diy-grants-calc") {
+    var gs = renderGrantsCalcSheet();
+    return '<div class="sheet-backdrop" data-act="close-sheet"><div class="sheet-panel">' +
+      '<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">' + esc(gs.title) + '</h2><button class="sheet-close" data-act="close-sheet" aria-label="Close">×</button></div>' +
+      gs.body + '</div></div>';
+  }
   if (activeSheet && String(activeSheet.type).indexOf("diy-") === 0) {
     var s = renderDiySheet(activeSheet);
     if (!s) return "";
@@ -9157,6 +9357,27 @@ document.addEventListener("click", function (e) {
   if (act === "diy-open-rescue") { activeSheet = { type: "diy-rescue" }; render(); return; }
   if (act === "diy-open-permit") { activeSheet = { type: "diy-permit" }; render(); return; }
   if (act === "diy-open-grants") { activeSheet = { type: "diy-grants" }; render(); return; }
+  if (act === "diy-gr-open") { grEnsure(); activeSheet = { type: "diy-grants-calc" }; render(); return; }
+  if (act.indexOf("diy-gr-") === 0) {
+    var gg = grEnsure();
+    if (act === "diy-gr-proj") gg.project = el.dataset.val;
+    if (act === "diy-gr-county") gg.county = el.dataset.val;
+    if (act === "diy-gr-util") gg.utility = el.dataset.val;
+    if (act === "diy-gr-gas") gg.gas = !gg.gas;
+    if (act === "diy-gr-owner") gg.owner = !gg.owner;
+    if (act === "diy-gr-edit") gg.edit = !gg.edit;
+    if (act === "diy-gr-ask") {
+      var q = grAskText();
+      activeSheet = null; saveState(); render();
+      if (window.TrussTalk) window.TrussTalk.open();
+      setTimeout(function () {
+        var inp = document.getElementById("ttcInput");
+        if (inp) { inp.value = q; inp.dispatchEvent(new Event("input", { bubbles: true })); }
+      }, 300);
+      return;
+    }
+    saveState(); render(); return;
+  }
   if (act === "diy-open-habit") { activeSheet = { type: "diy-habit", id: el.dataset.id }; render(); return; }
 
   if (act === "diy-set-rescue-trade") { d.rescueTrade = el.dataset.val; saveState(); render(); return; }
@@ -9374,7 +9595,7 @@ document.addEventListener("click", function (e) {
     }).join("");
     return '<div class="card">' + rows + '</div>' + renderVaultExtras() + qxBlueprintBlock("docs") +
       '<button class="btn btn-black btn-full" style="margin-top:10px" data-act="open-share">Share Home Record</button>' +
-      '<div class="card" style="margin-top:10px"><div class="row"><div class="row-main"><span class="row-title">Truss Docs &amp; e-sign</span><span class="row-sub">Standards, leases, lien waivers</span></div><button class="btn btn-outline btn-sm" data-act="open-esign">Open</button></div></div>';
+      '<div class="card" style="margin-top:10px"><div class="row"><div class="row-main"><span class="row-title">Truss Docs & e-sign</span><span class="row-sub">Standards, leases, lien waivers</span></div><button class="btn btn-outline btn-sm" data-act="open-esign">Open</button></div></div>';
   }
   function d2CareBody() {
     return '<div class="card card-pad">' +
@@ -9382,7 +9603,7 @@ document.addEventListener("click", function (e) {
       kv("Care Plan cap", "$" + ((state.carePlan && state.carePlan.autopilotCap) || 150) + " preventive") +
       kv("Equipment labels", "5 scanned (Trane, Rheem, Square D)") +
       kv("Warranty reminders", "Active · next expiry Oct 2027") +
-      '</div><div style="display:flex;gap:8px"><button class="btn btn-black btn-sm" style="flex:1" data-act="open-care-plan">Care plan &amp; visits</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="scan-label">Scan equipment label</button></div>';
+      '</div><div style="display:flex;gap:8px"><button class="btn btn-black btn-sm" style="flex:1" data-act="open-care-plan">Care plan & visits</button><button class="btn btn-outline btn-sm" style="flex:1" data-act="scan-label">Scan equipment label</button></div>';
   }
   function d2ServiceDaysBody() {
     return '<div class="card">' +
@@ -9398,9 +9619,9 @@ document.addEventListener("click", function (e) {
     }).join("");
     return '<div class="card">' +
       '<button class="row row-click" data-act="d2-record" data-id="' + h.id + '"><div class="row-main"><span class="row-title">' + esc(h.addr) + '</span><span class="row-sub">Home Record · systems, permits, timeline</span></div><div class="row-right">' + ICONS.chevRight + '</div></button>' +
-      '<div class="row"><div class="row-main"><span class="row-title">Address lookup &amp; claim</span><span class="row-sub">' + (state.claimedAddress ? ('Claimed: ' + esc(state.claimedAddress)) : 'Public facts and permits for any address') + '</span></div><button class="btn btn-black btn-sm" data-act="open-address-claim">Look up</button></div>' +
+      '<div class="row"><div class="row-main"><span class="row-title">Address lookup & claim</span><span class="row-sub">' + (state.claimedAddress ? ('Claimed: ' + esc(state.claimedAddress)) : 'Public facts and permits for any address') + '</span></div><button class="btn btn-black btn-sm" data-act="open-address-claim">Look up</button></div>' +
       '</div>' +
-      (perms ? '<div class="section"><div class="sec-label"><span>Permits &amp; Inspections</span></div><div class="card">' + perms + '</div></div>' : "") +
+      (perms ? '<div class="section"><div class="sec-label"><span>Permits & Inspections</span></div><div class="card">' + perms + '</div></div>' : "") +
       '<button class="btn btn-outline btn-full" data-act="diy-open-permit">Pre-Project Permit Check</button>';
   }
   function d2CalcBody() {
@@ -9460,7 +9681,7 @@ document.addEventListener("click", function (e) {
       '<div class="row"><div class="row-main"><span class="row-title">TECO Electric outage line</span><span class="row-sub">Report or check an outage</span></div><a class="btn btn-outline btn-sm" href="tel:8775881010">Call</a></div>' +
       '<div class="row"><div class="row-main"><span class="row-title">City of Tampa Water</span><span class="row-sub">Main breaks and water emergencies</span></div><a class="btn btn-outline btn-sm" href="tel:8132748811">Call</a></div>' +
       '</div></div>' +
-      '<button class="btn btn-outline btn-full" data-act="diy-open-grants">Repair Grants &amp; Aid after a storm</button>';
+      '<button class="btn btn-outline btn-full" data-act="diy-open-grants">Repair Grants & Aid after a storm</button>';
   }
 
   function d2ToolPage() {
@@ -9481,14 +9702,14 @@ document.addEventListener("click", function (e) {
       body = '<div class="chip-row" style="margin-bottom:14px">' +
         '<button class="diy-qbtn primary" data-act="diy-open-rescue">Finish or Fix My DIY</button>' +
         '<button class="diy-qbtn" data-act="diy-open-permit">Pre-Project Permit Check</button>' +
-        '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants &amp; Aid</button></div>' +
+        '<button class="diy-qbtn" data-act="diy-open-grants">Check Repair Grants & Aid</button></div>' +
         d2GetItDoneBody();
     } else if (k === "records") body = d2RecordsBody();
     else if (k === "saved") body = renderBuyerSaved().replace(/^<div class="page">[\s\S]*?<\/div>\s*(?=<div style="margin-bottom:14px">)/, "");
     else if (k === "vault") body = d2VaultBody();
     else if (k === "care") body = d2CareBody();
     else if (k === "ratings") body = '<div class="card card-pad"><div class="row-main"><span class="row-title">Three tiers from verified jobs</span><span class="row-sub">Company, technician, and solo pro or homeowner</span></div>' +
-      '<button class="btn btn-black btn-full" data-act="rt-open" data-company="hvac">Open Ratings &amp; Reviews</button></div>' + nrFindSection();
+      '<button class="btn btn-black btn-full" data-act="rt-open" data-company="hvac">Open Ratings & Reviews</button></div>' + nrFindSection();
     else if (k === "servicedays") body = d2ServiceDaysBody();
     else if (k === "calc") body = d2CalcBody();
     else if (k === "happenings") body = d2HappeningsBody();
@@ -9775,8 +9996,8 @@ document.addEventListener("click", function (e) {
     var open = !!(state.propOpen && state.propOpen["pro-badge"]);
     return '<div class="d-sec">' +
       '<button type="button" class="d-head" data-act="toggle-prop-sec" data-k="pro-badge" aria-expanded="' + open + '">' +
-        '<span>Truss Verified Website Badge &amp; Kit</span>' +
-        '<span class="d-meta">' + (open ? 'Hide' : TVB.jobs + ' verified jobs · Embed, SVG/PNG &amp; QR') + '</span>' +
+        '<span>Truss Verified Website Badge & Kit</span>' +
+        '<span class="d-meta">' + (open ? 'Hide' : TVB.jobs + ' verified jobs · Embed, SVG/PNG & QR') + '</span>' +
       '</button>' +
       (open ? '<div class="d-body">' + tvbBody() + '</div>' : '') +
     '</div>';
@@ -9787,7 +10008,7 @@ document.addEventListener("click", function (e) {
         '<div class="tvb-prof">' +
           '<div class="tvb-prof-top">' + tvbBadge(false, "") + '</div>' +
           '<h2 class="tvb-name">Suncoast HVAC</h2>' +
-          '<p class="tvb-trade">Heating &amp; Cooling · Tampa Bay, FL</p>' +
+          '<p class="tvb-trade">Heating & Cooling · Tampa Bay, FL</p>' +
           '<div class="tvb-stats">' +
             '<div class="tvb-stat"><b>126</b><span>Verified jobs logged to Home Records</span></div>' +
             '<div class="tvb-stat"><b>97%</b><span>30-day verified outcome rate</span></div>' +
@@ -9807,7 +10028,7 @@ document.addEventListener("click", function (e) {
       '</div>';
   }
   function tvbKitSheet() {
-    return '<div class="tvb-sheet-hd"><div><div class="tvb-sheet-ey">Pro Profile</div><div class="tvb-sheet-tt">Truss Verified Website Badge &amp; Kit</div></div><button type="button" class="tvb-sheet-x" data-act="close-sheet" aria-label="Close">&times;</button></div>' +
+    return '<div class="tvb-sheet-hd"><div><div class="tvb-sheet-ey">Pro Profile</div><div class="tvb-sheet-tt">Truss Verified Website Badge & Kit</div></div><button type="button" class="tvb-sheet-x" data-act="close-sheet" aria-label="Close">&times;</button></div>' +
       '<div class="tvb-sheet-bd">' + tvbBody() + '</div>';
   }
   var tvbPrevRenderSheet = renderSheet;
@@ -9885,7 +10106,7 @@ document.addEventListener("click", function (e) {
     if (act === "d1-inspect-drop") {
       e.stopPropagation();
       var d = d1Ensure(); d.inspectionParsed = true; saveState(); render();
-      showToast("Inspection PDF parsed: 4 systems saved to Home Record");
+      showToast("4 systems added to Home Record");
       return;
     }
     if (act === "d1-copy-inbox") {
@@ -9898,7 +10119,7 @@ document.addEventListener("click", function (e) {
     if (act === "d1-sim-receipt") {
       e.stopPropagation();
       var d2 = d1Ensure(); d2.inboxReceipts += 1; d2.extraRepairAmt += 185; saveState(); render();
-      showToast("Receipt ($185) auto-filed to Home Record & Schedule E Line 14");
+      showToast("Receipt ($185) added to Home Record");
       return;
     }
     if (act === "d1-toggle-offline") {
@@ -9910,14 +10131,14 @@ document.addEventListener("click", function (e) {
         showToast("Synced " + synced + " completion photos to Home Record");
       } else {
         d3.offline = true; if (d3.queuedPhotos === 0) d3.queuedPhotos = 2; saveState(); render();
-        showToast("Offline Field Mode active · Local job cache ready");
+        showToast("Offline");
       }
       return;
     }
     if (act === "d1-queue-photo") {
       e.stopPropagation();
       var d4 = d1Ensure(); d4.queuedPhotos += 1; saveState(); render();
-      showToast("Photo saved locally (" + d4.queuedPhotos + " queued · zero data lost)");
+      showToast("Photo saved · " + d4.queuedPhotos + " queued");
       return;
     }
     if (act === "d1-set-payout") {
@@ -9944,7 +10165,7 @@ document.addEventListener("click", function (e) {
       var bar = document.createElement("div");
       bar.id = "d1TalkBar";
       bar.className = "d1-talk-bar";
-      bar.innerHTML = '<button type="button" data-act="open-p2-compare">Quote Check</button><button type="button" data-act="open-p1-warranty">Warranty Check</button><button type="button" data-act="d1-repair-replace">Repair vs. Replace</button>';
+      bar.innerHTML = '<button type="button" data-act="open-p2-compare">Check a quote</button><button type="button" data-act="open-p1-warranty">Check warranty</button><button type="button" data-act="d1-repair-replace">Repair or replace</button>';
       head.insertAdjacentElement("afterend", bar);
     }
   }, 50);
@@ -9956,10 +10177,547 @@ document.addEventListener("click", function (e) {
     openLandlordPortfolio: function () { state.role = "LORD"; state.tab = 1; activeSheet = null; saveState(); render(); }
   };
 
+
+/* ===== Grants & Rebates calculator (expanded, 4 categories) ===== */
+(function () {
+  var GR_CHECKED = "December 20, 2026";
+  var GR_PROJECTS = [
+    { id: "roof", label: "Roof & Windows" },
+    { id: "ac", label: "AC & Heat Pump" },
+    { id: "wh", label: "Water Heater" },
+    { id: "elec", label: "Electrical & Solar" },
+    { id: "insul", label: "Insulation" }
+  ];
+  var GR_UTILS = ["TECO", "Duke Energy Florida", "FPL"];
+  var GR_COUNTIES = ["Hillsborough County", "Pinellas County", "Pasco County"];
+  var MSFH_URL = "https://www.mysafeflhome.com/";
+
+  window.grEnsure = function grEnsure() {
+    var d = diyEnsure();
+    if (!d.gr) d.gr = { project: "roof", utility: "TECO", gas: true, county: "Hillsborough County", owner: true, edit: false };
+    return d.gr;
+  }
+
+  function grRow(o) {
+    return '<div class="gr-row">' +
+      '<div class="gr-row-top"><span class="gr-name">' + esc(o.name) + '</span><span class="gr-amt">' + esc(o.amt) + '</span></div>' +
+      (o.what ? '<div class="gr-what">' + esc(o.what) + '</div>' : '') +
+      (o.rules || []).map(function (r) { return '<div class="gr-rule">' + esc(r) + '</div>'; }).join("") +
+      '<div class="gr-status">' + esc(o.status) + (o.url ? ' · <a href="' + esc(o.url) + '" target="_blank" rel="noopener">Official site</a>' : '') + '</div>' +
+      '</div>';
+  }
+
+  function grMsfh(g) {
+    if (!g.owner) return { name: "My Safe Florida Home", amt: "Not eligible", what: "State grant for roof, windows, doors and shutters", rules: ["For owner-occupied homes with a homestead exemption"], status: "Portal live since December 4, 2026", url: MSFH_URL };
+    return { name: "My Safe Florida Home", amt: "Up to $10,000", what: "State grant for roof, windows, doors and shutters", rules: ["Your home: built 1998, homestead on record", "Also needs: low or moderate income, insured value $700,000 or less, a program inspection first", "Low income: no match. Moderate income: you pay $1 for every $2 from the state"], status: "Portal live since December 4, 2026", url: MSFH_URL };
+  }
+
+  function grCounty(g) {
+    var names = { "Hillsborough County": "Hillsborough County repair programs", "Pinellas County": "Pinellas County home repair programs", "Pasco County": "Pasco County rehabilitation programs" };
+    return { name: names[g.county] || "County repair programs", amt: "Varies", what: "Repair help, usually income based", rules: [], status: "Check funding" };
+  }
+
+  function grUtility(g) {
+    var p = g.project, u = g.utility, rows = [];
+    if (u === "TECO") {
+      if (p === "ac") {
+        rows.push({ name: "TECO Heating & Cooling rebate", amt: "$40 or $550", what: "New ducted AC or heat pump", rules: ["$40 at SEER 16.0 (SEER2 15.2). $550 at SEER 17.0 (SEER2 16.2)", "Your AC was installed in 2022, from your Home Record", "Contractor takes the rebate off your invoice. Apply within 90 days of install"], status: "Available", url: "https://www.tampaelectric.com/residential/saveenergy/heatingcooling/" });
+        rows.push({ name: "TECO ENERGY STAR smart thermostat rebate", amt: "Up to $22", what: "New ENERGY STAR smart thermostat", rules: ["Apply within 90 days of purchase"], status: "Available", url: "https://www.tampaelectric.com/residential/saveenergy/energystarsmartthermostat/" });
+        rows.push({ name: "TECO Ductwork program", amt: "$125 per unit", what: "Duct sealing by a TECO-approved contractor, price per heating and cooling unit", rules: ["TECO inspection first. Extensive repairs cost more"], status: "Available", url: "https://www.tampaelectric.com/residential/saveenergy/ductwork/" });
+      } else if (p === "insul") {
+        rows.push({ name: "TECO Ceiling Insulation rebate", amt: "$0.16 per sq ft", what: "Per square foot of R-11 insulation installed", rules: ["TECO attic inspection and rebate certificate first. Certificate valid one year"], status: "Available", url: "https://www.tampaelectric.com/residential/saveenergy/ceilinginsulation/" });
+      } else {
+        rows.push({ name: "TECO rebates", amt: "None listed", what: "TECO lists rebates for AC, smart thermostats and ceiling insulation", rules: [], status: "Checked " + GR_CHECKED, url: "https://www.tampaelectric.com/residential/saveenergy/" });
+      }
+    } else if (u === "Duke Energy Florida") {
+      if (p === "ac") {
+        rows.push({ name: "Duke Energy Florida HVAC rebate", amt: "$300 to $1,000", what: "Replacement heating and cooling system", rules: ["$300 new AC. $500 new heat pump replacing a heat pump", "$600 or $1,000 new heat pump replacing electric strip heat", "Free Home Energy Check before work, or within the past 24 months. Permit required"], status: "Available, processing delays reported", url: "https://www.duke-energy.com/Home/Products/Home-Energy-Improvement/HVAC-Replacement" });
+      } else if (p === "insul") {
+        rows.push({ name: "Duke Energy Florida attic insulation rebate", amt: "See Duke Energy amounts", what: "Attic insulation upgrade", rules: ["Free Home Energy Check first. Duke Energy prequalified contractor required"], status: "Check current amounts with Duke Energy", url: "https://www.duke-energy.com/home/products/home-energy-improvement/prerequisites" });
+      } else {
+        rows.push({ name: "Duke Energy Florida rebates", amt: "See Duke Energy amounts", what: "Home Energy Improvement rebates", rules: ["Free Home Energy Check before work"], status: "Check current amounts with Duke Energy", url: "https://www.duke-energy.com/home/products/home-energy-improvement/prerequisites" });
+      }
+    } else {
+      if (p === "ac") {
+        rows.push({ name: "FPL AC rebate", amt: "$200", what: "New AC system, indoor and outdoor units, SEER2 15.2 or higher", rules: ["Installed by an FPL-approved contractor. Credited on the invoice"], status: "Available", url: "https://www.fpl.com/save/programs/ac-rebate-faqs.html" });
+      } else if (p === "insul") {
+        rows.push({ name: "FPL ceiling insulation", amt: "See FPL amounts", what: "Ceiling insulation by an FPL-approved contractor", rules: [], status: "Check current amounts with FPL" });
+      } else {
+        rows.push({ name: "FPL rebates", amt: "See FPL amounts", what: "FPL residential programs", rules: [], status: "Check current amounts with FPL" });
+      }
+    }
+    if (g.gas && p === "wh") {
+      rows.push({ name: "Peoples Gas water heater rebate", amt: "$350 to $700", what: "New natural gas water heater", rules: ["Tank: $550 replacing electric, $350 replacing gas", "ENERGY STAR tank: $650 replacing electric, $400 replacing gas", "Tankless: $700 replacing electric, $550 replacing gas", "Peoples Gas customer or landlord. Apply within 12 months of install"], status: "Available", url: "https://www.peoplesgas.com/residential/saveenergy/rebates/waterheating/" });
+    }
+    if (p === "wh" || p === "elec") {
+      rows.push({ name: "Tampa Bay Water Wise rebates", amt: "Up to $1,000", what: "Water-saving upgrades for City of Tampa, Hillsborough, St. Petersburg, Pinellas and Pasco water customers", rules: ["WaterSense high-efficiency toilet: up to $200. Sprinkler upgrades: from $100", "Shallow irrigation well: up to $1,000"], status: "Subject to utility eligibility and funding", url: "https://www.tampa.gov/water/conservation/rebates-water-saving-devices" });
+    }
+    return rows;
+  }
+
+  function grInsurance(g) {
+    var p = g.project, rows = [];
+    if (p === "roof" || p === "insul") {
+      rows.push({ name: "Wind mitigation credits", amt: "Set by your insurer", what: "Roof-to-wall attachment, roof deck attachment, roof covering, secondary water resistance, roof shape", rules: ["Documented on form OIR-B1-1802 by a qualified inspector", "Applies to the wind part of your premium. Required by Fla. Stat. 627.0629", "Your record: 2019 shingle roof, wind mitigation verified"], status: "Ask your insurer", url: "https://www.citizensfla.com/discounts" });
+    }
+    if (p === "roof") {
+      rows.push({ name: "Impact windows, doors and shutters", amt: "Set by your insurer", what: "Opening protection credit", rules: ["Documented on form OIR-B1-1802"], status: "Ask your insurer", url: "https://www.citizensfla.com/discounts" });
+      rows.push({ name: "Roof age", amt: "No set credit", what: "Roof age affects coverage", rules: ["Insurers may not refuse or nonrenew a policy only because a roof is under 15 years old (Fla. Stat. 627.7011)", "Any premium difference for a new roof depends on your insurer"], status: "Ask your insurer" });
+    }
+    if (p === "wh" || p === "elec") {
+      rows.push({ name: "Smart water shutoff valve", amt: "Set by your insurer", what: "Leak detection and automatic shutoff", rules: ["Some insurers offer a discount. Not offered by every insurer"], status: "Ask your insurer" });
+    }
+    if (p === "elec") {
+      rows.push({ name: "Centrally monitored alarm", amt: "Set by your insurer", what: "Monitored fire alarm or burglar alarm", rules: ["Documentation required before the discount is applied"], status: "Ask your insurer", url: "https://www.citizensfla.com/discounts" });
+    }
+    if (p === "ac") {
+      rows.push({ name: "Homeowners insurance credits", amt: "None listed", what: "Wind mitigation and alarm credits apply to roof, windows and alarm systems", rules: [], status: "Checked " + GR_CHECKED });
+    }
+    return rows;
+  }
+
+  function grBrand(g) {
+    var p = g.project;
+    if (p === "ac") {
+      return [
+        { name: "Carrier Cool Cash", amt: "Seasonal", what: "Carrier consumer rebate", rules: ["Last season: purchases August 1 to November 20, 2026"], status: "Season ended. Ask your dealer about the next offer", url: "https://www.carrier.com/us/en/residential/homeowner-resources/rebates/" },
+        { name: "Lennox fall rebate", amt: "Seasonal", what: "Lennox consumer rebate through participating dealers", rules: ["Last season: purchases September 14 to December 4, 2026. Claims for those purchases close January 10, 2027"], status: "Season ended. Ask your dealer about the next offer" },
+        { name: "Trane seasonal offer", amt: "Seasonal", what: "Trane instant rebates through participating dealers", rules: ["Amount set by the dealer"], status: "Check your quote", url: "https://www.trane.com/residential/en/campaigns/2026-offer/" }
+      ];
+    }
+    return [{ name: "Manufacturer and dealer offers", amt: "Seasonal", what: "Promotions from manufacturers, dealers and retailers", rules: ["Amounts change by season and dealer"], status: "Check your quote" }];
+  }
+
+  function grHeadline(g) {
+    var p = g.project;
+    if (p === "roof") return g.owner ? ["Up to $10,000", "in state grant money, if you qualify"] : ["Insurance credits", "wind mitigation credits set by your insurer"];
+    if (p === "ac") {
+      if (g.utility === "TECO") return ["Up to $550", "in TECO rebates after the work, if the equipment qualifies"];
+      if (g.utility === "Duke Energy Florida") return ["Up to $1,000", "in Duke Energy rebates after the work, if the equipment qualifies"];
+      return ["$200", "FPL AC rebate, credited on the invoice, if the equipment qualifies"];
+    }
+    if (p === "wh") return g.gas ? ["Up to $700", "in Peoples Gas rebates after the work, if the equipment qualifies"] : ["Up to $1,000", "in Tampa Bay Water Wise rebates, depending on the upgrade"];
+    if (p === "insul") {
+      if (g.utility === "TECO") return ["$0.16 per sq ft", "in TECO ceiling insulation rebates, after a TECO inspection"];
+      return ["Insurance credits", "wind mitigation credits set by your insurer"];
+    }
+    return ["No rebate listed", "for electrical or solar work. Federal credits ended December 31, 2025"];
+  }
+
+  function grSummary(g) {
+    var p = g.project;
+    var grants = p === "roof" ? (g.owner ? "Up to $10,000" : "Owner-occupied") : "Income-based";
+    var util = "None listed";
+    if (p === "ac") util = g.utility === "TECO" ? "Up to $550" : (g.utility === "Duke Energy Florida" ? "Up to $1,000" : "$200");
+    if (p === "insul") util = g.utility === "TECO" ? "$0.16 per sq ft" : "See amounts";
+    if (p === "wh") util = g.gas ? "Up to $700" : "Up to $1,000";
+    if (p === "elec") util = "Water Wise up to $1,000";
+    if ((p === "roof") && g.utility !== "TECO") util = "See amounts";
+    var ins = (p === "roof" || p === "insul" || p === "wh" || p === "elec") ? "Varies by insurer" : "None listed";
+    return [["Grants", grants], ["Utility rebates", util], ["Insurance credits", ins], ["Brand rebates", "Seasonal"]];
+  }
+
+  function grSection(title, rows, key, g) {
+    return '<div class="gr-sec"><div class="gr-sec-h">' + esc(title) + '</div>' + rows.map(grRow).join("") + '</div>';
+  }
+
+  window.renderGrantsCalcSheet = function () {
+    var g = grEnsure();
+    var projLabel = (GR_PROJECTS.find(function (x) { return x.id === g.project; }) || GR_PROJECTS[0]).label;
+    var head = grHeadline(g);
+    var grants = [];
+    if (g.project === "roof") grants.push(grMsfh(g));
+    grants.push(grCounty(g));
+    var html = '<div class="gr" id="grCalc">' +
+      '<div class="gr-facts"><div><div class="gr-facts-1">4821 Bayshore Blvd · ' + esc(g.county) + ' · ' + esc(g.utility) + (g.gas ? ' · Peoples Gas' : '') + '</div>' +
+      '<div class="gr-facts-2">Built 1998 · ' + (g.owner ? 'Homestead · Owner-occupied' : 'Not owner-occupied') + ' · Roof 2019 · AC installed 2022</div></div>' +
+      '<button type="button" class="gr-link" data-act="diy-gr-edit">' + (g.edit ? 'Done' : 'Change') + '</button></div>';
+    if (g.edit) {
+      html += '<div class="gr-edit">' +
+        '<div class="gr-edit-k">County</div><div class="gr-opts">' + GR_COUNTIES.map(function (c) { return '<button type="button" class="gr-opt' + (g.county === c ? ' on' : '') + '" data-act="diy-gr-county" data-val="' + esc(c) + '">' + esc(c.replace(" County", "")) + '</button>'; }).join("") + '</div>' +
+        '<div class="gr-edit-k">Electric utility</div><div class="gr-opts">' + GR_UTILS.map(function (c) { return '<button type="button" class="gr-opt' + (g.utility === c ? ' on' : '') + '" data-act="diy-gr-util" data-val="' + esc(c) + '">' + esc(c) + '</button>'; }).join("") + '</div>' +
+        '<div class="gr-edit-k">Home</div><div class="gr-opts">' +
+        '<button type="button" class="gr-opt' + (g.gas ? ' on' : '') + '" data-act="diy-gr-gas">Peoples Gas customer</button>' +
+        '<button type="button" class="gr-opt' + (g.owner ? ' on' : '') + '" data-act="diy-gr-owner">Owner-occupied</button></div></div>';
+    }
+    html += '<div class="gr-label">Project</div><div class="gr-projects">' + GR_PROJECTS.map(function (x) {
+      return '<button type="button" class="gr-proj' + (g.project === x.id ? ' on' : '') + '" data-act="diy-gr-proj" data-val="' + x.id + '">' + esc(x.label) + '</button>';
+    }).join("") + '</div>';
+    html += '<div class="gr-answer"><div class="gr-answer-k">' + esc(projLabel) + ' at your home</div><div class="gr-big">' + esc(head[0]) + '</div><div class="gr-answer-s">' + esc(head[1]) + '</div>' +
+      (g.project === "roof" && g.owner ? '<div class="gr-answer-s">Plus county repair help, depending on income and funding.</div>' : '') + '</div>';
+    html += '<div class="gr-sum">' + grSummary(g).map(function (s) { return '<div><span>' + esc(s[0]) + '</span><strong>' + esc(s[1]) + '</strong></div>'; }).join("") + '</div>';
+    html += grSection("Grants", grants, "g", g);
+    html += grSection("Utility rebates", grUtility(g), "u", g);
+    html += grSection("Insurance credits", grInsurance(g), "i", g);
+    html += grSection("Brand & company rebates", grBrand(g), "b", g);
+    html += '<div class="gr-sec"><div class="gr-sec-h">Federal tax credits</div>' +
+        grRow({ name: g.project === "elec" ? "Residential Clean Energy Credit (25D)" : "Energy Efficient Home Improvement Credit (25C)", amt: "Ended", what: "Not available for work installed after December 31, 2025", rules: [], status: "Ended" }) + '</div>';
+    html += '<div class="gr-actions"><button type="button" class="btn btn-black btn-full" data-act="diy-gr-ask">Ask Truss about these programs</button>' +
+      '<button type="button" class="btn btn-outline btn-full" data-act="diy-match-grant-pro" data-prog="' + esc(projLabel) + '">See pros who handle grant paperwork</button>' +
+      '<button type="button" class="btn btn-outline btn-full" data-act="diy-open-grants">Income-based repair aid</button></div>';
+    html += '<p class="gr-fine">Estimates only. Programs change and funding is limited. Confirm eligibility and amounts with each program before you start work. Checked ' + GR_CHECKED + '.</p>';
+    html += '</div>';
+    return { title: "Grants & Rebates", body: html };
+  };
+
+  window.grAskText = function () {
+    var g = grEnsure();
+    var projLabel = (GR_PROJECTS.find(function (x) { return x.id === g.project; }) || GR_PROJECTS[0]).label;
+    return "What grants, utility rebates, insurance credits and brand rebates can I get for " + projLabel.toLowerCase() + " at 4821 Bayshore Blvd, Tampa (" + g.county + ", " + g.utility + ")?";
+  };
+})();
+
   window.TrussD2 = { open: d2OpenTool, top6: d2Top6, state: function () { return { tool: d2Tool, from: d2From, all: d2All }; } };
   render();
 })();
 
+</script>
+<div id="v2VerBar" role="region" aria-label="Prototype version switcher">
+  <span class="v2-brand">Truss Prototype</span>
+  <div class="v2-seg" role="tablist" aria-label="Design version">
+    <button type="button" data-ver="1" aria-pressed="false">V1 · Classic</button>
+    <button type="button" data-ver="2" aria-pressed="true">V2 · Chat-Native</button>
+  </div>
+</div>
+<div id="v2App" aria-label="Truss V2 Chat-Native App"></div>
+<script id="trussV2ChatNative">
+(function () {
+  "use strict";
+  var CONNECTORS = [[{"name":"Hillsborough Permits","code":"HC"},{"name":"Pinellas Permits","code":"PC"},{"name":"TECO Rebates","code":"TE"},{"name":"Duke Energy","code":"DE"},{"name":"My Safe FL Home","code":"MS"},{"name":"Pasco Permits","code":"PA"}],[{"name":"Bradford White","code":"BW"},{"name":"Trane","code":"TR"},{"name":"GAF","code":"GF"},{"name":"FEMA Flood","code":"FM"},{"name":"Insurance Discounts","code":"IN"},{"name":"Carrier","code":"CR"}],[{"name":"Rheem","code":"RH"},{"name":"Tampa Permitting","code":"TP"},{"name":"FL Wind Mitigation","code":"WM"},{"name":"Lennox","code":"LX"},{"name":"Square D","code":"SD"},{"name":"Citizens Credits","code":"CZ"}]];
+  var ROLE_GROUPS = [{"roleId":"HOME","roleName":"Your Home","locked":false,"cards":[{"id":"quote","cat":"Pros","label":"Your Home · Quote Check","title":"Quote Check","sub":"Fair-price check against Tampa Bay jobs","photo":"p-ac_crew","pri":"Check a quote","sec":"Details","action":"chat:quote"},{"id":"grants","cat":"Grants & Rebates","label":"Your Home · Grants & Rebates","title":"Grants & Rebates","sub":"Stack grants, utility, insurance and brand savings","photo":"p-florida","pri":"Find savings","sec":"Details","action":"chat:grants"},{"id":"warranty","cat":"Warranties","label":"Your Home · Warranty Check","title":"Warranty Check","sub":"Active parts and labor coverage by serial","photo":"p-undersink","pri":"Check coverage","sec":"Details","action":"chat:warranty"},{"id":"access","cat":"All","label":"Your Home · Residents & Access","title":"Resident & Family Access","sub":"Homeowner, renter, caregiver and family permissions","photo":"p-apt","pri":"Manage access","sec":"Permissions","action":"sheet:permissions"},{"id":"pm","cat":"Permits","label":"Your Home · Project Manager","title":"Project Manager","sub":"Optional guided oversight on $5K+ jobs ($99 to $499)","photo":"p-roof_a","pri":"Add oversight","sec":"Pricing","action":"jobs:my"},{"id":"space","cat":"All","label":"Your Home · Space Designer","title":"Space Designer","sub":"Preview room updates with real dimensions","photo":"p-living","pri":"Open Ideas","sec":"Details","action":"tab:ideas"},{"id":"explore","cat":"Permits","label":"Your Home · Explore Homes","title":"Explore Homes","sub":"Compare permits, roof age and rebates nearby","photo":"p-oak","pri":"Explore map","sec":"Details","action":"tab:ideas"}]},{"roleId":"PRO_BUILD","roleName":"Pro & Build","locked":true,"cards":[{"id":"pro-jobs","cat":"Pros","label":"Pro & Build · Flat Fees","title":"Ready Jobs","sub":"$7, $15 or $110 flat pro fee ($3.75 to $1,500 cap)","photo":"p-plumber","pri":"Unlock workspace","sec":"Preview","action":"unlock:PRO_BUILD"},{"id":"pro-crew","cat":"Pros","label":"Pro & Build · Team Seats","title":"Crew & Dispatch","sub":"Assign field crew seats and Tampa Bay routes","photo":"p-roofcrew","pri":"Unlock workspace","sec":"Preview","action":"unlock:PRO_BUILD"},{"id":"pro-sig","cat":"Permits","label":"Pro & Build · Permit Signals","title":"Permit Signals","sub":"Verified local permit and aging-system leads","photo":"p-roofer","pri":"Unlock workspace","sec":"Preview","action":"unlock:PRO_BUILD"}]},{"roleId":"PORTFOLIO","roleName":"Portfolio & Community","locked":true,"cards":[{"id":"pm-disp","cat":"Pros","label":"Portfolio & Community · Dispatch","title":"Portfolio Dispatch","sub":"Route repairs across landlords, PMs and HOA boards","photo":"p-townhouse","pri":"Unlock workspace","sec":"Preview","action":"unlock:PORTFOLIO"},{"id":"pm-rec","cat":"Permits","label":"Portfolio & Community · Records","title":"Unit & HOA Assets","sub":"Permits, HVAC ages, roofs and pools per property","photo":"p-hoapool","pri":"Unlock workspace","sec":"Preview","action":"unlock:PORTFOLIO"},{"id":"pm-rep","cat":"Warranties","label":"Portfolio & Community · Reports","title":"Owner & Board Packets","sub":"Monthly owner statements, ARC and reserve reports","photo":"p-aerial","pri":"Unlock workspace","sec":"Preview","action":"unlock:PORTFOLIO"}]},{"roleId":"PARTNER","roleName":"Transaction & Partner","locked":true,"cards":[{"id":"rea-pkt","cat":"Permits","label":"Transaction & Partner · Realtor","title":"Listing Packet","sub":"Verified permit history, flood and roof age for buyers","photo":"p-bung","pri":"Unlock workspace","sec":"Preview","action":"unlock:PARTNER"},{"id":"rea-rec","cat":"Warranties","label":"Transaction & Partner · Closing","title":"Home Record Handoff","sub":"Transfer warranties and receipts at closing","photo":"p-ext","pri":"Unlock workspace","sec":"Preview","action":"unlock:PARTNER"},{"id":"rea-link","cat":"Permits","label":"Transaction & Partner · Share Links","title":"Scoped Partner Links","sub":"Owner-approved expiring links for lender, title and insurance","photo":"p-florida","pri":"Unlock workspace","sec":"Preview","action":"unlock:PARTNER"}]}];
+  var IDEAS = [{"id":"space-kit","cat":"Space Designer","label":"Space Designer · Kitchen & Living","title":"Open-Plan Living Refresh","sub":"Preview layout, lighting and $14.5K Tampa Bay budget","photo":"p-living","pri":"Open Designer","sec":"Save idea"},{"id":"explore-tb","cat":"Explore Homes","label":"Explore Homes · South Tampa","title":"618 Bayshore Dr · 19 Permits","sub":"2022 roof, Trane HVAC, $3,900 eligible credits","photo":"p-oak","pri":"View Home Record","sec":"Save home"},{"id":"before-after","cat":"Before & After","label":"Before & After · Primary Suite","title":"Calm Coastal Suite Redesign","sub":"Matched paint, millwork and $850 utility rebates","photo":"p-room","pri":"Try on my room","sec":"Cost & Rebates"},{"id":"saved-bung","cat":"Saved Homes","label":"Saved Homes · Hyde Park","title":"914 S Rome Ave · Saved","sub":"Wind mitigation verified · $920/yr insurance credit","photo":"p-bung","pri":"Compare","sec":"Ask Truss"}];
+  var FILTERS = ["All", "Grants & Rebates", "Permits", "Warranties", "Pros"];
+  var IDEA_FILTERS = ["All", "Space Designer", "Explore Homes", "Before & After", "Saved Homes"];
+  var params = new URLSearchParams(location.search);
+  var state = {
+    version: params.get("v") === "1" ? 1 : 2,
+    tab: params.get("tab") || "chat",
+    chatMode: params.get("chat") || "home",
+    homeMode: params.get("home") || "today",
+    jobsMode: "my",
+    filter: "All",
+    ideaFilter: "All",
+    sheet: null,
+    searchQ: "",
+    address: "412 Oak St",
+    unlockedRoles: { HOME: true },
+    staffOpen: false
+  };
+  function photoUrl(cls) { return (window.__TRUSS_PHOTOS && window.__TRUSS_PHOTOS[cls]) || ""; }
+  function svgIcon(name) {
+    var s = 'width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+    if (name === "chat") return "<svg " + s + "><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"/></svg>";
+    if (name === "home") return "<svg " + s + "><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5 9.5V20h14V9.5\"/></svg>";
+    if (name === "ideas") return "<svg " + s + "><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z\"/></svg>";
+    if (name === "jobs") return "<svg " + s + "><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>";
+    if (name === "tools") return "<svg " + s + "><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>";
+    if (name === "search") return "<svg " + s + "><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>";
+    if (name === "bell") return "<svg " + s + "><path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"/><path d=\"M13.73 21a2 2 0 0 1-3.46 0\"/></svg>";
+    if (name === "menu") return "<svg " + s + "><line x1=\"4\" y1=\"8\" x2=\"20\" y2=\"8\"/><line x1=\"4\" y1=\"16\" x2=\"14\" y2=\"16\"/></svg>";
+    if (name === "close") return "<svg " + s + "><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg>";
+    if (name === "plus") return "<svg " + s + "><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>";
+    if (name === "voice") return "<svg " + s + "><line x1=\"6\" y1=\"10\" x2=\"6\" y2=\"14\"/><line x1=\"10\" y1=\"6\" x2=\"10\" y2=\"18\"/><line x1=\"14\" y1=\"8\" x2=\"14\" y2=\"16\"/><line x1=\"18\" y1=\"10\" x2=\"18\" y2=\"14\"/></svg>";
+    if (name === "lock") return "<svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg>";
+    if (name === "chev") return "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"6 9 12 15 18 9\"/></svg>";
+    if (name === "hvac") return "<svg " + s + "><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v10M7 12h10\"/></svg>";
+    if (name === "water") return "<svg " + s + "><path d=\"M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z\"/></svg>";
+    if (name === "roof") return "<svg " + s + "><path d=\"M2 12L12 4l10 8\"/><path d=\"M5 10v9h14v-9\"/></svg>";
+    if (name === "elec") return "<svg " + s + "><polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"/></svg>";
+    if (name === "doc") return "<svg " + s + "><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/></svg>";
+    return "";
+  }
+  function showToast(msg) {
+    var el = document.getElementById("v2Toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+  function renderTopBar(centerLabel) {
+    return "<header class=\"v2-topbar\">" +
+      "<button type=\"button\" class=\"v2-icon-btn ghost\" data-v2act=\"sheet:drawer\" aria-label=\"Menu\">" + svgIcon("menu") + "</button>" +
+      "<button type=\"button\" class=\"v2-addr-btn\" data-v2act=\"sheet:address\">" + centerLabel + " " + svgIcon("chev") + "</button>" +
+      "<div class=\"v2-top-r\">" +
+        "<button type=\"button\" class=\"v2-icon-btn ghost\" data-v2act=\"sheet:search\" aria-label=\"Search\">" + svgIcon("search") + "</button>" +
+        "<button type=\"button\" class=\"v2-icon-btn ghost\" data-v2act=\"sheet:notifs\" aria-label=\"Notifications\">" + svgIcon("bell") + "<span class=\"v2-unread-dot\" aria-hidden=\"true\"></span></button>" +
+      "</div>" +
+    "</header>";
+  }
+  function renderChat() {
+    var body = "";
+    if (state.chatMode === "home") {
+      body = "<div class=\"v2-chat-home\"><div class=\"v2-chat-prompt\">What’s going on with your home?</div><div class=\"v2-chat-sub\">412 Oak St · 14 permits · $4,850 eligible rebates</div></div>";
+    } else if (state.chatMode === "grants") {
+      body = "<div class=\"v2-chat-thread\"><div class=\"v2-msg-user\">What grants and rebates apply to 412 Oak St?</div><div class=\"v2-outcome\">" +
+        "<div class=\"v2-outcome-kicker\">412 Oak St · 4 Stacked Savings Categories</div><div class=\"v2-outcome-hero\">$4,850 estimated savings</div><div class=\"v2-outcome-rows\">" +
+        "<div class=\"v2-outcome-row\"><div><div class=\"v2-or-k\">Grants</div><div class=\"v2-or-d\">My Safe Florida Home wind mitigation</div></div><div class=\"v2-or-v\">$2,500</div></div>" +
+        "<div class=\"v2-outcome-row\"><div><div class=\"v2-or-k\">Utility Rebates</div><div class=\"v2-or-d\">TECO high-efficiency HVAC & water heater</div></div><div class=\"v2-or-v\">$650</div></div>" +
+        "<div class=\"v2-outcome-row\"><div><div class=\"v2-or-k\">Insurance Discounts</div><div class=\"v2-or-d\">Annual Florida wind & roof mitigation credit</div></div><div class=\"v2-or-v\">$900/yr</div></div>" +
+        "<div class=\"v2-outcome-row\"><div><div class=\"v2-or-k\">Brand Rebates</div><div class=\"v2-or-d\">Trane & Bradford White equipment credits</div></div><div class=\"v2-or-v\">$800</div></div>" +
+        "</div><div class=\"v2-btn-row\"><button type=\"button\" class=\"v2-btn v2-btn-pri\" data-v2act=\"toast:Claim packet ready for 412 Oak St\">Claim $4,850</button><button type=\"button\" class=\"v2-btn v2-btn-sec\" data-v2act=\"tab:tools\">Open Tools</button></div></div></div>";
+    } else if (state.chatMode === "warranty") {
+      body = "<div class=\"v2-chat-thread\"><div class=\"v2-msg-user\">Check my HVAC and water heater warranties</div><div class=\"v2-outcome\">" +
+        "<div class=\"v2-outcome-kicker\">412 Oak St · Active Coverage</div><div class=\"v2-outcome-hero\">2 active equipment warranties</div><div class=\"v2-outcome-rows\">" +
+        "<div class=\"v2-outcome-row\"><div><div class=\"v2-or-k\">Trane 3-Ton HVAC</div><div class=\"v2-or-d\">10-year compressor parts covered through 2029</div></div><div class=\"v2-or-v\">Active</div></div>" +
+        "<div class=\"v2-outcome-row\"><div><div class=\"v2-or-k\">Bradford White 50 gal</div><div class=\"v2-or-d\">6-year tank warranty through 2028</div></div><div class=\"v2-or-v\">Active</div></div>" +
+        "</div><div class=\"v2-btn-row\"><button type=\"button\" class=\"v2-btn v2-btn-pri\" data-v2act=\"toast:Warranty claim started · $0 fee\">Start claim</button><button type=\"button\" class=\"v2-btn v2-btn-sec\" data-v2act=\"home:record\">Home Record</button></div></div></div>";
+    } else {
+      body = "<div class=\"v2-chat-thread\"><div class=\"v2-msg-user\">Is $11,400 fair for a 3-ton AC replacement at 412 Oak St?</div><div class=\"v2-outcome\">" +
+        "<div class=\"v2-outcome-kicker\">412 Oak St · Instant Quote Check</div><div class=\"v2-outcome-hero\">$1,800+ above Tampa Bay range</div><div class=\"v2-outcome-rows\">" +
+        "<div class=\"v2-outcome-row\"><div><div class=\"v2-or-k\">Fair Market Range</div><div class=\"v2-or-d\">14 comparable Tampa Bay 3-ton installs</div></div><div class=\"v2-or-v\">$7,800 to $9,600</div></div>" +
+        "<div class=\"v2-outcome-row\"><div><div class=\"v2-or-k\">Active Warranty</div><div class=\"v2-or-d\">Trane compressor parts covered through 2029</div></div><div class=\"v2-or-v\">Save $1,250</div></div>" +
+        "<div class=\"v2-outcome-row\"><div><div class=\"v2-or-k\">Stacked Rebates</div><div class=\"v2-or-d\">TECO HVAC credit + brand equipment rebate</div></div><div class=\"v2-or-v\">$650 ready</div></div>" +
+        "</div><div class=\"v2-btn-row\"><button type=\"button\" class=\"v2-btn v2-btn-pri\" data-v2act=\"toast:Matched 3 vetted pros · $0 homeowner fee\">Book a pro · $0</button><button type=\"button\" class=\"v2-btn v2-btn-sec\" data-v2act=\"chat:grants\">Claim $650</button></div></div></div>";
+    }
+    return renderTopBar(state.address) +
+      "<div class=\"v2-scroll v2-chat-scroll\">" + body + "</div>" +
+      "<div class=\"v2-composer-dock\">" +
+        (state.chatMode === "home" ? "<button type=\"button\" class=\"v2-today-line\" data-v2act=\"home:today\"><span class=\"v2-today-dot\" aria-hidden=\"true\"></span><span class=\"v2-today-txt\">1 job tomorrow · $650 rebate ready</span><span class=\"v2-today-arr\" aria-hidden=\"true\">&#8594;</span></button>" : "") +
+        "<div class=\"v2-chips\"><button type=\"button\" class=\"v2-chip\" data-v2act=\"chat:quote\">Check a quote</button><button type=\"button\" class=\"v2-chip\" data-v2act=\"chat:grants\">Find grants & rebates</button><button type=\"button\" class=\"v2-chip\" data-v2act=\"chat:warranty\">Check warranty</button></div>" +
+        "<form class=\"v2-composer\" id=\"v2ChatForm\"><button type=\"button\" class=\"v2-icon-btn ghost\" data-v2act=\"chat:quote\" aria-label=\"Attach quote\">" + svgIcon("plus") + "</button><input type=\"text\" id=\"v2ChatInput\" placeholder=\"Ask or drop a quote\" aria-label=\"Ask or drop a quote\"><button type=\"submit\" class=\"v2-voice-btn\" aria-label=\"Voice or send\">" + svgIcon("voice") + "</button></form>" +
+      "</div>";
+  }
+  function renderHome() {
+    var todayHtml = "<div class=\"v2-sec-label\">Up Next</div><div class=\"v2-list\">" +
+      "<button type=\"button\" class=\"v2-row\" data-v2act=\"jobs:my\"><span class=\"v2-row-ic\">" + svgIcon("hvac") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">AC Tune-Up · Reyes Air</div><div class=\"v2-row-s\">Thu 10:00 AM · You’ll get a notification when Dana is on the way.</div></span><span class=\"v2-row-end\">$0 fee</span></button>" +
+      "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:grants\"><span class=\"v2-row-ic\">" + svgIcon("elec") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">TECO HVAC Rebate Expiring</div><div class=\"v2-row-s\">$650 utility credit · Submit within 30 days</div></span><span class=\"v2-row-end\">Claim</span></button>" +
+      "</div><div class=\"v2-sec-label\">Home Care & Local Alerts</div><div class=\"v2-list\">" +
+      "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:warranty\"><span class=\"v2-row-ic\">" + svgIcon("water") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Trane Filter & Coil Service Due</div><div class=\"v2-row-s\">Keeps 10-year compressor warranty active</div></span><span class=\"v2-row-end\">Due</span></button>" +
+      "<button type=\"button\" class=\"v2-row\" data-v2act=\"home:record\"><span class=\"v2-row-ic\">" + svgIcon("roof") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Storm & Wind Mitigation Ready</div><div class=\"v2-row-s\">Hillsborough permit #2021-8841 verified · $900/yr credit</div></span><span class=\"v2-row-end\">Verified</span></button>" +
+      "</div>";
+    var recordHtml = "<div class=\"v2-list\">" +
+      "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:warranty\"><span class=\"v2-row-ic\">" + svgIcon("hvac") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">HVAC</div><div class=\"v2-row-s\">Trane 3-ton · Installed 2019 · Warranty active</div></span><span class=\"v2-row-end\">Active</span></button>" +
+      "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:warranty\"><span class=\"v2-row-ic\">" + svgIcon("water") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Water Heater</div><div class=\"v2-row-s\">Bradford White 50 gal · Installed 2022</div></span><span class=\"v2-row-end\">Active</span></button>" +
+      "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:grants\"><span class=\"v2-row-ic\">" + svgIcon("roof") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Roof</div><div class=\"v2-row-s\">GAF Timberline HDZ · Permit closed 2021</div></span><span class=\"v2-row-end\">Verified</span></button>" +
+      "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:quote\"><span class=\"v2-row-ic\">" + svgIcon("elec") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Electrical</div><div class=\"v2-row-s\">200A Square D panel · Inspected 2020</div></span><span class=\"v2-row-end\">Verified</span></button>" +
+      "<button type=\"button\" class=\"v2-row\" data-v2act=\"tab:tools\"><span class=\"v2-row-ic\">" + svgIcon("doc") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Documents & Receipts</div><div class=\"v2-row-s\">14 county permits, 4 warranties, 6 receipts</div></span><span class=\"v2-row-end\">24 files</span></button>" +
+      "</div>";
+    var propertyHtml = "<div class=\"v2-sec-label\">Valuation & Taxes</div>" +
+      "<div class=\"v2-prop-grid\">" +
+        "<div class=\"v2-prop-cell\"><div class=\"v2-prop-k\">Est. Value</div><div class=\"v2-prop-v\">$438,200</div><div class=\"v2-prop-s\">Last sale $318,000 (2019)</div></div>" +
+        "<div class=\"v2-prop-cell\"><div class=\"v2-prop-k\">Property Tax</div><div class=\"v2-prop-v\">$4,812 / yr</div><div class=\"v2-prop-s\">Assessed $364,900 · Homestead</div></div>" +
+        "<div class=\"v2-prop-cell\"><div class=\"v2-prop-k\">Rent Estimate</div><div class=\"v2-prop-v\">$2,680 / mo</div><div class=\"v2-prop-s\">HUD & local comps</div></div>" +
+        "<div class=\"v2-prop-cell\"><div class=\"v2-prop-k\">Eligible Credits</div><div class=\"v2-prop-v\">$4,850</div><div class=\"v2-prop-s\">4 matched programs</div></div>" +
+      "</div>" +
+      "<div class=\"v2-sec-label\">Parcel, Deed & Building Specs</div><div class=\"v2-list\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Hillsborough folio U-19-28-19-1AB-000004 copied\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Parcel & Zoning</div><div class=\"v2-row-s\">Folio U-19-28-19-1AB-000004 · RSC-6 Residential · 0.19 acres</div></span><span class=\"v2-row-end\">County roll</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"home:record\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Structure Specs</div><div class=\"v2-row-s\">1,940 sq ft · 3 bed · 2 bath · Built 1984 · Concrete block</div></span><span class=\"v2-row-end\">Specs</span></button>" +
+      "</div>" +
+      "<div class=\"v2-sec-label\">Flood, Storm & Insurance</div><div class=\"v2-list\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:FEMA NFHL Zone X · Evacuation Zone D\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Flood & Evacuation Zone</div><div class=\"v2-row-s\">FEMA Zone X (minimal) · Hurricane Evacuation Zone D</div></span><span class=\"v2-row-end\">Zone X</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:grants\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Wind Mitigation & Policy Vault</div><div class=\"v2-row-s\">2021 roof permit verified · Est. $900/yr credit · Renewal Nov 14</div></span><span class=\"v2-row-end\">Verified</span></button>" +
+      "</div>" +
+      "<div class=\"v2-sec-label\">Utilities, Trash & Energy</div><div class=\"v2-list\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:TECO Electric · Hillsborough Water & Sewer\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Electric, Water & Solar</div><div class=\"v2-row-s\">TECO ($184/mo EIA est.) · Hillsborough Water · 1,540 sun hrs/yr</div></span><span class=\"v2-row-end\">TECO</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Trash Mon & Thu · Recycling Thu\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Trash & Recycling Pickup</div><div class=\"v2-row-s\">Mon & Thu garbage · Thu curbside recycling · Yard waste Tue</div></span><span class=\"v2-row-end\">Schedule</span></button>" +
+      "</div>" +
+      "<div class=\"v2-sec-label\">Schools, Neighborhood & HOA</div><div class=\"v2-list\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:FL DOE 2025-26 ratings loaded\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Nearest Schools (FL DOE)</div><div class=\"v2-row-s\">Mabry Elem (A) · Coleman Middle (A) · Plant High (A)</div></span><span class=\"v2-row-end\">A-rated</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"tab:ideas\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">ZIP 33629 & Local Permits</div><div class=\"v2-row-s\">$112,400 median income · 68% owner share · 14 nearby permits</div></span><span class=\"v2-row-end\">Area</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:grants\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">HOA & Matched Rebates</div><div class=\"v2-row-s\">No mandatory HOA · 4 local & utility rebates matched</div></span><span class=\"v2-row-end\">$4,850</span></button>" +
+      "</div>";
+    var activeBody = state.homeMode === "today" ? todayHtml : state.homeMode === "record" ? recordHtml : propertyHtml;
+    return renderTopBar(state.address) +
+      "<div class=\"v2-scroll\">" +
+        "<div class=\"v2-page-head\"><div class=\"v2-page-title\">" + state.address + "</div><div class=\"v2-page-meta\">14 permits · $4,850 rebates · Hillsborough County</div></div>" +
+        "<div class=\"v2-subseg\" role=\"tablist\" aria-label=\"Home views\">" +
+          "<button type=\"button\" data-v2act=\"home:today\" aria-pressed=\"" + (state.homeMode === "today" ? "true" : "false") + "\">Today</button>" +
+          "<button type=\"button\" data-v2act=\"home:record\" aria-pressed=\"" + (state.homeMode === "record" ? "true" : "false") + "\">Record</button>" +
+          "<button type=\"button\" data-v2act=\"home:property\" aria-pressed=\"" + (state.homeMode === "property" ? "true" : "false") + "\">Property</button>" +
+        "</div>" + activeBody +
+      "</div>";
+  }
+  function renderIdeas() {
+    var filts = IDEA_FILTERS.map(function (f) {
+      return "<button type=\"button\" class=\"v2-filt\" data-v2act=\"ideafilt:" + f + "\" aria-pressed=\"" + (state.ideaFilter === f ? "true" : "false") + "\">" + f + "</button>";
+    }).join("");
+    var list = IDEAS.filter(function (x) { return state.ideaFilter === "All" || x.cat === state.ideaFilter; });
+    var cards = list.map(function (c) {
+      var bg = photoUrl(c.photo);
+      return "<article class=\"v2-idea-card\" style=\"" + (bg ? "background-image:url(" + bg + ")" : "") + "\">" +
+        "<div class=\"v2-tc-top\"><span class=\"v2-tc-cat\">" + c.label + "</span></div>" +
+        "<div class=\"v2-tc-bot\"><div><div class=\"v2-tc-title\" style=\"font-size:23px\">" + c.title + "</div><div class=\"v2-tc-sub\">" + c.sub + "</div></div>" +
+        "<div class=\"v2-tc-btns\"><button type=\"button\" class=\"v2-tc-btn pri\" data-v2act=\"toast:" + c.title + " opened\">" + c.pri + "</button><button type=\"button\" class=\"v2-tc-btn sec\" data-v2act=\"chat:grants\">" + c.sec + "</button></div></div>" +
+      "</article>";
+    }).join("");
+    return renderTopBar("Ideas") +
+      "<div class=\"v2-scroll\">" +
+        "<div class=\"v2-page-head\"><div class=\"v2-page-title\">Ideas</div><div class=\"v2-page-meta\">Space Designer · Explore Homes · Saved Homes</div></div>" +
+        "<div style=\"padding:0 16px\"><div class=\"v2-filter-bar\" role=\"tablist\">" + filts + "</div></div>" +
+        "<div class=\"v2-idea-stack\">" + cards + "</div>" +
+      "</div>";
+  }
+  function renderJobs() {
+    var content = "";
+    if (state.jobsMode === "my") {
+      content = "<div class=\"v2-sec-label\">Active</div><div class=\"v2-list\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Reyes Air confirmed for Thu 10:00 AM\"><span class=\"v2-row-ic\">" + svgIcon("hvac") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">AC Tune-Up · Reyes Air</div><div class=\"v2-row-s\">Thu 10:00 AM · $0 homeowner fee</div></span><span class=\"v2-row-end\">$0 fee</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Optional PM tiers: $99, $249, or $499 on $5K+ jobs\"><span class=\"v2-row-ic\">" + svgIcon("roof") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Optional Project Manager</div><div class=\"v2-row-s\">For $5K+ jobs · $99 / $249 / $499</div></span><span class=\"v2-row-end\">Add</span></button>" +
+        "</div><div class=\"v2-sec-label\">History</div><div class=\"v2-list\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"home:record\"><span class=\"v2-row-ic\">" + svgIcon("water") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Water Heater Flush</div><div class=\"v2-row-s\">Bay Plumbing · Completed · Receipt saved</div></span><span class=\"v2-row-end\">$185</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"home:record\"><span class=\"v2-row-ic\">" + svgIcon("roof") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Wind Mitigation Inspection</div><div class=\"v2-row-s\">Completed · Insurance credit filed</div></span><span class=\"v2-row-end\">$125</span></button>" +
+        "</div>";
+    } else {
+      content = "<div class=\"v2-sec-label\">Ready Jobs · Flat Pro Fee ($3.75 to $1,500 cap)</div><div class=\"v2-list\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Claimed 412 Oak St job · $15 flat pro fee\"><span class=\"v2-row-ic\">" + svgIcon("water") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">Water Heater Swap · 412 Oak St</div><div class=\"v2-row-s\">$1,450 budget · Permit & serial attached</div></span><span class=\"v2-row-end\">$15 fee</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Claimed Hyde Park job · $7 flat pro fee\"><span class=\"v2-row-ic\">" + svgIcon("elec") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">GFCI & Breaker Repair · Hyde Park</div><div class=\"v2-row-s\">$350 budget · 200A Square D panel</div></span><span class=\"v2-row-end\">$7 fee</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Claimed Palma Ceia job · $110 flat pro fee\"><span class=\"v2-row-ic\">" + svgIcon("hvac") + "</span><span class=\"v2-row-body\"><div class=\"v2-row-t\">3-Ton AC Replacement · Palma Ceia</div><div class=\"v2-row-s\">$11,500 budget · Load calc & rebates ready</div></span><span class=\"v2-row-end\">$110 fee</span></button>" +
+        "</div>";
+    }
+    return renderTopBar("Jobs") +
+      "<div class=\"v2-scroll\">" +
+        "<div class=\"v2-page-head\"><div class=\"v2-page-title\">" + (state.jobsMode === "my" ? "My Jobs" : "Ready Jobs") + "</div><div class=\"v2-page-meta\">" + (state.jobsMode === "my" ? "$0 homeowner fee · verified pros" : "$7 / $15 / $110 flat pro fee · zero lead bidding") + "</div></div>" +
+        "<div class=\"v2-subseg\" role=\"tablist\"><button type=\"button\" data-v2act=\"jobs:my\" aria-pressed=\"" + (state.jobsMode === "my" ? "true" : "false") + "\">My Jobs</button><button type=\"button\" data-v2act=\"jobs:pro\" aria-pressed=\"" + (state.jobsMode === "pro" ? "true" : "false") + "\">Pro Ready Jobs</button></div>" + content +
+      "</div>";
+  }
+  function renderTools() {
+    var unlocked = ROLE_GROUPS.filter(function (g) { return !!state.unlockedRoles[g.roleId]; });
+    var locked = ROLE_GROUPS.filter(function (g) { return !state.unlockedRoles[g.roleId]; });
+    var ordered = unlocked.concat(locked);
+    var connHtml = CONNECTORS.map(function (row, idx) {
+      return "<div class=\"v2-conn-row r" + (idx + 1) + "\">" + row.map(function (c, j) {
+        return "<span class=\"v2-conn-chip\"><span class=\"v2-conn-ic" + ((idx + j) % 3 === 0 ? " navy" : "") + "\">" + c.code + "</span>" + c.name + "</span>";
+      }).join("") + "</div>";
+    }).join("");
+    var filtHtml = FILTERS.map(function (f) {
+      return "<button type=\"button\" class=\"v2-filt\" data-v2act=\"filter:" + f + "\" aria-pressed=\"" + (state.filter === f ? "true" : "false") + "\">" + f + "</button>";
+    }).join("");
+    var sectionsHtml = ordered.map(function (g) {
+      var isUnlocked = !!state.unlockedRoles[g.roleId];
+      var cards = g.cards.filter(function (c) { return state.filter === "All" || !isUnlocked || c.cat === state.filter; });
+      if (!cards.length) cards = g.cards;
+      var cardsHtml = cards.map(function (c) {
+        var bg = photoUrl(c.photo);
+        return "<article class=\"v2-tcard" + (isUnlocked ? "" : " is-locked") + "\" style=\"" + (bg ? "background-image:url(" + bg + ")" : "") + "\">" +
+          "<div class=\"v2-tc-top\"><span class=\"v2-tc-cat\">" + c.label + "</span>" + (isUnlocked ? "" : "<span class=\"v2-lock-pill\">" + svgIcon("lock") + " Locked</span>") + "</div>" +
+          "<div class=\"v2-tc-bot\"><div><div class=\"v2-tc-title\">" + c.title + "</div><div class=\"v2-tc-sub\">" + c.sub + "</div></div>" +
+          "<div class=\"v2-tc-btns\"><button type=\"button\" class=\"v2-tc-btn pri\" data-v2act=\"" + (isUnlocked ? c.action : ("unlock:" + g.roleId)) + "\">" + (isUnlocked ? c.pri : "Unlock workspace") + "</button><button type=\"button\" class=\"v2-tc-btn sec\" data-v2act=\"" + (isUnlocked ? c.action : ("unlock:" + g.roleId)) + "\">" + (isUnlocked ? c.sec : "Preview") + "</button></div></div>" +
+        "</article>";
+      }).join("");
+      var dotsHtml = cards.map(function (_, i) { return "<button type=\"button\" class=\"v2-dot" + (i === 0 ? " on" : "") + "\" aria-label=\"Slide " + (i + 1) + "\"></button>"; }).join("");
+      return "<section class=\"v2-role-sec\" data-role-sec=\"" + g.roleId + "\"><div class=\"v2-role-hd\"><div class=\"v2-role-hd-l\"><h2 class=\"v2-role-name\">" + g.roleName + "</h2><span class=\"v2-role-tag" + (isUnlocked ? " unlocked" : "") + "\">" + (isUnlocked ? "Unlocked" : "Locked") + "</span></div>" + (isUnlocked ? "<span style=\"font-size:12px;color:#5B6570;font-weight:600\">" + cards.length + " tools</span>" : "<button type=\"button\" class=\"v2-role-act\" data-v2act=\"unlock:" + g.roleId + "\">Unlock</button>") + "</div><div class=\"v2-carousel\">" + cardsHtml + "</div><div class=\"v2-dots\">" + dotsHtml + "</div></section>";
+    }).join("");
+    return renderTopBar("Tools") +
+      "<div class=\"v2-scroll\" id=\"v2ToolsScroll\">" +
+        "<div class=\"v2-tools-top\">" +
+          "<div class=\"v2-count-row\"><div><div class=\"v2-big-num\">42</div><div class=\"v2-big-sub\">sources connected to Truss</div></div><div class=\"v2-active-pill\"><span class=\"v2-mini-dots\"><span class=\"v2-mini-dot\">HC</span><span class=\"v2-mini-dot\">TE</span><span class=\"v2-mini-dot navy\">TR</span></span><span>6</span></div></div>" +
+          "<div class=\"v2-conn-rows\">" + connHtml + "</div>" +
+          "<div class=\"v2-filter-bar\" role=\"tablist\">" + filtHtml + "</div>" +
+        "</div>" + sectionsHtml +
+      "</div>";
+  }
+  function renderOverlay() {
+    if (state.sheet === "search") {
+      var items = [
+        { t: "412 Oak St · Roof Permit #2021-8841", s: "Permit · Closed 2021 · Hillsborough County", act: "home:record" },
+        { t: "$11,400 AC Quote Check", s: "Past chat · $1,800+ above Tampa Bay range", act: "chat:quote" },
+        { t: "TECO High-Efficiency HVAC Rebate", s: "Rebate · $650 ready to claim", act: "chat:grants" },
+        { t: "Reyes Air · Tampa Bay HVAC", s: "Verified pro · Thu 10:00 AM", act: "jobs:my" },
+        { t: "618 Bayshore Dr · South Tampa", s: "Explore Homes · 19 permits", act: "tab:ideas" }
+      ].filter(function (x) { return !state.searchQ || (x.t + " " + x.s).toLowerCase().indexOf(state.searchQ.toLowerCase()) >= 0; });
+      return "<div class=\"v2-overlay\" data-v2act=\"sheet:none\"><div class=\"v2-sheet\"><div class=\"v2-sheet-hd\"><b>Search Truss</b><button type=\"button\" class=\"v2-icon-btn ghost\" data-v2act=\"sheet:none\" aria-label=\"Close\">" + svgIcon("close") + "</button></div><div class=\"v2-sheet-bd\"><div class=\"v2-search-box\">" + svgIcon("search") + "<input type=\"search\" id=\"v2SearchInp\" placeholder=\"Permits, quotes, rebates, pros, homes\" value=\"" + state.searchQ + "\"></div><div class=\"v2-list\" style=\"padding:0\">" + items.map(function (x) { return "<button type=\"button\" class=\"v2-row\" data-v2act=\"" + x.act + "\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">" + x.t + "</div><div class=\"v2-row-s\">" + x.s + "</div></span></button>"; }).join("") + "</div></div></div></div>";
+    }
+    if (state.sheet === "notifs") {
+      return "<div class=\"v2-overlay\" data-v2act=\"sheet:none\"><div class=\"v2-sheet\"><div class=\"v2-sheet-hd\"><b>Notifications</b><button type=\"button\" class=\"v2-icon-btn ghost\" data-v2act=\"sheet:none\" aria-label=\"Close\">" + svgIcon("close") + "</button></div><div class=\"v2-sheet-bd\"><div class=\"v2-list\" style=\"padding:0\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"jobs:my\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Job status · Reyes Air</div><div class=\"v2-row-s\">You’ll get a notification when Dana is on the way.</div></span><span class=\"v2-row-end\">Now</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:grants\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Rebate deadline · TECO</div><div class=\"v2-row-s\">$650 HVAC credit expires in 30 days</div></span><span class=\"v2-row-end\">2h</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"chat:warranty\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Warranty check · Trane 3-ton</div><div class=\"v2-row-s\">Annual coil check keeps compressor parts covered</div></span><span class=\"v2-row-end\">1d</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"home:record\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Permit filing verified</div><div class=\"v2-row-s\">Hillsborough County wind mitigation record synced</div></span><span class=\"v2-row-end\">3d</span></button>" +
+        "</div></div></div></div>";
+    }
+    if (state.sheet === "address") {
+      return "<div class=\"v2-overlay\" data-v2act=\"sheet:none\"><div class=\"v2-sheet\"><div class=\"v2-sheet-hd\"><b>Switch Property</b><button type=\"button\" class=\"v2-icon-btn ghost\" data-v2act=\"sheet:none\" aria-label=\"Close\">" + svgIcon("close") + "</button></div><div class=\"v2-sheet-bd\"><div class=\"v2-list\" style=\"padding:0\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"addr:412 Oak St\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">412 Oak St</div><div class=\"v2-row-s\">Tampa, FL 33629 · 14 permits · Homeowner</div></span><span class=\"v2-row-end\">" + (state.address === "412 Oak St" ? "Active" : "Select") + "</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"addr:618 Bayshore Dr\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">618 Bayshore Dr</div><div class=\"v2-row-s\">South Tampa, FL 33606 · 19 permits · Saved</div></span><span class=\"v2-row-end\">" + (state.address === "618 Bayshore Dr" ? "Active" : "Select") + "</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"home:property\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">View full Property data</div><div class=\"v2-row-s\">Valuation, taxes, parcel, flood, utilities & schools</div></span><span class=\"v2-row-end\">Open</span></button>" +
+        "</div></div></div></div>";
+    }
+    if (state.sheet === "permissions") {
+      return "<div class=\"v2-overlay\" data-v2act=\"sheet:none\"><div class=\"v2-sheet\"><div class=\"v2-sheet-hd\"><b>Owner-Controlled Permissions</b><button type=\"button\" class=\"v2-icon-btn ghost\" data-v2act=\"sheet:none\" aria-label=\"Close\">" + svgIcon("close") + "</button></div><div class=\"v2-sheet-body\"><div class=\"v2-list\">" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Household approval cap set to $500\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Household & Caregiver Access</div><div class=\"v2-row-s\">Homeowner, Renter & Family · Approve jobs up to $500</div></span><span class=\"v2-row-end\">Active</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Pro & Build team seats updated\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Pro & Build Team Seats</div><div class=\"v2-row-s\">Field Crew & Dispatcher · View payouts off by default</div></span><span class=\"v2-row-end\">Manage</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:Portfolio & HOA seats updated\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Portfolio & HOA Team Seats</div><div class=\"v2-row-s\">PM Employee & Community Manager · $500 work order cap</div></span><span class=\"v2-row-end\">Manage</span></button>" +
+        "<button type=\"button\" class=\"v2-row\" data-v2act=\"toast:7-day Home Record share link copied\"><span class=\"v2-row-body\"><div class=\"v2-row-t\">Time-Limited Share Links</div><div class=\"v2-row-s\">Lender, Title, Insurance, Financing & Utility · 7-day expiry</div></span><span class=\"v2-row-end\">Share</span></button>" +
+        "</div></div></div></div>";
+    }
+    if (state.sheet === "drawer") {
+      var staffItems = state.staffOpen ? "<div id=\"v2StaffList\" style=\"padding:6px 0 8px 8px;border-bottom:1px solid #E2DED6;display:flex;flex-direction:column;gap:4px\">" +
+        "<button type=\"button\" class=\"v2-drawer-item\" style=\"padding:8px 4px;font-size:13px\" data-v2act=\"toast:Ops Console (Internal)\">Ops Console (OPS)</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" style=\"padding:8px 4px;font-size:13px\" data-v2act=\"toast:Operator Queue (Internal)\">Operator (OPR)</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" style=\"padding:8px 4px;font-size:13px\" data-v2act=\"toast:Researcher View (Internal)\">Researcher (RES)</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" style=\"padding:8px 4px;font-size:13px\" data-v2act=\"toast:API Client (Internal)\">Machine / API Client (API)</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" style=\"padding:8px 4px;font-size:13px\" data-v2act=\"toast:Visitor Entry State\">Visitor (VIS)</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" style=\"padding:8px 4px;font-size:13px;border-bottom:0\" data-v2act=\"toast:Demo Account State\">Demo Account (DEMO)</button>" +
+        "</div>" : "";
+      return "<div class=\"v2-drawer-wrap\" data-v2act=\"sheet:none\"><aside class=\"v2-drawer\"><div style=\"display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #E2DED6\"><b style=\"font-size:16px\">412 Oak St</b><button type=\"button\" class=\"v2-icon-btn ghost\" data-v2act=\"sheet:none\" aria-label=\"Close\">" + svgIcon("close") + "</button></div>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" data-v2act=\"home:today\">Today</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" data-v2act=\"tab:chat\">Chats</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" data-v2act=\"tab:ideas\">Saved Homes</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" data-v2act=\"home:record\">Home Record</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" data-v2act=\"sheet:permissions\">Owner Permissions & Share</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" data-v2act=\"tab:tools\">Business Workspaces</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" data-v2act=\"toast:Settings opened\">Settings</button>" +
+        "<button type=\"button\" class=\"v2-drawer-item\" id=\"v2StaffToggle\" style=\"margin-top:auto;font-size:13px;color:#5B6570\" data-v2act=\"staff:toggle\" aria-expanded=\"" + (state.staffOpen ? "true" : "false") + "\"><span>Staff Review (Internal · 6)</span><span>" + (state.staffOpen ? "Hide" : "Open") + "</span></button>" +
+        staffItems +
+        "</aside></div>";
+    }
+    return "";
+  }
+  function renderV2() {
+    var root = document.getElementById("v2App");
+    if (!root) return;
+    var main = state.tab === "chat" ? renderChat() : state.tab === "home" ? renderHome() : state.tab === "ideas" ? renderIdeas() : state.tab === "jobs" ? renderJobs() : renderTools();
+    var nav = "<div class=\"v2-nav-wrap\"><nav class=\"v2-nav-pill\" aria-label=\"Primary navigation\">" +
+      "<button type=\"button\" class=\"v2-nav-btn\" data-v2act=\"tab:chat\" aria-label=\"Chat\" " + (state.tab === "chat" ? "aria-current=\"page\"" : "") + ">" + svgIcon("chat") + "</button>" +
+      "<button type=\"button\" class=\"v2-nav-btn\" data-v2act=\"tab:home\" aria-label=\"Home\" " + (state.tab === "home" ? "aria-current=\"page\"" : "") + ">" + svgIcon("home") + "</button>" +
+      "<button type=\"button\" class=\"v2-nav-btn\" data-v2act=\"tab:ideas\" aria-label=\"Ideas\" " + (state.tab === "ideas" ? "aria-current=\"page\"" : "") + ">" + svgIcon("ideas") + "</button>" +
+      "<button type=\"button\" class=\"v2-nav-btn\" data-v2act=\"tab:jobs\" aria-label=\"Jobs\" " + (state.tab === "jobs" ? "aria-current=\"page\"" : "") + ">" + svgIcon("jobs") + "</button>" +
+      "<button type=\"button\" class=\"v2-nav-btn\" data-v2act=\"tab:tools\" aria-label=\"Tools\" " + (state.tab === "tools" ? "aria-current=\"page\"" : "") + ">" + svgIcon("tools") + "</button>" +
+      "</nav></div>";
+    root.innerHTML = "<div class=\"v2-shell\">" + main + nav + renderOverlay() + "<div class=\"v2-toast\" id=\"v2Toast\" role=\"status\"></div></div>";
+    var form = document.getElementById("v2ChatForm");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = ((document.getElementById("v2ChatInput") || {}).value || "").toLowerCase();
+      state.chatMode = (q.indexOf("grant") >= 0 || q.indexOf("rebate") >= 0) ? "grants" : (q.indexOf("warrant") >= 0 ? "warranty" : "quote");
+      renderV2();
+    });
+    var si = document.getElementById("v2SearchInp");
+    if (si) { si.focus(); si.addEventListener("input", function () { state.searchQ = si.value; renderV2(); }); }
+  }
+  function applyVersion(v) {
+    state.version = v;
+    document.body.classList.toggle("v2-on", v === 2);
+    document.querySelectorAll("#v2VerBar button[data-ver]").forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-ver")) === v ? "true" : "false");
+    });
+    if (v === 2) renderV2();
+  }
+  document.addEventListener("click", function (e) {
+    var vb = e.target.closest("#v2VerBar button[data-ver]");
+    if (vb) { applyVersion(Number(vb.getAttribute("data-ver"))); return; }
+    var ab = e.target.closest("[data-v2act]");
+    if (!ab) return;
+    var raw = ab.getAttribute("data-v2act");
+    var idx = raw.indexOf(":");
+    var kind = raw.slice(0, idx), val = raw.slice(idx + 1);
+    if (kind === "sheet") { if ((ab.classList.contains("v2-overlay") || ab.classList.contains("v2-drawer-wrap")) && e.target !== ab) return; state.sheet = val === "none" ? null : val; renderV2(); return; }
+    if (kind === "staff") { state.staffOpen = !state.staffOpen; renderV2(); return; }
+    state.sheet = null;
+    if (kind === "tab") { state.tab = val; renderV2(); }
+    else if (kind === "chat") { state.tab = "chat"; state.chatMode = val; renderV2(); }
+    else if (kind === "home") { state.tab = "home"; state.homeMode = val; renderV2(); }
+    else if (kind === "jobs") { state.tab = "jobs"; state.jobsMode = val; renderV2(); }
+    else if (kind === "filter") { state.filter = val; renderV2(); }
+    else if (kind === "ideafilt") { state.ideaFilter = val; renderV2(); }
+    else if (kind === "unlock") { state.unlockedRoles[val] = true; renderV2(); showToast("Workspace unlocked and moved to top"); }
+    else if (kind === "addr") { state.address = val; renderV2(); showToast("Switched property to " + val); }
+    else if (kind === "toast") { showToast(val); }
+  });
+  window.__TrussV2 = { applyVersion: applyVersion, setState: function (s) { Object.assign(state, s); renderV2(); } };
+  applyVersion(state.version);
+})();
 </script>
 </body>
 </html>
