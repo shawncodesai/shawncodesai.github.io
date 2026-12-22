@@ -1,0 +1,29 @@
+name: assemble-v3-flow3-12
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/assemble-v3-flow3-12.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          set -euo pipefail
+          cat truss/board/_v3_f3_12_chunks/part_* > truss/board/index.html
+          ACTUAL=$(sha256sum truss/board/index.html | awk '{print $1}')
+          echo "Expected: b65d22ac25f5de7bb63a79cebd9b596a96963ca647ad1a0830dcd42068d6c775"
+          echo "Actual:   $ACTUAL"
+          test "$ACTUAL" = "b65d22ac25f5de7bb63a79cebd9b596a96963ca647ad1a0830dcd42068d6c775"
+          rm -rf truss/board/_v3_f3_12_chunks .github/workflows/assemble-v3-flow3-12.yml
+      - name: Commit assembled board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "V3 Flow 3 rebuild: 12-screen Home Intelligence, Household & Family, Care, Community, Money & Home Profile (Flow 1 & upgraded Flow 2 intact, V1 & V2 preserved byte-for-byte)"
+          git push origin HEAD:main
