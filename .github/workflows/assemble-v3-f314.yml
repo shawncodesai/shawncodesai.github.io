@@ -1,0 +1,29 @@
+name: assemble-v3-f314
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/assemble-v3-f314.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          set -euo pipefail
+          cat truss/board/_v3_f314_chunks/part_* | xxd -r -p > truss/board/index.html
+          ACTUAL=$(sha256sum truss/board/index.html | awk '{print $1}')
+          echo "Expected: b111d6428d2da599888e4ab07153f4a0eff413d3cbbe6d50d91f3a2c3fc0bb8d"
+          echo "Actual:   $ACTUAL"
+          test "$ACTUAL" = "b111d6428d2da599888e4ab07153f4a0eff413d3cbbe6d50d91f3a2c3fc0bb8d"
+          rm -rf truss/board/_v3_f314_chunks .github/workflows/assemble-v3-f314.yml
+      - name: Commit assembled board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "V3 Flow 3: 9-category 14-screen zero-loss rebuild (F3-1 to F3-14) + confirmation banner moved below 9:41 status bar (Flow 1, Flow 2 + Chat OCR sheet, V1 & V2 preserved byte-for-byte)"
+          git push origin HEAD:main
