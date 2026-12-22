@@ -1,0 +1,29 @@
+name: assemble-v3-flow2
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/assemble-v3-flow2.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          set -euo pipefail
+          cat truss/board/_v3_f2_chunks/part_* > truss/board/index.html
+          ACTUAL=$(sha256sum truss/board/index.html | awk '{print $1}')
+          echo "Expected: 767b6921915aeba8f72d7a4704862ac82117f46f59629c31a66aa8786f7a1c0a"
+          echo "Actual:   $ACTUAL"
+          test "$ACTUAL" = "767b6921915aeba8f72d7a4704862ac82117f46f59629c31a66aa8786f7a1c0a"
+          rm -rf truss/board/_v3_f2_chunks .github/workflows/assemble-v3-flow2.yml
+      - name: Commit assembled board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "V3 Flow 2: Ask, Quote Check & Pro Match (6 screens) in Palette A alongside locked Flow 1 (V1 & V2 preserved byte-for-byte)"
+          git push origin HEAD:main
