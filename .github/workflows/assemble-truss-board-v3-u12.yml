@@ -1,0 +1,32 @@
+name: Assemble Truss V3 Unified 12-Flow Board
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'truss/board/_v3_u12_chunks/part_16'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Assemble and verify encrypted Truss V3 unified board
+        run: |
+          set -euo pipefail
+          test "$(ls truss/board/_v3_u12_chunks/part_* | wc -l)" -eq 17
+          cat truss/board/_v3_u12_chunks/part_00 truss/board/_v3_u12_chunks/part_01 truss/board/_v3_u12_chunks/part_02 truss/board/_v3_u12_chunks/part_03 truss/board/_v3_u12_chunks/part_04 truss/board/_v3_u12_chunks/part_05 truss/board/_v3_u12_chunks/part_06 truss/board/_v3_u12_chunks/part_07 truss/board/_v3_u12_chunks/part_08 truss/board/_v3_u12_chunks/part_09 truss/board/_v3_u12_chunks/part_10 truss/board/_v3_u12_chunks/part_11 truss/board/_v3_u12_chunks/part_12 truss/board/_v3_u12_chunks/part_13 truss/board/_v3_u12_chunks/part_14 truss/board/_v3_u12_chunks/part_15 truss/board/_v3_u12_chunks/part_16 > truss/board/index.html
+          ACTUAL=$(sha256sum truss/board/index.html | awk '{print $1}')
+          EXPECTED="eb01a4c5c4008695eb93655904ffef897dbe1dfdbf47bb02a32064571bca4a76"
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "SHA mismatch: $ACTUAL != $EXPECTED"
+            exit 1
+          fi
+          rm -rf truss/board/_v3_u12_chunks .github/workflows/assemble-truss-board-v3-u12.yml
+          git config user.name "shawncodesai-bot"
+          git config user.email "shawncodesai@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Truss V3 unified 12-flow board (assembled & verified)"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
