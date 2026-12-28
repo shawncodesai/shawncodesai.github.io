@@ -18,7 +18,7 @@ button[disabled]{opacity:.6;cursor:wait}
 </style></head><body>
 <form id="f" autocomplete="off">
 <h1>Panel Upgrade HQ</h1>
-<p>Private Pasco and Hillsborough targeting report.</p>
+<p>Enter the password to open the home list.</p>
 <label for="pw">Password</label>
 <input id="pw" type="password" autocomplete="off" autofocus required>
 <button id="go" type="submit">Unlock</button>
@@ -59,7 +59,7 @@ function dcpGet(name){return fetch(name,{cache:'no-store'}).then(function(r){if(
 window.dcpDecryptFile=async function(name,kind){
   var key=window.__DCP_KEY; if(!key) throw new Error('locked');
   var first=await dcpGet(name);
-  var base=name.replace(/\.enc$/,'');
+  var base=name.endsWith('.enc')?name.slice(0,-4):name;
   var plain=await dcpLoad(key,dcpGet,base,kind||'Z',first);
   return new TextDecoder('utf-8').decode(plain);
 };
@@ -76,8 +76,9 @@ document.getElementById('f').addEventListener('submit',async function(e){
       var first=await getOnce('app.enc'),h0=dcpHead(first),key=await dcpKey(tries[ti],h0.salt);
       var app=await dcpLoad(key,getOnce,'app','A',first);
       var index=await dcpLoad(key,getOnce,'index','I',null);
+      var search=await dcpLoad(key,getOnce,'search','S',null);
       window.__DCP_KEY=key;
-      res={html:new TextDecoder().decode(app),data:new TextDecoder().decode(index)};
+      res={html:new TextDecoder().decode(app),data:new TextDecoder().decode(index),search:new TextDecoder().decode(search)};
     }catch(x){err=x;if(!(x&&x.name==='OperationError'))break;}
   }
   if(!res){
@@ -90,6 +91,7 @@ document.getElementById('f').addEventListener('submit',async function(e){
     go.disabled=false;msg.className='err';msg.textContent='Could not unlock (app data marker missing).';
     return;
   }
+  window.PANEL_SEARCH=JSON.parse(res.search);
   var page=res.html.replace('<!--PANEL_BOOT-->', boot);
   var parsed=new DOMParser().parseFromString(page,'text/html');
   var revived=[];
