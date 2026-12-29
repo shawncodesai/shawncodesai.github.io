@@ -77,8 +77,9 @@ document.getElementById('f').addEventListener('submit',async function(e){
       var app=await dcpLoad(key,getOnce,'app','A',first);
       var index=await dcpLoad(key,getOnce,'index','I',null);
       var search=await dcpLoad(key,getOnce,'search','S',null);
+      var grants=await dcpLoad(key,getOnce,'grants','G',null);
       window.__DCP_KEY=key;
-      res={html:new TextDecoder().decode(app),data:new TextDecoder().decode(index),search:new TextDecoder().decode(search)};
+      res={html:new TextDecoder().decode(app),data:new TextDecoder().decode(index),search:new TextDecoder().decode(search),grants:new TextDecoder().decode(grants)};
     }catch(x){err=x;if(!(x&&x.name==='OperationError'))break;}
   }
   if(!res){
@@ -92,6 +93,7 @@ document.getElementById('f').addEventListener('submit',async function(e){
     return;
   }
   window.PANEL_SEARCH=JSON.parse(res.search);
+  window.PANEL_GRANTS=JSON.parse(res.grants);
   var page=res.html.replace('<!--PANEL_BOOT-->', boot);
   var parsed=new DOMParser().parseFromString(page,'text/html');
   var revived=[];
